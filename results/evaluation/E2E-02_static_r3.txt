@@ -1,0 +1,46 @@
+Question: Is AI useful for software engineering?
+
+Papers found
+  P1 (2024) Morescient GAI for Software Engineering (Extended Version)
+     http://arxiv.org/abs/2406.04710v2
+  P2 (2024) The Future of AI-Driven Software Engineering
+     http://arxiv.org/abs/2406.07737v2
+  P14 (2026) Beyond the Commit: Developer Perspectives on Productivity with AI Coding Assistants
+     http://arxiv.org/abs/2602.03593v1
+
+Gaps (partially addressed by the papers)
+  1. The set does not establish, with broad empirical evidence, when AI meaningfully improves software engineering outcomes or how reliable those improvements are. P1 frames greater utility as a hypothesis, while P2 says generated outputs need checking and validation.
+     Type: shared weakness, high confidence
+     P1: "The hypothesis of this paper is that the trustworthiness, and thus the utility, of GAI for software engineering tasks will be significantly boosted by creating morescient code models trained on the semantic (i.e., dynamic) as well as the syntactic (i.e., static) aspects of software."
+     P2: "automated checking and validation of LLM-generated outputs (possibly involving non-AI tools) will be essential to address these limitations."
+     Gap check: possibly addressed (38 other papers read: 38 arXiv, Semantic Scholar busy)
+       G1-5 reports an empirical study of LLM-assisted software-engineering workflows and G1-25 examines reliable evaluation and operation of coding agents, both directly engaging with parts of the gap.
+       A Mixed-Method Empirical Study of LLM Assistance in Software Engineering Workflows (2026) http://arxiv.org/abs/2609.04214v1
+       Engineering Reliable Coding Agents: Evaluating and Operating the System Around the Model (2026) http://arxiv.org/abs/2608.13867v1
+  2. The measured productivity picture remains multidimensional: satisfaction does not necessarily correspond to substantial time savings, so a single metric may not capture usefulness.
+     Type: stated by the authors, high confidence
+     P14: "These results suggest that developers can be satisfied with AI coding assistants like GitHub Copilot without necessarily getting significant time savings."
+     P14: "This type of cross-metric analysis demonstrates why productivity may not necessarily be captured with a single metric"
+     Gap check: still open (58 other papers read: 38 arXiv, 20 Semantic Scholar)
+  3. Whether the findings generalize beyond one organization, GitHub Copilot, and the study’s non-agentic scope remains unresolved.
+     Type: stated by the authors, high confidence
+     P14: "While the results may not generalize to all other organizations or to independent developers, we attempted to recruit a diverse set of participants that ranged in terms of sector, development expertise, and year of experience to maximize coverage."
+     P14: "However, we were not able to assess the user experience with other AI coding assistants. While new, emerging tools may include more agentic workflows [8], those were out of scope for this work."
+     Gap check: still open (55 other papers read: 35 arXiv, 20 Semantic Scholar)
+  4. How to preserve or broaden diversity of thought in software design and code when LLMs are used remains an open research issue.
+     Type: stated by the authors, high confidence
+     P2: "More research is also needed to understand diversity of thought in relation to software design and code and how this can be maintained, or even broadened through increased participation, with LLMs."
+     Gap check: still open (29 other papers read: 29 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P1: limitations section was not available; the tool reported only introduction and conclusion.
+
+Security flags
+  - none
+
+Verdict: revise (3 quotes not found, 1 gaps not fully supported)
+
+References
+  - Kessel, M., & Atkinson, C. (2024). Morescient GAI for Software Engineering (Extended Version). arXiv. https://doi.org/10.1145/3709354
+  - Terragni, V., Vella, A., Roop, P., et al. (2024). The Future of AI-Driven Software Engineering. arXiv. https://doi.org/10.1145/3715003
+  - Chen, V., He, J., Williams, B., et al. (2026). Beyond the Commit: Developer Perspectives on Productivity with AI Coding Assistants. arXiv. http://arxiv.org/abs/2602.03593v1

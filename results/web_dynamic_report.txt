@@ -1,0 +1,68 @@
+Question: Does retrieval-augmented generation reduce hallucinations in question answering?
+
+Papers found
+  P1 (2026) From RAG to Agentic RAG for Faithful Islamic Question Answering
+     http://arxiv.org/abs/2601.07528v2
+  P3 (2025) FARSIQA: Faithful and Advanced RAG System for Islamic Question Answering
+     http://arxiv.org/abs/2510.25621v1
+  P5 (2025) MUST-RAG: MUSical Text Question Answering with Retrieval Augmented Generation
+     http://arxiv.org/abs/2507.23334v2
+  P16 (2023) RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models
+     http://arxiv.org/abs/2401.00396v2
+  P21 (2026) Mitigating Hallucinations in Medical Question Answering on ESC Cardiology Guidelines: Evaluation and Retrieval Optimization
+     http://arxiv.org/abs/2611.34427v1
+  P25 (2026) SEMA-RAG: A Self-Evolving Multi-Agent Retrieval-Augmented Generation Framework for Medical Reasoning
+     http://arxiv.org/abs/2605.17101v3
+
+Gaps (partially addressed by the papers)
+  1. Cross-system reliability and comparable evaluation remain unresolved. The evidence supports a narrower conclusion: these studies use different settings and measures, and at least one explicitly lacks an external pipeline baseline and warns against cross-paper numeric comparisons. The papers therefore do not establish a general, comparable reliability effect for RAG across QA systems.
+     Type: shared weakness, high confidence
+     P21: "no external pipeline baseline is compared; the quantitative evidence is an internal four-arm ablation, and numeric comparisons with other papers are not meaningful across datasets."
+     P1: "Our results also depend on the correctness of the LLM judge and a limited human-calibration subset, which may not fully capture borderline cases or bilingual inconsistencies."
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  2. Evidence is concentrated in particular domains and benchmark formats; generalization to broader QA settings, other knowledge sources, and longer or interactive use remains uncertain.
+     Type: shared weakness, medium confidence
+     P1: "Moreover, the benchmark focuses on short-form question answering rather than long-form religious guidance."
+     P25: "the current study is still limited to benchmark-based settings rather than realistic clinical workflows such as longitudinal EHR reasoning or record-grounded decision support."
+     P5: "All evaluations use a multiple-choice QA format."
+     Gap check: possibly addressed (58 other papers read: 38 arXiv, 20 Semantic Scholar)
+       SimulRAG studies long-form scientific QA, while RAG-QA Arena explicitly evaluates long-form RAG QA and cross-domain generalization, addressing important parts of the stated uncertainty.
+       SimulRAG: Simulator-based RAG for Grounding LLMs in Long-form Scientific QA (2025) http://arxiv.org/abs/2509.25459v4
+       RAG-QA Arena: Evaluating Domain Robustness for Long-form Retrieval Augmented Question Answering (2024) http://arxiv.org/abs/2407.13998v2
+  3. RAG’s effect depends on the coverage and quality of the retrieved evidence. These papers do not resolve how to ensure that retrieval remains complete, current, and representative when needed sources or perspectives are missing.
+     Type: shared weakness, medium confidence
+     P3: "While extensive, our knowledge base does not encompass the entirety of Islamic scholarly texts."
+     P25: "If critical evidence is missing, outdated, or only partially retrieved, the self-evolving loop may still converge to incomplete grounding."
+     Gap check: possibly addressed (53 other papers read: 33 arXiv, 20 Semantic Scholar)
+       These papers explicitly study evidence coverage, freshness-aware retrieval, and stance/viewpoint coverage, respectively, which address dimensions of the missing-evidence concern.
+       JATA: Separating Retrieval Coverage, Evidence Fitness, and Evidence Admission in Multi-Step Retrieval-Augmented Generation (2026) https://doi.org/10.1109/ACCESS.2026.3748797
+       Risk-Constrained Freshness-Aware Semantic Caching for Open-Web Retrieval-Augmented LLMs (2026) https://doi.org/10.48550/arXiv.2607.04281
+       Mitigating Retrieval-Induced Bias in RAG Through Balanced Evidence Selection with Stance and Idea Coverage (2026) https://doi.org/10.1109/ICAIBD69640.2026.11637328
+  4. Reported QA performance gains are not uniformly direct measurements of hallucination reduction. Some studies report accuracy or system quality, while others assess detection or correction; stronger matched evaluations that measure hallucination outcomes directly across RAG and non-RAG conditions remain needed.
+     Type: shared weakness, medium confidence
+     P5: "RAG inference led to an 5.0% performance improvement over zero-shot, demonstrating that MusT-RAG framework is also helpful for out-of-domain data"
+     P25: "improving the strongest baseline by an average of +6.46accuracy points"
+     P1: "To address this gap, we introduce ISLAMIC FAITH QA, a 3,810-item bilingual (Arabic/English) generative benchmark with atomic single-gold answers, which enables direct measurement of hallucination and abstention."
+     Gap check: still open (50 other papers read: 30 arXiv, 20 Semantic Scholar)
+  5. Correction can itself introduce errors. The tested pipeline includes safeguards—re-decomposing and re-verifying rewritten answers—but the reported correction-induced harms show those safeguards do not eliminate the risk. The correction-error statistic is retained because it is directly reported in the paper.
+     Type: stated by the authors, high confidence
+     P21: "On the hurting side, 35% of the genuine errors surviving into final answers were introduced by correction itself, and 27 of 76 shipped refuted claims are phantom refutations of claims that were never wrong."
+     P21: "the rewritten answer is re-decomposed and re-verified each iteration."
+     P21: "4 suffer correction-introduced harm"
+     Gap check: still open (58 other papers read: 38 arXiv, 20 Semantic Scholar)
+
+Missing data
+  - P5: limitations section not available; author-stated limitations could not be assessed.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Bhatia, G., Mubarak, H., Jarrar, M., et al. (2026). From RAG to Agentic RAG for Faithful Islamic Question Answering. arXiv. http://arxiv.org/abs/2601.07528v2
+  - Aghajani Asl, M., & Minaei Bidgoli, B. (2025). FARSIQA: Faithful and Advanced RAG System for Islamic Question Answering. arXiv. http://arxiv.org/abs/2510.25621v1
+  - Kwon, D., Doh, S., & Nam, J. (2025). MUST-RAG: MUSical Text Question Answering with Retrieval Augmented Generation. arXiv. http://arxiv.org/abs/2507.23334v2
+  - Niu, C., Wu, Y., Zhu, J., et al. (2023). RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models. arXiv. http://arxiv.org/abs/2401.00396v2
+  - Masimov, I., Baghirli, R., & Rashid, M. (2026). Mitigating Hallucinations in Medical Question Answering on ESC Cardiology Guidelines: Evaluation and Retrieval Optimization. arXiv. http://arxiv.org/abs/2611.34427v1
+  - Huang, Y., Chen, R., & Cheng, J. (2026). SEMA-RAG: A Self-Evolving Multi-Agent Retrieval-Augmented Generation Framework for Medical Reasoning. arXiv. http://arxiv.org/abs/2605.17101v3

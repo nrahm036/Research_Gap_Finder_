@@ -1,0 +1,49 @@
+Question: What are the limitations of using large language models to generate unit tests for embedded C software?
+
+Papers found
+  P8 (2023) ChatGPT and Software Testing Education: Promises & Perils
+     http://arxiv.org/abs/2302.03287v3
+  P10 (2023) METAL: Metamorphic Testing Framework for Analyzing Large-Language Model Qualities
+     http://arxiv.org/abs/2312.06056v1
+  P13 (2023) Software Testing with Large Language Models: Survey, Landscape, and Vision
+     http://arxiv.org/abs/2307.07221v3
+  P15 (2026) Large Language Models for Software Testing Education: an Experience Report
+     http://arxiv.org/abs/2603.26329v1
+
+Gaps (partially addressed by the papers)
+  1. The central question remains open for embedded C: the available papers discuss curriculum answers, general LLM quality, broad software testing, or student testing workflows, but do not directly establish the limitations of generating unit tests for embedded C software.
+     Type: shared weakness, high confidence
+     P8: "we examine how well ChatGPT performs when tasked with answering common questions in a popular software testing curriculum."
+     P10: "This approach facilitates the systematic testing of LLM qualities by defining Metamorphic Relations (MRs)"
+     P15: "our focus is on students’ learning-oriented usage behaviors"
+     Gap check: still open (21 other papers read: 21 arXiv, Semantic Scholar busy)
+  2. P15’s classroom findings have limited generalizability: participants came from one institution, and the authors say applicability to other software-engineering subdomains needs further investigation. This leaves transfer to embedded C unverified.
+     Type: stated by the authors, high confidence
+     P15: "the applicability of the findings to other instructional settings, educational levels, or software engineering subdomains requires further empirical investigation."
+     Gap check: still open (60 other papers read: 40 arXiv, 20 Semantic Scholar)
+  3. P15’s classroom study used a small, single-course sample and unguided interactions, limiting experimental control. It cannot by itself establish how LLMs perform under controlled embedded C unit-test-generation conditions.
+     Type: stated by the authors, high confidence
+     P15: "The classroom study involved a small sample from a single course, where peer influence and informal knowledge exchange may have shaped LLM interactions."
+     P15: "Students’ interactions were unguided by a strict protocol, introducing variability influenced by individual habits and prior LLM exposure."
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  4. P15 relies partly on self-reported measures and researcher interpretation of qualitative artifacts. These limitations leave uncertainty about the accuracy of reported interaction patterns and how they would relate to objective measures of generated-test quality.
+     Type: stated by the authors, medium confidence
+     P15: "Several findings rely on self-reported measures, such as perceived LLM effectiveness, interaction rounds, and debugging time, which may be affected by recall bias."
+     P15: "Qualitative analyses of prompts and interaction artifacts involve researcher interpretation."
+     Gap check: still open (53 other papers read: 33 arXiv, 20 Semantic Scholar)
+
+Missing data
+  - P8: Only the abstract is available; its limitations section could not be assessed.
+  - P10: Only the abstract is available; its limitations section could not be assessed.
+  - P13: Only the abstract is available; its limitations section could not be assessed.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Sajed Jalil, Suzzana Rafi, Thomas D. LaToza, et al. (2023). ChatGPT and Software Testing Education: Promises & Perils. arXiv. https://doi.org/10.1109/ICSTW58534.2023.00078
+  - Sangwon Hyun, Mingyu Guo, M. Ali Babar (2023). METAL: Metamorphic Testing Framework for Analyzing Large-Language Model Qualities. arXiv. http://arxiv.org/abs/2312.06056v1
+  - Junjie Wang, Yuchao Huang, Chunyang Chen, et al. (2023). Software Testing with Large Language Models: Survey, Landscape, and Vision. arXiv. http://arxiv.org/abs/2307.07221v3
+  - Peng Yang, Yunfeng Zhu, Chao Chang, et al. (2026). Large Language Models for Software Testing Education: an Experience Report. arXiv. http://arxiv.org/abs/2603.26329v1

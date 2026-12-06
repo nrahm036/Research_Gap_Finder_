@@ -1,0 +1,45 @@
+Question: How do ambient visual indicators (e.g., LED rings vs. screen icons) on smart office HMI panels affect occupant awareness of tracking sensors?
+
+Papers found
+  P10 (2025) Privacy Perspectives and Practices of Chinese Smart Home Product Teams
+     http://arxiv.org/abs/2506.06591v2
+  P13 (2022) Building a Privacy-Preserving Smart Camera System
+     http://arxiv.org/abs/2201.09338v1
+  P16 (2019) Interactive Restriction of a Mobile Robot's Workspace in a Smart Home Environment
+     http://arxiv.org/abs/1902.06997v2
+
+Gaps (partially addressed by the papers)
+  1. The papers provide no direct comparison of ambient visual-indicator modalities—such as an LED ring versus a screen icon—and no direct evidence on how those alternatives affect occupant awareness that sensors are tracking them. Their stated research focuses are product-team privacy practices, camera-system privacy/usability/performance, and robot-interaction feedback, respectively.
+     Type: shared weakness, high confidence
+     P10: "we present the privacy perspectives and practices of participants"
+     P13: "four metrics: security, privacy, usability, and performance."
+     P16: "the interaction process of restricting a mobile robot’s workspace"
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  2. The available study descriptions concern Chinese smart-home product teams, a smart-camera implementation, and a smart-home robot scenario—not smart-office HMI panels. Thus, these excerpts do not establish whether findings transfer to office occupants or office panel settings; direct office-setting evidence remains open.
+     Type: shared weakness, medium confidence
+     P10: "27 Chinese smart home product team members from mainland China"
+     P13: "Experiments were performed using a Raspberry Pi 4 Model B with 2GB of RAM, equipped with a camera module."
+     P16: "This is a typical setting for a smart home environment."
+     Gap check: possibly addressed (38 other papers read: 38 arXiv, Semantic Scholar busy)
+       G2-3 studies occupant privacy perception and awareness in smart-office environments, providing direct office-setting evidence, though the abstract does not indicate a comparison of ambient HMI indicators.
+       Occupant Privacy Perception, Awareness, and Preferences in Smart Office Environments (2022) http://arxiv.org/abs/2212.11768v1
+  3. P10’s qualitative findings are not statistically generalizable beyond its sample. This limits how strongly its product-team observations can support claims about other populations or settings, including office occupants.
+     Type: stated by the authors, high confidence
+     P10: "the findings are not statistically generalizable beyond our sample."
+     Gap check: possibly addressed (35 other papers read: 35 arXiv, Semantic Scholar busy)
+       G3-28 studies privacy perceptions and practices across software-development team roles with 362 participants from 23 countries, offering broader team evidence, though not specifically a replication with Chinese smart-home product teams.
+       Evaluating Privacy Perceptions, Experience, and Behavior of Software Development Teams (2024) http://arxiv.org/abs/2404.01283v2
+
+Missing data
+  - P13: limitations section is unavailable; no author-stated limitations are inferred from it.
+  - P16: limitations section is unavailable; no author-stated limitations are inferred from it.
+
+Security flags
+  - none
+
+Verdict: revise (1 quotes not found, 1 gaps not fully supported)
+
+References
+  - He, S., Lei, Y., Zhan, X., et al. (2025). Privacy perspectives and practices of Chinese smart home product teams. arXiv. http://arxiv.org/abs/2506.06591v2
+  - Beugin, Y., Burke, Q., Hoak, B., et al. (2022). Building a privacy-preserving smart camera system. arXiv. http://arxiv.org/abs/2201.09338v1
+  - Sprute, D., Tönnies, K., & König, M. (2019). Interactive restriction of a mobile robot's workspace in a smart home environment. arXiv. https://doi.org/10.3233/AIS-190539

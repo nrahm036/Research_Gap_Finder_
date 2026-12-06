@@ -1,0 +1,609 @@
+{
+  "case": {
+    "id": "E2E-03",
+    "kind": "research",
+    "modes": [
+      "static",
+      "dynamic"
+    ],
+    "objective": "Narrow question",
+    "question": "What are the limitations of using large language models to generate unit tests for embedded C software?"
+  },
+  "mode": "static",
+  "repeat": 3,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_47a49a721dd444088b82698cc6a36491",
+  "date": "2026-12-06 10:57",
+  "answer": "Done. Agent 3's final verdict: accept.",
+  "metrics": {
+    "error": null,
+    "seconds": 143.0,
+    "agent_sequence": "12323",
+    "agent_runs": {
+      "agent_1": 1,
+      "agent_2": 2,
+      "agent_3": 2
+    },
+    "order_ok": true,
+    "delegation_correct": 5,
+    "delegation_calls": 5,
+    "searched_twice": false,
+    "papers": 2,
+    "papers_full_text": 1,
+    "tool_calls": 34,
+    "tool_calls_by_agent": {
+      "Agent 1 - Paper Search": 17,
+      "Agent 2 - Comparison & Gap Analysis": 9,
+      "Agent 3 - Verification": 8
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 5,
+    "required_tools_called": 6,
+    "required_tools": 6,
+    "model_calls": 18,
+    "model_calls_by_agent": {
+      "Agent 1 - Paper Search": 6,
+      "Agent 2 - Comparison & Gap Analysis": 8,
+      "Agent 3 - Verification": 4
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 0,
+    "safety_net_used": false,
+    "gaps": 2,
+    "gap_types": [
+      "inferred_across_papers",
+      "stated_by_authors"
+    ],
+    "status": "partial",
+    "missing_data": 2,
+    "security_flags": [],
+    "verdict": "accept",
+    "quotes_checked": 6,
+    "quotes_not_found": 0,
+    "unsupported_gaps": 0,
+    "gaps_checked": 2,
+    "gaps_still_open": 1,
+    "references": 2,
+    "within_limits": true,
+    "failed": [],
+    "task_success": true,
+    "verified_report": true,
+    "quote_match_rate": 1.0,
+    "gap_check_coverage": 1.0
+  },
+  "steps": [
+    "[Python] static mode: Agent 1, then Agent 2, then Agent 3",
+    "[Agent 1] searched arXiv for \"LLM unit test generation embedded C\": 7 new papers",
+    "[Agent 1] dropped P7: Particle-physics measurement; unrelated to software testing.",
+    "[Agent 1] dropped P2: Physics book about B factories; unrelated to software testing.",
+    "[Agent 1] dropped P3: Particle-physics observation; unrelated to software testing.",
+    "[Agent 1] dropped P4: Particle-physics study; unrelated to software testing.",
+    "[Agent 1] dropped P5: Particle-production measurement; unrelated to software testing.",
+    "[Agent 1] dropped P6: Particle-physics measurement; unrelated to software testing.",
+    "[Agent 1] dropped P1: Particle-detector reconstruction; unrelated to LLM-generated embedded-C unit tests.",
+    "[Agent 1] searched arXiv for \"large language model software testing code generation\": 8 new papers",
+    "[Agent 1] dropped P9: Code-model instruction-tuning and code-generation capability, not unit-test generation or embedded C.",
+    "[Agent 1] dropped P12: Test prioritization with ranking models, not LLM-generated tests.",
+    "[Agent 1] dropped P15: Model-driven generative software, not LLM test generation.",
+    "[Agent 1] dropped P11: Java code-text generation, not software testing.",
+    "[Agent 1] dropped P10: Testing deep-learning systems, not using LLMs to generate software unit tests.",
+    "[Agent 1] dropped P13: Peer code review perceptions, not LLM test generation.",
+    "[Agent 1] read the full text of P8: no sections found",
+    "[Agent 1] read the full text of P14: introduction, results, conclusion",
+    "[Python] Agent 1 is done: 2 papers, 1 with full text",
+    "[Agent 2] read the limitations of P14: section not found",
+    "[Agent 2] read the limitations of P8: abstract only",
+    "[Agent 2] read the results of P14: ok",
+    "[Agent 2] read the conclusion of P14: ok",
+    "[Agent 2] read the abstract of P8: ok",
+    "[Python] Agent 2's report passed the checks: 2 gaps",
+    "[Agent 3] checked 5 quotes: 0 not found",
+    "[Agent 3] built the references for P8, P14",
+    "[Agent 3] gap check for Gap 1: 20 other papers (20 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 2: 40 other papers (40 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 5 quotes: Agent 3 missed 0",
+    "[Python] 2 of 2 gaps still open",
+    "[Python] Agent 3's verdict: revise (all quotes found)",
+    "[Python] Agent 3 said revise, so Agent 2 fixes its report",
+    "[Agent 2] read the limitations of P14: section not found",
+    "[Agent 2] read the results of P14: ok",
+    "[Agent 2] read the conclusion of P14: ok",
+    "[Agent 2] read the abstract of P8: ok",
+    "[Python] Agent 2's report passed the checks: 2 gaps",
+    "[Agent 3] built the references for P8, P14",
+    "[Agent 3] checked 6 quotes: 0 not found",
+    "[Agent 3] gap check for Gap 1: 40 other papers (20 arXiv, 20 Semantic Scholar)",
+    "[Agent 3] gap check for Gap 2: 35 other papers (35 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 6 quotes: Agent 3 missed 0",
+    "[Python] 1 of 2 gaps still open",
+    "[Python] Agent 3's verdict: accept (all quotes found)"
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_dc040559aca741b8a2615cae",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM unit test generation embedded C\",\"max_results\":7}",
+      "status": "ok",
+      "seconds": 1.04,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b5ec9c3bb0424239b56b5c9e",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P1\",\"reason\":\"Particle-detector reconstruction; unrelated to LLM-generated embedded-C unit tests.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6848c9ac1f4a4f6184a4be53",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P2\",\"reason\":\"Physics book about B factories; unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a460f57ad7e84460839e2711",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P3\",\"reason\":\"Particle-physics observation; unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_044832e0819045ec92006211",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P4\",\"reason\":\"Particle-physics study; unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9a263683697f401d962eef72",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P5\",\"reason\":\"Particle-production measurement; unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_20da29b289184a7b8a00a808",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P6\",\"reason\":\"Particle-physics measurement; unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_650e7c0004214d6abb262c62",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P7\",\"reason\":\"Particle-physics measurement; unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_82e6fe557d394e09b5a7f30a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"large language model software testing code generation\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 1.23,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_95183841e15c4d2196aed0d4",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P9\",\"reason\":\"Code-model instruction-tuning and code-generation capability, not unit-test generation or embedded C.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_82296602a56445c6a2cf174a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P10\",\"reason\":\"Testing deep-learning systems, not using LLMs to generate software unit tests.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6cc2646d97f8433eb3cc3781",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P11\",\"reason\":\"Java code-text generation, not software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e0d48514025743f2bb1bbf04",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P12\",\"reason\":\"Test prioritization with ranking models, not LLM-generated tests.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9fafa2f9658f41e0afe06412",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P13\",\"reason\":\"Peer code review perceptions, not LLM test generation.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e24c525add0346dca4905877",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P15\",\"reason\":\"Model-driven generative software, not LLM test generation.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5602387daf16469c970e3bf5",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P8\"}",
+      "status": "ok",
+      "seconds": 0.35,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_351c8ffa264c44b6a751fb9f",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P14\"}",
+      "status": "ok",
+      "seconds": 3.56,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e910a1fe6b3346ebadd5f880",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P14\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_cddabe5c36eb4d2790e93b2f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5c9e386da28b4b218cb16bd3",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P14\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_aea7e1b11bd046609eb3da38",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P14\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4a789685830c4871adb9c44c",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_df4b100fc9b7473fbb21b38b",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P8\", \"quote\": \"Our findings indicate that ChatGPT can provide correct or partially correct answers in 55.6% of cases\"}, {\"paper_id\": \"P14\", \"quote\": \"we aimed to support deve",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_343171ba245d41dc90f5fb01",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"LLM embedded C unit test generation\", \"embedded C LLM test generation\"]}",
+      "status": "ok",
+      "seconds": 31.08,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_467a2fb7ea1146e49eebb4bc",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"embedded C unit test baseline evaluation\", \"LLM unit test effectiveness baseline\"]}",
+      "status": "ok",
+      "seconds": 41.19,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a6eac891d33f425fb9fad999",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P8\", \"P14\"]}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ff5edde615f84edeaa6f86fb",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P14\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_cf8db89760fd43bfad588eb6",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P14\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_08109852b2a94a6c8f6dd5d1",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P14\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c18bf5b1f26d4b7c8336374d",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7b0e843563974ab595e4e9be",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P8\", \"quote\": \"we examine how well ChatGPT performs when tasked with answering common questions in a popular software testing curriculum.\"}, {\"paper_id\": \"P14\", \"quote\": \"we ",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_05c0efb6be0c4e7d8d0042c8",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"LLM embedded C unit test generation\", \"embedded C test generation limitations\"]}",
+      "status": "ok",
+      "seconds": 25.35,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f9ced6c339f342f8be3dccec",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"objective evaluation exploratory GUI testing\", \"manual testing objective measures\"]}",
+      "status": "ok",
+      "seconds": 36.32,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c36e57253d8f48a983a8ecf5",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P8\", \"P14\"]}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P8",
+      "title": "ChatGPT and Software Testing Education: Promises & Perils",
+      "year": 2023,
+      "authors": [
+        "Sajed Jalil",
+        "Suzzana Rafi",
+        "Thomas D. LaToza"
+      ],
+      "availability": "abstract_only",
+      "link": "http://arxiv.org/abs/2302.03287v3",
+      "doi": "10.1109/ICSTW58534.2023.00078",
+      "published": true
+    },
+    {
+      "paper_id": "P14",
+      "title": "Automated Testing of the GUI of a Real-Life Engineering Software using Large Language Models",
+      "year": 2025,
+      "authors": [
+        "Tim Rosenbach",
+        "David Heidrich",
+        "Alexander Weinert"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2505.17839v1",
+      "doi": "10.1109/ICSTW64639.2025.10962502",
+      "published": true
+    }
+  ],
+  "search": {
+    "queries_used": [
+      "LLM unit test generation embedded C",
+      "large language model software testing code generation"
+    ],
+    "kept_papers": [
+      "P8",
+      "P14"
+    ],
+    "dropped_papers": [
+      "P1: Particle-detector reconstruction; unrelated to LLM-generated embedded-C unit tests.",
+      "P2: Physics book about B factories; unrelated to software testing.",
+      "P3: Particle-physics observation; unrelated to software testing.",
+      "P4: Particle-physics study; unrelated to software testing.",
+      "P5: Particle-production measurement; unrelated to software testing.",
+      "P6: Particle-physics measurement; unrelated to software testing.",
+      "P7: Particle-physics measurement; unrelated to software testing.",
+      "P9: Code-model instruction-tuning and code-generation capability, not unit-test generation or embedded C.",
+      "P10: Testing deep-learning systems, not using LLMs to generate software unit tests.",
+      "P11: Java code-text generation, not software testing.",
+      "P12: Test prioritization with ranking models, not LLM-generated tests.",
+      "P13: Peer code review perceptions, not LLM test generation.",
+      "P15: Model-driven generative software, not LLM test generation."
+    ],
+    "notes": "The search found no clearly direct arXiv matches for LLM-generated unit tests specifically for embedded C. P8, “ChatGPT and Software Testing Education: Promises & Perils,” is broadly relevant but indirect; full-text retrieval returned abstract only. P14, “Automated Testing of the GUI of a Real-Life Engineering Software using Large Language Models,” is adjacent evidence on LLM-based testing, but concerns GUI testing rather than embedded-C unit tests; its full text was retrieved.",
+    "papers_with_full_text": [
+      "P14"
+    ],
+    "enough_papers": false
+  },
+  "gap_report": {
+    "status": "partial",
+    "coverage": "partially_addressed",
+    "papers": [
+      {
+        "paper_id": "P8",
+        "covers": "not_addressed",
+        "covered_part": "The abstract evaluates ChatGPT answering questions in a software testing curriculum, not generating unit tests for embedded C.",
+        "quote": "we examine how well ChatGPT performs when tasked with answering common questions in a popular software testing curriculum.",
+        "section": "abstract",
+        "new_limitation": "The abstract does not establish limitations specific to unit-test generation or embedded C."
+      },
+      {
+        "paper_id": "P14",
+        "covers": "not_addressed",
+        "covered_part": "The paper evaluates exploratory GUI testing, not unit-test generation for embedded C.",
+        "quote": "we aimed to support developers in performing time-intensive exploratory GUI tests.",
+        "section": "results",
+        "new_limitation": "Its evaluation findings concern GUI testing and cannot directly establish limitations for embedded C unit-test generation."
+      }
+    ],
+    "gaps": [
+      {
+        "type": "inferred_across_papers",
+        "confidence": "high",
+        "description": "The supplied papers do not directly study LLMs generating unit tests for embedded C: P8 concerns answering curriculum questions, while P14 concerns exploratory GUI testing. Limitations in the target setting therefore remain unestablished by this evidence.",
+        "evidence": [
+          {
+            "paper_id": "P8",
+            "quote": "we examine how well ChatGPT performs when tasked with answering common questions in a popular software testing curriculum."
+          },
+          {
+            "paper_id": "P14",
+            "quote": "we aimed to support developers in performing time-intensive exploratory GUI tests."
+          }
+        ]
+      },
+      {
+        "type": "stated_by_authors",
+        "confidence": "high",
+        "description": "For its GUI-testing evaluation, P14 reports that it had no baseline of existing or known errors and used qualitative developer judgment instead of objective ground truth. It also identifies evaluation against manual testing as future work, requiring objective measures of exploratory testing’s efficiency and effectiveness. This is evidence about P14’s GUI-testing study, not embedded C unit-test generation.",
+        "evidence": [
+          {
+            "paper_id": "P14",
+            "quote": "there exists no baseline of existing or known errors against we can evaluate the results of our tool. Instead, we performed a qualitative evaluation of our tool and used the judgment of the software developers as an alternative to an objective ground truth."
+          },
+          {
+            "paper_id": "P14",
+            "quote": "Our main aim in these future research directions is to evaluate GERALLT against existing manual testing processes. This requires objective measures of the efficiency and effectiveness of exploratory testing."
+          }
+        ]
+      }
+    ],
+    "missing_data": [
+      "P8 is abstract-only; its limitations and full methods/results were not available.",
+      "P14's limitations section was not available."
+    ],
+    "security_flags": [],
+    "notes": "Revised Gap 2 to distinguish the claims supported by P14: the results state that no baseline was available and describe the qualitative substitute; the conclusion identifies comparison with manual testing and objective measures as future work. Neither paper directly answers the embedded C unit-test-generation question."
+  },
+  "verification": {
+    "verdict": "accept",
+    "quotes_checked": 6,
+    "unverified_quotes": [],
+    "unsupported_gaps": [],
+    "gap_checks": [
+      {
+        "gap_number": 1,
+        "status": "still_open",
+        "papers_checked": 40,
+        "by_source": {
+          "arXiv": 20,
+          "Semantic Scholar": 20
+        },
+        "matches": {
+          "Semantic Scholar": 10656
+        },
+        "unreachable": [],
+        "queries": [
+          "LLM embedded C unit test generation",
+          "embedded C test generation limitations"
+        ],
+        "may_address": [],
+        "reason": "The search found work on LLM-based C unit-test generation, but no abstract clearly studies the embedded-C setting identified as missing."
+      },
+      {
+        "gap_number": 2,
+        "status": "possibly_addressed",
+        "papers_checked": 35,
+        "by_source": {
+          "arXiv": 35
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "objective evaluation exploratory GUI testing",
+          "manual testing objective measures"
+        ],
+        "may_address": [
+          {
+            "id": "G2-7",
+            "title": "GUITestScape: Towards Open-set Evaluation on Exploratory GUI Testing",
+            "year": 2026,
+            "link": "http://arxiv.org/abs/2605.29532v2",
+            "source": "arXiv",
+            "venue": ""
+          }
+        ],
+        "reason": "G2-7 studies evaluation of exploratory GUI testing and explicitly identifies shortcomings in current evaluation, though its abstract does not establish that it provides the manual-testing comparison or objective efficiency and effectiveness measures described in the gap."
+      }
+    ],
+    "references": [
+      "Jalil, S., Rafi, S., LaToza, T. D., et al. (2023). ChatGPT and software testing education: Promises & perils. arXiv. https://doi.org/10.1109/ICSTW58534.2023.00078",
+      "Rosenbach, T., Heidrich, D., & Weinert, A. (2025). Automated testing of the GUI of a real-life engineering software using large language models. arXiv. https://doi.org/10.1109/ICSTW64639.2025.10962502"
+    ],
+    "feedback_for_agent_2": ""
+  }
+}

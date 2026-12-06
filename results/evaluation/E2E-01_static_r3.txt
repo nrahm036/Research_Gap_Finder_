@@ -1,0 +1,38 @@
+Question: How well do LLM-based code review tools work in practice?
+
+Papers found
+  P8 (2026) RovoDev Code Reviewer: A Large-Scale Online Evaluation of LLM-based Code Review Automation at Atlassian
+     http://arxiv.org/abs/2601.01129v2
+  P9 (2026) A Survey of Code Review Benchmarks and Evaluation Practices in Pre-LLM and LLM Era
+     http://arxiv.org/abs/2602.13377v2
+  P10 (2025) Previously on... Automating Code Review
+     http://arxiv.org/abs/2508.18003v1
+  P12 (2025) BitsAI-CR: Automated Code Review via LLM in Practice
+     http://arxiv.org/abs/2501.15134v1
+  P13 (2026) Gendered Prompting and LLM Code Review: How Gender Cues in the Prompt Shape Code Quality and Evaluation
+     http://arxiv.org/abs/2603.24359v1
+
+Gaps (partially addressed by the papers)
+  1. The evidence leaves open how reliably LLM-based code review works when relevant contextual information is missing or limited, and whether findings from short programming problems hold for full software projects. This gap is limited to context and task scope; these quotes do not establish a claim about transfer across organizations or real-world workflows.
+     Type: shared weakness, high confidence
+     P8: "it may generate incorrect or non-actionable feedback when contextual information is lacking (e.g., unknown programming languages, versions, or frameworks)."
+     P12: "our review rules, which currently focus primarily on function-level understanding with limited contextual information"
+     P13: "our prompts and tasks focus on short programming problems rather than full software projects."
+     Gap check: still open (37 other papers read: 37 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P8: limitations section not available.
+  - P9: limitations section not available.
+  - P12: limitations section not available.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Kla Tantithamthavorn, Yaotian Zou, Andy Wong, et al. (2026). RovoDev Code Reviewer: A Large-Scale Online Evaluation of LLM-based Code Review Automation at Atlassian. arXiv. https://doi.org/10.1145/3786583.3786851
+  - Taufiqul Islam Khan, Shaowei Wang, Haoxiang Zhang, et al. (2026). A Survey of Code Review Benchmarks and Evaluation Practices in Pre-LLM and LLM Era. arXiv. http://arxiv.org/abs/2602.13377v2
+  - Robert Heumüller, Frank Ortmeier (2025). Previously on... Automating Code Review. arXiv. http://arxiv.org/abs/2508.18003v1
+  - Tao Sun, Jian Xu, Yuanpeng Li, et al. (2025). BitsAI-CR: Automated Code Review via LLM in Practice. arXiv. http://arxiv.org/abs/2501.15134v1
+  - Lynn Janzen, Üveys Eroglu, Dorothea Kolossa, et al. (2026). Gendered Prompting and LLM Code Review: How Gender Cues in the Prompt Shape Code Quality and Evaluation. arXiv. http://arxiv.org/abs/2603.24359v1

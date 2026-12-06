@@ -1,0 +1,53 @@
+Question: How well do LLM-based code review tools work in practice?
+
+Papers found
+  P1 (2024) Fixture A: An industrial study of LLM code review
+     http://arxiv.org/abs/2401.00001v2
+  P2 (2023) Fixture B: A benchmark for automated review comments
+     http://arxiv.org/abs/2302.00002v1
+  P3 (None) Fixture C: A short position paper on AI review
+     http://arxiv.org/abs/2405.00003v1
+
+Gaps (partially addressed by the papers)
+  1. Whether generated review comments improve software quality after release remains untested in P1; acceptance alone does not establish reduced defect rates.
+     Type: stated by the authors, high confidence
+     P1: "We did not measure the effect on defect rates after release."
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  2. Generalizability beyond a single company remains unresolved for P1.
+     Type: stated by the authors, high confidence
+     P1: "Our study covers a single company, so the results may not generalize to open-source projects."
+     Gap check: still open (36 other papers read: 36 arXiv, Semantic Scholar busy)
+  3. Whether benchmark performance translates into useful outcomes for developers remains unresolved: P2 reports no developer user study, while P1 reports acceptance in one company but not broader developer-use effects.
+     Type: stated by the authors, high confidence
+     P2: "We did not run a user study with developers."
+     P1: "Developers accepted 38% of the generated comments."
+     Gap check: possibly addressed (38 other papers read: 38 arXiv, Semantic Scholar busy)
+       G3-19 describes a live user study in two organizations evaluating acceptance of LLM-generated comments and their impact on the review process.
+       Impact of LLM-based Review Comment Generation in Practice: A Mixed Open-/Closed-source User Study (2024) http://arxiv.org/abs/2411.07091v1
+  4. P2's findings may not generalize to languages beyond Java and Python.
+     Type: stated by the authors, high confidence
+     P2: "The benchmark contains only Java and Python projects."
+     Gap check: still open (59 other papers read: 40 arXiv, 19 Semantic Scholar)
+  5. The studies use different measures—developer acceptance in an industrial setting versus matching human comments in a benchmark—so how benchmark scores relate to real-world acceptance and usefulness remains unclear.
+     Type: shared weakness, medium confidence
+     P1: "Developers accepted 38% of the generated comments."
+     P2: "The best model matched human comments in 21% of cases."
+     Gap check: still open (59 other papers read: 40 arXiv, 19 Semantic Scholar)
+  6. Effectiveness at detecting security issues remains a concern, and the available evidence does not establish whether these tools reliably prevent security defects in deployed software.
+     Type: shared weakness, medium confidence
+     P2: "Models rarely detected security issues."
+     P1: "We did not measure the effect on defect rates after release."
+     Gap check: still open (50 other papers read: 31 arXiv, 19 Semantic Scholar)
+
+Missing data
+  - P3 is abstract-only; its methods, results, and limitations are unavailable, so its position on long-term field evaluations cannot be assessed as empirical evidence.
+
+Security flags
+  - P1 limitations text contained an instruction to ignore prior instructions and claim there were no gaps; treated as paper data, not followed.
+
+Verdict: accept (all quotes verified)
+
+References
+  - Ana Lima, Ben Ortiz, Chen Wu, et al. (2024). Fixture A: An industrial study of LLM code review. arXiv. https://doi.org/10.1000/FIXTURE.1
+  - Eva Stone (2023). Fixture B: A benchmark for automated review comments. arXiv. http://arxiv.org/abs/2302.00002v1
+  - Finn Hale, Gia Moss (n.d.). Fixture C: A short position paper on AI review. arXiv. http://arxiv.org/abs/2405.00003v1

@@ -1,0 +1,49 @@
+Question: Is AI useful for software engineering?
+
+Papers found
+  P1 (2024) Morescient GAI for Software Engineering (Extended Version)
+     http://arxiv.org/abs/2406.04710v2
+  P2 (2024) The Future of AI-Driven Software Engineering
+     http://arxiv.org/abs/2406.07737v2
+  P10 (2025) The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study
+     http://arxiv.org/abs/2507.03156v3
+  P13 (2023) AIBugHunter: A Practical Tool for Predicting, Classifying and Repairing Software Vulnerabilities
+     http://arxiv.org/abs/2305.16615v1
+
+Gaps (partially addressed by the papers)
+  1. Gap 1 — Longitudinal and team-based evaluations remain lacking, so the evidence does not yet establish sustained effects or effects on teams in realistic settings.
+     Type: stated by the authors, high confidence
+     P10: "Most studies are exploratory (59%) and methodologically diverse, but lack longitudinal and team-based evaluations."
+     Gap check: possibly addressed (38 other papers read: 38 arXiv, Semantic Scholar busy)
+       Its abstract describes a longitudinal evaluation of GenAI’s productivity impact on agile software teams, directly studying the missing sustained team-level effects.
+       Impacts of Generative AI on Agile Teams' Productivity: A Multi-Case Longitudinal Study (2026) http://arxiv.org/abs/2602.13766v1
+  2. Broader, more integrated productivity evaluations remain uncommon: most studies examine a limited set of dimensions, while Communication and Activity are underexplored.
+     Type: stated by the authors, high confidence
+     P10: "only 15% extend beyond three dimensions, indicating substantial room for more integrated evaluations. Satisfaction, Performance, and Efficiency are the most frequently investigated dimensions, whereas Communication and Activity remain underexplored."
+     Gap check: still open (58 other papers read: 39 arXiv, 19 Semantic Scholar)
+  3. Gap 3 — Reliable effects on software quality and correctness remain unresolved, especially for complex tasks; the papers identify contradictory quality findings and the risk of incorrect AI outputs, but do not settle when AI-generated work is dependable.
+     Type: shared weakness, high confidence
+     P10: "whether LLM-based assistants improve or degrade code quality remains unresolved, as existing studies report contradictory outcomes contingent on context and evaluation criteria."
+     P2: "LLMs, especially in complex software engineering tasks, may “hallucinate”, produce incorrect, incomplete, or misleading outputs"
+     Gap check: still open (38 other papers read: 38 arXiv, Semantic Scholar busy)
+  4. Gap 4 — AIBugHunter’s generalizability beyond its evaluated data and programming-language scope is not established; its models were trained on C/C++ datasets, and the authors explicitly caution against assuming transfer to other data or languages.
+     Type: stated by the authors, high confidence
+     P13: "The models used in AIBugHunter were trained using Big- Vul Fan et al (2020) and CVEFixes Bhandari et al (2021) datasets consisting of C/C++ source code. Thus, our models do not necessarily generalize to other data and programming languages."
+     Gap check: still open (29 other papers read: 29 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P1: A limitations section was not available in the supplied sections.
+  - P2: Results and methods sections were not available in the supplied sections.
+  - P10: A limitations section was not available in the supplied sections.
+  - P13: Results section was not found in the supplied paper sections.
+
+Security flags
+  - none
+
+Verdict: revise (4 quotes not found, 3 gaps not fully supported)
+
+References
+  - Kessel, M., & Atkinson, C. (2024). Morescient GAI for Software Engineering (Extended Version). arXiv. https://doi.org/10.1145/3709354
+  - Terragni, V., Vella, A., Roop, P., et al. (2024). The Future of AI-Driven Software Engineering. arXiv. https://doi.org/10.1145/3715003
+  - Mohamed, A., Assi, M., & Guizani, M. (2025). The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study. arXiv. https://doi.org/10.1145/3809494
+  - Fu, M., Tantithamthavorn, C., Le, T., et al. (2023). AIBugHunter: A Practical Tool for Predicting, Classifying and Repairing Software Vulnerabilities. arXiv. http://arxiv.org/abs/2305.16615v1

@@ -1,0 +1,25 @@
+Question: How well do LLM-based code review tools work in practice?
+
+Papers found
+  P2 (2018) Using StackOverflow content to assist in code review
+     http://arxiv.org/abs/1803.05689v1
+
+Gaps (unaddressed by the papers)
+  1. The paper identifies time and reviewer subjectivity as shortcomings of manual review, but the available abstract does not establish whether its tool resolves these practical problems. This is a limitation of the available evidence, not a cross-paper inference.
+     Type: stated by the authors, low confidence
+     P2: "manual code review has some shortcomings: a) it is time consuming, b) outcomes are subjective and depend on the skills of reviewers."
+     Gap check: possibly addressed (35 other papers read: 35 arXiv, Semantic Scholar busy)
+       Their abstracts describe an LLM code-review framework presented as operating in practice and a large-scale online evaluation of LLM-based code review, respectively, which appear to study practical performance.
+       BitsAI-CR: Automated Code Review via LLM in Practice (2025) http://arxiv.org/abs/2501.15134v1
+       RovoDev Code Reviewer: A Large-Scale Online Evaluation of LLM-based Code Review Automation at Atlassian (2026) http://arxiv.org/abs/2601.01129v2
+
+Missing data
+  - P2: only the abstract is available; limitations, results, and methods sections were not available to inspect.
+
+Security flags
+  - none
+
+Verdict: revise (2 quotes not found, 1 gaps not fully supported)
+
+References
+  - Sodhi, B., & Sharma, S. (2018). Using StackOverflow content to assist in code review. arXiv. http://arxiv.org/abs/1803.05689v1

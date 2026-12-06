@@ -1,0 +1,34 @@
+Question: What are the limitations of using large language models to generate unit tests for embedded C software?
+
+Papers found
+  P8 (2023) ChatGPT and Software Testing Education: Promises & Perils
+     http://arxiv.org/abs/2302.03287v3
+  P14 (2025) Automated Testing of the GUI of a Real-Life Engineering Software using Large Language Models
+     http://arxiv.org/abs/2505.17839v1
+
+Gaps (partially addressed by the papers)
+  1. The supplied papers do not directly study LLMs generating unit tests for embedded C: P8 concerns answering curriculum questions, while P14 concerns exploratory GUI testing. Limitations in the target setting therefore remain unestablished by this evidence.
+     Type: shared weakness, high confidence
+     P8: "we examine how well ChatGPT performs when tasked with answering common questions in a popular software testing curriculum."
+     P14: "we aimed to support developers in performing time-intensive exploratory GUI tests."
+     Gap check: still open (40 other papers read: 20 arXiv, 20 Semantic Scholar)
+  2. For its GUI-testing evaluation, P14 reports that it had no baseline of existing or known errors and used qualitative developer judgment instead of objective ground truth. It also identifies evaluation against manual testing as future work, requiring objective measures of exploratory testing’s efficiency and effectiveness. This is evidence about P14’s GUI-testing study, not embedded C unit-test generation.
+     Type: stated by the authors, high confidence
+     P14: "there exists no baseline of existing or known errors against we can evaluate the results of our tool. Instead, we performed a qualitative evaluation of our tool and used the judgment of the software developers as an alternative to an objective ground truth."
+     P14: "Our main aim in these future research directions is to evaluate GERALLT against existing manual testing processes. This requires objective measures of the efficiency and effectiveness of exploratory testing."
+     Gap check: possibly addressed (35 other papers read: 35 arXiv, Semantic Scholar busy)
+       G2-7 studies evaluation of exploratory GUI testing and explicitly identifies shortcomings in current evaluation, though its abstract does not establish that it provides the manual-testing comparison or objective efficiency and effectiveness measures described in the gap.
+       GUITestScape: Towards Open-set Evaluation on Exploratory GUI Testing (2026) http://arxiv.org/abs/2605.29532v2
+
+Missing data
+  - P8 is abstract-only; its limitations and full methods/results were not available.
+  - P14's limitations section was not available.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Jalil, S., Rafi, S., LaToza, T. D., et al. (2023). ChatGPT and software testing education: Promises & perils. arXiv. https://doi.org/10.1109/ICSTW58534.2023.00078
+  - Rosenbach, T., Heidrich, D., & Weinert, A. (2025). Automated testing of the GUI of a real-life engineering software using large language models. arXiv. https://doi.org/10.1109/ICSTW64639.2025.10962502

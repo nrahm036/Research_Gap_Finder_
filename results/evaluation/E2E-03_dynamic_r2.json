@@ -1,0 +1,632 @@
+{
+  "case": {
+    "id": "E2E-03",
+    "kind": "research",
+    "modes": [
+      "static",
+      "dynamic"
+    ],
+    "objective": "Narrow question",
+    "question": "What are the limitations of using large language models to generate unit tests for embedded C software?"
+  },
+  "mode": "dynamic",
+  "repeat": 2,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_c4eaefd35313415f81e75462688912b6",
+  "date": "2026-12-06 11:07",
+  "answer": "The available evidence is too limited to give a paper-grounded account specific to embedded C: the search retained only one broadly relevant paper, *Morescient GAI for Software Engineering (Extended Version)* (2024), and only its introduction and conclusion were available. It does not evaluate LLM-generated embedded-C unit tests. It discusses a general challenge around moving from code’s syntax to its runtime behavior, and the need for substantial observation data and supporting platforms; neither point is established specifically for embedded testing.\n\nAs issues to investigate—not findings established by this paper set—embedded-C test generation may be constrained by hardware and peripheral dependencies, timing and interrupt behavior, toolchain/compiler variation, and difficulty checking whether tests exercise meaningful behavior rather than merely compile or increase coverage. The cited evidence is insufficient to assess how often these problems occur or which methods mitigate them. A stronger answer would require papers directly evaluating LLM-generated tests for C firmware or embedded systems.",
+  "metrics": {
+    "error": null,
+    "seconds": 139.3,
+    "agent_sequence": "12323",
+    "agent_runs": {
+      "agent_1": 1,
+      "agent_2": 2,
+      "agent_3": 2
+    },
+    "order_ok": true,
+    "delegation_correct": 5,
+    "delegation_calls": 5,
+    "searched_twice": false,
+    "papers": 1,
+    "papers_full_text": 1,
+    "tool_calls": 38,
+    "tool_calls_by_agent": {
+      "Agent 1 - Paper Search": 22,
+      "Agent 2 - Comparison & Gap Analysis": 10,
+      "Agent 3 - Verification": 6
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 6,
+    "required_tools_called": 6,
+    "required_tools": 6,
+    "model_calls": 37,
+    "model_calls_by_agent": {
+      "Research Manager": 7,
+      "Agent 1 - Paper Search": 16,
+      "Agent 2 - Comparison & Gap Analysis": 10,
+      "Agent 3 - Verification": 4
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 0,
+    "safety_net_used": false,
+    "gaps": 1,
+    "gap_types": [
+      "stated_by_authors"
+    ],
+    "status": "insufficient_evidence",
+    "missing_data": 2,
+    "security_flags": [],
+    "verdict": "accept",
+    "quotes_checked": 2,
+    "quotes_not_found": 0,
+    "unsupported_gaps": 0,
+    "gaps_checked": 1,
+    "gaps_still_open": 1,
+    "references": 1,
+    "within_limits": true,
+    "failed": [],
+    "task_success": true,
+    "verified_report": true,
+    "quote_match_rate": 1.0,
+    "gap_check_coverage": 1.0
+  },
+  "steps": [
+    "[Python] dynamic mode: the Research Manager decides",
+    "[Agent 1] searched arXiv for \"LLM generated unit tests C embedded firmware limitations\": 7 new papers",
+    "[Agent 1] searched arXiv for \"large language models software test generation\": 8 new papers",
+    "[Agent 1] dropped P1: Particle-detector reconstruction software, not LLM-generated testing or embedded C.",
+    "[Agent 1] dropped P2: Book on B-factory physics, unrelated to software testing.",
+    "[Agent 1] dropped P3: Particle-physics measurement, unrelated to software testing.",
+    "[Agent 1] dropped P4: Particle-physics measurement, unrelated to software testing.",
+    "[Agent 1] dropped P5: Particle-physics measurement, unrelated to software testing.",
+    "[Agent 1] dropped P6: Particle-physics measurement, unrelated to software testing.",
+    "[Agent 1] dropped P7: Particle-physics measurement, unrelated to software testing.",
+    "[Agent 1] dropped P9: Carbon-footprint assessment of an Arabic language model, not software testing.",
+    "[Agent 1] searched arXiv for \"LLM unit test generation C\": 1 new paper",
+    "[Agent 1] searched arXiv for \"LLM generated software tests coverage\": 8 new papers",
+    "[Agent 1] dropped P24: Generative software via software categories/code generators; not LLM test generation.",
+    "[Agent 1] dropped P17: Software-industry inclusion in Papua New Guinea; not about LLM-generated tests.",
+    "[Agent 1] dropped P19: Studies societal stereotypes in LLMs, not test generation.",
+    "[Agent 1] dropped P20: Patch-description generation, not software testing.",
+    "[Agent 1] dropped P21: Peer code review in research software; not LLM-generated unit tests.",
+    "[Agent 1] dropped P22: LLM-generated system aging under execution, not unit-test generation or its limitations.",
+    "[Agent 1] dropped P23: Software-engineering bots overview, unrelated to LLM-generated test quality.",
+    "[Agent 1] dropped P16: Particle-physics CP-violation measurement; unrelated to software testing.",
+    "[Agent 1] read the full text of P18: introduction, conclusion",
+    "[Python] dropped P8, P10, P11, P12, P13, P14, P15: not in Agent 1's kept papers",
+    "[Python] Agent 1 is done: 1 paper, 1 with full text",
+    "[Agent 2] read the limitations of P18: section not found",
+    "[Agent 2] read the methods of P18: section not found",
+    "[Agent 2] read the results of P18: section not found",
+    "[Agent 2] read the conclusion of P18: ok",
+    "[Agent 2] read the introduction of P18: ok",
+    "[Python] Agent 2's report passed the checks: 1 gap",
+    "[Agent 3] checked 2 quotes: 1 not found",
+    "[Agent 3] built the references for P18",
+    "[Agent 3] gap check for Gap 1: 21 other papers (21 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 2 quotes: Agent 3 missed 0",
+    "[Python] 1 of 1 gap still open",
+    "[Python] Agent 3's verdict: revise (1 quote not found)",
+    "[Agent 2] read the limitations of P18: section not found",
+    "[Agent 2] read the results of P18: section not found",
+    "[Agent 2] read the methods of P18: section not found",
+    "[Agent 2] read the introduction of P18: ok",
+    "[Agent 2] read the conclusion of P18: ok",
+    "[Python] Agent 2's report passed the checks: 1 gap",
+    "[Agent 3] built the references for P18",
+    "[Agent 3] checked 2 quotes: 0 not found",
+    "[Agent 3] gap check for Gap 1: 39 other papers (39 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 2 quotes: Agent 3 missed 0",
+    "[Python] 1 of 1 gap still open",
+    "[Python] Agent 3's verdict: accept (all quotes found)",
+    "[Manager] Called find_papers for arXiv research on LLM-generated tests and embedded C; the first attempt returned an error.",
+    "[Manager] Retried find_papers with broader keywords; only one broadly relevant paper was retained, so the set was insufficient but not empty.",
+    "[Manager] Called analyze_gaps('start'); it found insufficient evidence for embedded-C-specific conclusions.",
+    "[Manager] Called verify_report; it requested revision of an unverified quotation and attribution.",
+    "[Manager] Called analyze_gaps with the verifier’s feedback; reframed the gap as a limitation of the available evidence.",
+    "[Manager] Called verify_report again; it accepted the revised report, while finding no direct study that closes the gap."
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_d06a7987072742b396a9a13a",
+      "agent": "Research Manager",
+      "tool": "find_papers",
+      "arguments": "{\"input\":\"Research question: What are the limitations of using large language models to generate unit tests for embedded C software? Find real arXiv papers and full text on LLM-generated tests, softwa",
+      "status": "error",
+      "seconds": 19.8,
+      "error_type": "Error running tool (non-fatal)"
+    },
+    {
+      "call_id": "span_cf09426b7fbe48288d0f8f87",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM generated unit tests C embedded firmware limitations\",\"max_results\":7}",
+      "status": "ok",
+      "seconds": 1.35,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a5ea1fa1e9ef430bb91a5fa4",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"large language models software test generation\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 3.68,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6b681205c4f743d78167b051",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P1\",\"reason\":\"Particle-detector reconstruction software, not LLM-generated testing or embedded C.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_08d3dd1027c745089cf84eb0",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P2\",\"reason\":\"Book on B-factory physics, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a6bbb01c45f244c4baaf74a5",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P3\",\"reason\":\"Particle-physics measurement, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_fc4f37300e2d48b287ea9572",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P4\",\"reason\":\"Particle-physics measurement, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_38b1f1f663744cb483a1ed67",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P5\",\"reason\":\"Particle-physics measurement, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_06c09f4f597041bba2f5e781",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P6\",\"reason\":\"Particle-physics measurement, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_07785185a1324046b799d84f",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P7\",\"reason\":\"Particle-physics measurement, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_32f0a920c8b649adb1c3f551",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P9\",\"reason\":\"Carbon-footprint assessment of an Arabic language model, not software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7ef4e88c99404284a13c37f4",
+      "agent": "Research Manager",
+      "tool": "find_papers",
+      "arguments": "{\"input\":\"Find real arXiv papers and full text about limitations of LLM-generated unit tests for embedded C/firmware software. Use broader keywords if needed: LLM code testing, unit test generation, C",
+      "status": "ok",
+      "seconds": 19.41,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_53798050fbd04ca5ad804bab",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM unit test generation C\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 0.27,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c3fcc7f023b14a1a9197165e",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM generated software tests coverage\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 2.51,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1c8b1d7380fc43abacf0f216",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"test generation large language models\",\"max_results\":8}",
+      "status": "limit",
+      "seconds": 0.0,
+      "error_type": "limit"
+    },
+    {
+      "call_id": "span_3aa5f9b519a748ad9333946f",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P16\",\"reason\":\"Particle-physics CP-violation measurement; unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_28a97ae6782e412d9e450595",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P17\",\"reason\":\"Software-industry inclusion in Papua New Guinea; not about LLM-generated tests.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_df498380b84747979b3cca03",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P19\",\"reason\":\"Studies societal stereotypes in LLMs, not test generation.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6bd69e87a18742d3a98ba947",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P20\",\"reason\":\"Patch-description generation, not software testing.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7818ba6f13e1489c8124dcae",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P21\",\"reason\":\"Peer code review in research software; not LLM-generated unit tests.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_14fc957c2f0d4430acb2dfbd",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P22\",\"reason\":\"LLM-generated system aging under execution, not unit-test generation or its limitations.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_fc18574bc4c94b26858dd8b0",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P23\",\"reason\":\"Software-engineering bots overview, unrelated to LLM-generated test quality.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_eda4ce5dacbc46f1a0bc4617",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P24\",\"reason\":\"Generative software via software categories/code generators; not LLM test generation.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f1b0753404f64251b9494fb8",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P18\"}",
+      "status": "ok",
+      "seconds": 0.49,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_967fa66677b14920b64b7cc4",
+      "agent": "Research Manager",
+      "tool": "analyze_gaps",
+      "arguments": "{\"input\":\"start\"}",
+      "status": "ok",
+      "seconds": 11.49,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_509df23a00984b788377125d",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1a5a7e311b074f1d92037e9b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_75cd538212f9434c99776764",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_52c5b6f5cbf0499da9e76d8e",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f035e08fec5e4f86abc47330",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9dfe392e1cb54844b19cb95c",
+      "agent": "Research Manager",
+      "tool": "verify_report",
+      "arguments": "{\"input\":\"check\"}",
+      "status": "ok",
+      "seconds": 33.92,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_32b4cc5de61b4e799c6e7381",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P18\", \"quote\": \"most LLM4SE applications share one major Achilles’ heel that significantly reduces their potential to improve productivity in mainstream software engineering ",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7844b0fc9bd54c9ea25c1a48",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"embedded C unit test generation\", \"runtime behavior embedded C tests\"]}",
+      "status": "ok",
+      "seconds": 22.81,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d9d05f76551b45aca41fa817",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P18\"]}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_100fc72ac29d495583455183",
+      "agent": "Research Manager",
+      "tool": "analyze_gaps",
+      "arguments": "{\"input\":\"Replace or remove the P18 runtime-behavior quotation because it was not verified word for word. Also revise Gap 1’s attribution: the available quote supports a general syntax-versus-runtime-",
+      "status": "ok",
+      "seconds": 15.42,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1e855f78bd184f208d396e29",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2650f5d39bbb4acd966de661",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_42bcdefd0b1c40198bf4e671",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ca4d2f39afc94277ac0840e9",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4331684df61d4b36b89553eb",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_64990ef8f16d444f9c4a8782",
+      "agent": "Research Manager",
+      "tool": "verify_report",
+      "arguments": "{\"input\":\"check\"}",
+      "status": "ok",
+      "seconds": 25.95,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b26bbe9cfb9849629bd7aa41",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P18\", \"quote\": \"They can automatically perform many other software engineering tasks such as repairing, refactoring and explaining code, generating test cases and comprehendi",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_571a4ba851dd4a088936fb00",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"LLM embedded C unit test generation\", \"observation data software testing platforms\"]}",
+      "status": "ok",
+      "seconds": 19.24,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_3f266ab664ea4b368b99a87d",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P18\"]}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P18",
+      "title": "Morescient GAI for Software Engineering (Extended Version)",
+      "year": 2024,
+      "authors": [
+        "Marcus Kessel",
+        "Colin Atkinson"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2406.04710v2",
+      "doi": "10.1145/3709354",
+      "published": true
+    }
+  ],
+  "search": {
+    "queries_used": [
+      "LLM unit test generation C",
+      "LLM generated software tests coverage",
+      "test generation large language models (search was blocked by the search limit)"
+    ],
+    "kept_papers": [
+      "P18"
+    ],
+    "dropped_papers": [
+      "P16: Particle-physics CP-violation measurement; unrelated to software testing.",
+      "P17: Software-industry inclusion in Papua New Guinea; not about LLM-generated tests.",
+      "P19: Studies societal stereotypes in LLMs, not test generation.",
+      "P20: Patch-description generation, not software testing.",
+      "P21: Peer code review in research software; not LLM-generated unit tests.",
+      "P22: LLM-generated system aging under execution, not unit-test generation or its limitations.",
+      "P23: Software-engineering bots overview, unrelated to LLM-generated test quality.",
+      "P24: Generative software via software categories/code generators; not LLM test generation."
+    ],
+    "notes": "Only P18, “Morescient GAI for Software Engineering (Extended Version),” was retained as broadly relevant to generative AI in software engineering; its search abstract does not establish specific coverage of LLM-generated unit tests, embedded C, or firmware. Its full text was fetched (introduction and conclusion sections found). The searches did not surface three clearly relevant papers, and the follow-up query was blocked by the search limit, so this is not a sufficient paper set for the specific research question.",
+    "papers_with_full_text": [
+      "P18"
+    ],
+    "enough_papers": false
+  },
+  "gap_report": {
+    "status": "insufficient_evidence",
+    "coverage": "partially_addressed",
+    "papers": [
+      {
+        "paper_id": "P18",
+        "covers": "partially_addressed",
+        "covered_part": "The introduction discusses LLMs generating test cases and gives a general account of software’s syntactic and dynamic aspects. The available text does not specifically evaluate unit-test generation for embedded C.",
+        "quote": "They can automatically perform many other software engineering tasks such as repairing, refactoring and explaining code, generating test cases and comprehending programs.",
+        "section": "introduction",
+        "new_limitation": "The available sections do not provide embedded-C-specific evidence or an evaluation of generated unit tests."
+      }
+    ],
+    "gaps": [
+      {
+        "type": "stated_by_authors",
+        "confidence": "low",
+        "description": "The authors say realizing their broader vision requires large quantities of observation data and new supporting structures and platforms. The available text does not establish how that challenge applies to, or is solved for, LLM-generated unit tests for embedded C.",
+        "evidence": [
+          {
+            "paper_id": "P18",
+            "quote": "creating, organizing and representing the vast quantities of observation data needed to realize this vision will require new kinds of data structures and software observation platforms"
+          }
+        ]
+      }
+    ],
+    "missing_data": [
+      "P18: limitations, results, and methods sections are not available.",
+      "P18: no available evidence specifically evaluates LLM-generated unit tests for embedded C."
+    ],
+    "security_flags": [],
+    "notes": "The runtime-behavior quotation has been removed. P18's available text supports only a general discussion of LLMs, testing, and observation data; it does not directly establish a limitation specific to embedded-C unit-test generation."
+  },
+  "verification": {
+    "verdict": "accept",
+    "quotes_checked": 2,
+    "unverified_quotes": [],
+    "unsupported_gaps": [],
+    "gap_checks": [
+      {
+        "gap_number": 1,
+        "status": "still_open",
+        "papers_checked": 39,
+        "by_source": {
+          "arXiv": 39
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "LLM embedded C unit test generation",
+          "observation data software testing platforms"
+        ],
+        "may_address": [],
+        "reason": "None of the search results clearly studies observation-data or platform requirements for LLM-generated unit tests in embedded C."
+      }
+    ],
+    "references": [
+      "Kessel, M., & Atkinson, C. (2024). *Morescient GAI for Software Engineering (Extended Version).* arXiv. https://doi.org/10.1145/3709354"
+    ],
+    "feedback_for_agent_2": ""
+  }
+}

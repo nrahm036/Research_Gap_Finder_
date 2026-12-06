@@ -1,0 +1,39 @@
+Question: How do ambient visual indicators (e.g., LED rings vs. screen icons) on smart office HMI panels affect occupant awareness of tracking sensors?
+
+Papers found
+  P8 (2013) Extended Capabilities for a Privacy-Enhanced Participatory Sensing Infrastructure (PEPSI)
+     http://arxiv.org/abs/1308.2921v1
+  P12 (2021) Bolder is Better: Raising User Awareness through Salient and Concise Privacy Notices
+     http://arxiv.org/abs/2101.08021v1
+  P14 (2025) Privacy-Aware Ambient Audio Sensing for Healthy Indoor Spaces
+     http://arxiv.org/abs/2512.12471v1
+
+Gaps (partially addressed by the papers)
+  1. The papers do not resolve the central comparison: whether an ambient LED ring or a screen-based icon better raises occupant awareness of tracking sensors. P12 studies screen-based privacy notices, while P14 describes ambient sensing, but the available evidence does not test either indicator against the other.
+     Type: shared weakness, high confidence
+     P12: "we varied three levels of saliency of the notices: 1 The complete survey questionnaire, stimulus material, and experimental data are available at https://osf.io/kam3y/ ."
+     P14: "My research explores the untapped potential of ambient audio sensing to estimate key transmission risk factors"
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  2. Whether notice-awareness results generalize from a controlled computer-screen study to real-world use remains open. This is a limitation of the adjacent notice study, not a direct test of office HMI indicators.
+     Type: stated by the authors, high confidence
+     P12: "a field study with a real app that runs un smartphones would be required to evaluate the degree to which our results hold in the field."
+     Gap check: still open (39 other papers read: 39 arXiv, Semantic Scholar busy)
+  3. The available evidence does not establish how awareness of sensing works in occupied offices: the notice study uses a lab-like app interaction, and the indoor-audio paper’s available text describes sensing goals rather than awareness outcomes.
+     Type: shared weakness, medium confidence
+     P12: "the app was used in a laboratory-like setting following a specific protocol (e.g., pre-defined screen flow) with limited app functionality"
+     P14: "This work lays the foundation for privacy-aware airborne risk monitoring using everyday devices."
+     Gap check: still open (39 other papers read: 39 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P8: limitations, results, and methods sections were not available; conclusions about indicator effects or study limitations cannot be drawn from the discussion alone.
+  - P14: results, methods, and limitations sections were not available; the available abstract and introduction do not establish evaluation outcomes for occupant awareness.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - De Cristofaro, E., & Soriente, C. (2013). Extended Capabilities for a Privacy-Enhanced Participatory Sensing Infrastructure (PEPSI). arXiv. http://arxiv.org/abs/1308.2921v1
+  - Ebert, N., Ackermann, K. A., & Scheppler, B. (2021). Bolder is Better: Raising User Awareness through Salient and Concise Privacy Notices. arXiv. https://doi.org/10.1145/3411764.3445516
+  - Chhaglani, B. (2025). Privacy-Aware Ambient Audio Sensing for Healthy Indoor Spaces. arXiv. https://doi.org/10.1145/3711875.3736681

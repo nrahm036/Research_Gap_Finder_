@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Gap Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the question</a>
+<div class="app" id="app">
+
+  <!-- Saved searches (archive). Kept on this computer for the user; the agents never read them. -->
+  <aside class="sidebar" id="sidebar" aria-label="Saved searches">
+    <div class="side-head">
+      <span class="wordmark"><span class="wordmark-mark" aria-hidden="true"></span>Gap Finder</span>
+      <button class="icon-btn" id="hide-side" type="button" aria-label="Hide saved searches" title="Hide saved searches ([)">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM8 3v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+    <button class="new-btn" id="new-run" type="button">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      New question
+    </button>
+    <div class="filter">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="filter" type="search" placeholder="Search saved questions" aria-label="Search saved questions" autocomplete="off">
+    </div>
+    <p class="shelf-label">Saved searches</p>
+    <nav class="run-list" id="run-list" aria-label="Saved searches"></nav>
+    <p class="side-note">Saved on this computer only. Each new question starts fresh: the agents never read past searches.</p>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    <header class="topbar">
+      <button class="icon-btn" id="show-side" type="button" aria-label="Show saved searches" title="Show saved searches ([)">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <span class="crumb" id="crumb">New question</span>
+      <button class="text-btn" id="help-btn" type="button" aria-haspopup="dialog">How it works</button>
+    </header>
+
+    <!-- New question: the form -->
+    <section class="stage" id="stage">
+      <div class="stage-copy">
+        <h1>What hasn't research answered yet?</h1>
+        <p class="lede">Ask a research question. Four agents find real papers on arXiv, compare them, check every quote, and list the research gaps that are still open.</p>
+        <form id="ask" class="ask" novalidate>
+          <label for="question" class="sr-only">Your research question</label>
+          <textarea id="question" rows="3" maxlength="500" placeholder="For example: How well do LLM-based code review tools work in practice?" aria-describedby="count note"></textarea>
+          <div class="ask-row">
+            <span class="count" id="count" aria-live="polite">0 of 500 characters</span>
+            <span class="hint-short" id="hint-short" hidden>Short questions often give vague results. Try adding what, where or for whom.</span>
+            <button class="primary" id="run" type="submit" disabled>Find gaps</button>
+          </div>
+          <p class="note" id="note" role="alert"></p>
+        </form>
+        <div class="examples" aria-label="Example questions">
+          <p class="examples-label">Or start from an example</p>
+          <div class="ex-list">
+            <button type="button" class="chip">How well do LLM-based code review tools work in practice?</button>
+            <button type="button" class="chip">What are the limitations of using LLMs to generate unit tests?</button>
+            <button type="button" class="chip">Does chain-of-thought prompting improve code generation?</button>
+          </div>
+        </div>
+      </div>
+      <div class="closed-wrap" aria-hidden="true" title="Type your question to write its title">
+        <div class="book3d" id="book3d">
+          <div class="b-front" id="cover-front"></div>
+          <div class="b-back"></div>
+          <div class="b-spine" id="b-spine"></div>
+          <div class="b-pages"></div>
+          <div class="b-pages-top"></div>
+        </div>
+        <div class="book-shadow"></div>
+      </div>
+    </section>
+
+    <!-- A search (running or saved): its title, then two panels -->
+    <section class="run" id="run-view" hidden>
+      <div class="run-head">
+        <div class="run-title">
+          <p class="run-meta" id="run-meta"></p>
+          <h1 id="run-question"></h1>
+        </div>
+        <button class="ghost" id="stop" type="button" hidden title="Stops after the step the agent is doing now">Stop search</button>
+        <!-- The report: only created when the user asks (human approval) -->
+        <section class="report" id="report" hidden aria-labelledby="report-title">
+          <h2 id="report-title" class="sr-only">Report</h2>
+          <fieldset class="formats">
+            <legend class="sr-only">File type for the report</legend>
+            <label title="To share or print"><input type="radio" name="format" value="pdf" checked> PDF</label>
+            <label title="To edit later"><input type="radio" name="format" value="docx"> Word</label>
+          </fieldset>
+          <button class="primary" id="download" type="button" title="Built from the checked results only; no AI writes it">Create report</button>
+          <p class="warn" id="report-warn" hidden></p>
+        </section>
+      </div>
+      <div class="spread-wrap">
+        <div class="spread" id="spread">
+          <article class="page left" aria-label="Summary">
+            <div class="page-scroll" id="left-page"></div>
+            <div class="folio">1</div>
+          </article>
+          <article class="page right" aria-label="Results">
+            <div class="tabs" id="tabs" role="tablist" aria-label="Pages" hidden>
+              <button type="button" role="tab" id="tab-overview" data-tab="overview" data-name="Overview" aria-controls="right-page">1. Overview</button>
+              <button type="button" role="tab" id="tab-gaps" data-tab="gaps" data-name="Gaps" aria-controls="right-page">2. Gaps <span class="badge" id="n-gaps"></span></button>
+              <button type="button" role="tab" id="tab-papers" data-tab="papers" data-name="Papers" aria-controls="right-page">3. Papers <span class="badge" id="n-papers"></span></button>
+              <button type="button" role="tab" id="tab-sources" data-tab="sources" data-name="Notes &amp; references" aria-controls="right-page">4. Notes &amp; references</button>
+              <button type="button" role="tab" id="tab-steps" data-tab="steps" data-name="Steps" aria-controls="right-page">5. Steps <span class="badge" id="n-steps"></span></button>
+            </div>
+            <div class="page-scroll" id="right-page" role="tabpanel" tabindex="0"></div>
+            <nav class="pager" id="pager" aria-label="Pages" hidden>
+              <button type="button" class="ghost" id="prev-page">Previous</button>
+              <span id="page-no"></span>
+              <button type="button" class="ghost" id="next-page">Next</button>
+            </nav>
+            <div class="folio">2</div>
+          </article>
+          <div class="flap" aria-hidden="true"></div>
+        </div>
+        <div class="ribbons" id="ribbons" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="help" id="help" aria-labelledby="help-title">
+  <form method="dialog" class="help-inner">
+    <div class="dlg-head"><h2 id="help-title">How it works</h2>
+      <button class="dlg-x" value="close" aria-label="Close" title="Close">&times;</button></div>
+    <p class="help-lead">Ask one research question. Four agents find real papers, compare them and list the gaps that are still open.</p>
+
+    <h3>How a search runs</h3>
+    <div class="flow">
+      <div class="flow-manager"><b>Research Manager</b> plans the search and decides which agent works next</div>
+      <ol class="flow-steps" id="help-crew"></ol>
+    </div>
+
+    <h3>Your results, in five pages</h3>
+    <ol class="help-pages">
+      <li><b>Overview</b><span>Progress, the verdict and the list of gaps</span></li>
+      <li><b>Gaps</b><span>Each gap with its quotes and checks</span></li>
+      <li><b>Papers</b><span>The papers found and what each covers</span></li>
+      <li><b>Notes &amp; references</b><span>References and missing data</span></li>
+      <li><b>Steps</b><span>Everything the agents did</span></li>
+    </ol>
+    <p class="help-tip">Not sure what a colour or tag means? Press <b>How to read this page</b> on the Gaps or Papers page.</p>
+
+    <h3>Good to know</h3>
+    <ul class="help-facts">
+      <li><b>Stop search</b><span>Ends a search after the current step.</span></li>
+      <li><b>Create report</b><span>Makes a PDF or Word file, only when you press it.</span></li>
+      <li><b>Saved searches</b><span>Stay on this computer. The agents never read them.</span></li>
+    </ul>
+
+    <div class="help-foot">
+      <p class="help-keys"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> find gaps <span></span> <kbd>/</kbd> search saved <span></span> <kbd>[</kbd> sidebar <span></span> <kbd>Esc</kbd> close</p>
+      <button class="primary" value="close">Got it</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="help key-dialog" id="key-dialog" aria-labelledby="key-title">
+  <form method="dialog" class="help-inner">
+    <div class="dlg-head"><h2 id="key-title">How to read this page</h2>
+      <button class="dlg-x" value="close" aria-label="Close" title="Close">&times;</button></div>
+    <div id="key-body"></div>
+    <button class="primary" value="close">Got it</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<p class="sr-only" id="announce" aria-live="polite"></p>
+<script src="/script.js"></script>
+</body>
+</html>

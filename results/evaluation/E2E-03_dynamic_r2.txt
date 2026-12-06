@@ -1,0 +1,23 @@
+Question: What are the limitations of using large language models to generate unit tests for embedded C software?
+
+Papers found
+  P18 (2024) Morescient GAI for Software Engineering (Extended Version)
+     http://arxiv.org/abs/2406.04710v2
+
+Gaps (partially addressed by the papers)
+  1. The authors say realizing their broader vision requires large quantities of observation data and new supporting structures and platforms. The available text does not establish how that challenge applies to, or is solved for, LLM-generated unit tests for embedded C.
+     Type: stated by the authors, low confidence
+     P18: "creating, organizing and representing the vast quantities of observation data needed to realize this vision will require new kinds of data structures and software observation platforms"
+     Gap check: still open (39 other papers read: 39 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P18: limitations, results, and methods sections are not available.
+  - P18: no available evidence specifically evaluates LLM-generated unit tests for embedded C.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Kessel, M., & Atkinson, C. (2024). *Morescient GAI for Software Engineering (Extended Version).* arXiv. https://doi.org/10.1145/3709354

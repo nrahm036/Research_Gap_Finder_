@@ -1,0 +1,37 @@
+Question: Is AI useful for software engineering?
+
+Papers found
+  P1 (2024) Morescient GAI for Software Engineering (Extended Version)
+     http://arxiv.org/abs/2406.04710v2
+  P2 (2024) The Future of AI-Driven Software Engineering
+     http://arxiv.org/abs/2406.07737v2
+
+Gaps (partially addressed by the papers)
+  1. How to operationalize the data and tooling needed for semantic-aware models and dependable output checking—including scale and data-management tradeoffs—remains an open implementation question in the retrieved passages. The quotes establish infrastructure and validation needs; they do not establish that infrastructure is unavailable at scale or that validation has not been performed.
+     Type: shared weakness, medium confidence
+     P1: "creating, organizing and representing the vast quantities of observation data needed to realize this vision will require new kinds of data structures and software observation platforms that can populate them while respecting important data set properties, such as avoiding duplication [1]."
+     P2: "automated checking and validation of LLM-generated outputs (possibly involving non-AI tools) will be essential to address these limitations."
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  2. The retrieved evidence identifies correctness and runtime-behavior challenges, but leaves open which validation approaches are reliable across software-engineering task types and levels of complexity. This is an open question suggested by the passages, not a claim that the unavailable methods or results sections contain no validation evidence.
+     Type: shared weakness, medium confidence
+     P2: "LLMs, especially in complex software engineering tasks, may “hallucinate”, produce incorrect, incomplete, or misleading outputs [108]."
+     P1: "the “true” or “de facto” dynamic semantics of a non-trivial piece of code can only be determined by observing its behavior in response to known stimuli under known conditions (i.e., through software testing) [3, 5]."
+     Gap check: still open (38 other papers read: 38 arXiv, Semantic Scholar busy)
+  3. How to maintain or broaden diversity in code practices as LLM use grows remains an author-identified research need. The supported concern is reduced diversity and less exploration of alternative practices; this gap does not rely on claims about code quality or security consequences.
+     Type: stated by the authors, high confidence
+     P2: "This could reduce the diversity of code practices over time, as LLMs tend to reaffirm patterns seen in their training data (e.g., public GitHub repositories)."
+     P2: "More research is also needed to understand diversity of thought in relation to software design and code and how this can be maintained, or even broadened through increased participation, with LLMs."
+     Gap check: still open (33 other papers read: 33 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P1: limitations, methods, and results sections were not available in the paper set.
+  - P2: methods and results sections were not available in the paper set.
+
+Security flags
+  - none
+
+Verdict: revise (2 quotes not found, 0 gaps not fully supported)
+
+References
+  - Kessel, M., & Atkinson, C. (2024). *Morescient GAI for Software Engineering (Extended Version).* arXiv. https://doi.org/10.1145/3709354
+  - Terragni, V., Vella, A., Roop, P., et al. (2024). *The Future of AI-Driven Software Engineering.* arXiv. https://doi.org/10.1145/3715003

@@ -1,0 +1,48 @@
+Question: How do ambient visual indicators (e.g., LED rings vs. screen icons) on smart office HMI panels affect occupant awareness of tracking sensors?
+
+Papers found
+  P1 (2013) Extended Capabilities for a Privacy-Enhanced Participatory Sensing Infrastructure (PEPSI)
+     http://arxiv.org/abs/1308.2921v1
+  P4 (2024) Collection, usage and privacy of mobility data in the enterprise and public administrations
+     http://arxiv.org/abs/2407.03732v1
+  P9 (2025) Privacy Perspectives and Practices of Chinese Smart Home Product Teams
+     http://arxiv.org/abs/2506.06591v2
+  P12 (2018) Crowdsensing and privacy in smart city applications
+     http://arxiv.org/abs/1806.07534v1
+  P14 (2022) Building a Privacy-Preserving Smart Camera System
+     http://arxiv.org/abs/2201.09338v1
+
+Gaps (unaddressed by the papers)
+  1. The available evidence does not establish whether an LED ring, screen icon, or another ambient visual indicator changes awareness relative to other indicator types or to no indicator. The cited scopes instead concern cryptographic overhead, organizational data practices, and general privacy communication; this is a boundary of the evidence reviewed here, not proof that the full papers contain no such material.
+     Type: shared weakness, high confidence
+     P1: "We focus our evaluation on the overhead incurred at Mobile Nodes"
+     P4: "Questions on data security, the legal basis, and user communication were included, however, they are not further evaluated within this work."
+     P12: "we explored crowdsensing in smart city applications and its privacy implications."
+     Gap check: still open (38 other papers read: 38 arXiv, Semantic Scholar busy)
+  2. The cited results do not document a test comparing specific indicator designs, such as LED rings versus screen icons. P14 reports a functional evaluation of CaCTUs, while P9 describes qualitative privacy findings; neither quoted passage reports an indicator-design comparison.
+     Type: shared weakness, medium confidence
+     P14: "We performed a functional user evaluation of our implementation of CaCTUs with ten participants."
+     P9: "Because this research is qualitative, we did not attempt to quantify how many participants expressed a given view or theme"
+     Gap check: still open (60 other papers read: 40 arXiv, 20 Semantic Scholar)
+  3. The cited participant descriptions do not provide direct evidence about office occupants using HMI panels. P4 interviewed organization employees in leading positions, and P9 interviewed smart-home product-team members; therefore, occupant awareness in office settings remains unresolved by these excerpts.
+     Type: shared weakness, medium confidence
+     P4: "All interviewees were employees in leading positions of German organizations working with human mobility data."
+     P9: "We conducted semi-structured interviews with 27 Chinese smart home product team members from mainland China"
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P1: only the discussion section was available; limitations, methods, and results were not available in the paper set.
+  - P12: limitations, methods, and results sections were not available in the paper set.
+  - P14: the limitations section was not available in the paper set.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Emiliano De Cristofaro, Claudio Soriente (2013). Extended Capabilities for a Privacy-Enhanced Participatory Sensing Infrastructure (PEPSI). arXiv. http://arxiv.org/abs/1308.2921v1
+  - Alexandra Kapp (2024). Collection, usage and privacy of mobility data in the enterprise and public administrations. arXiv. https://doi.org/10.56553/popets-2022-0117
+  - Shijing He, Yaxiong Lei, Xiao Zhan, et al. (2025). Privacy Perspectives and Practices of Chinese Smart Home Product Teams. arXiv. http://arxiv.org/abs/2506.06591v2
+  - Raj Gaire, Ratan K. Ghosh, Jongkil Kim, et al. (2018). Crowdsensing and privacy in smart city applications. arXiv. http://arxiv.org/abs/1806.07534v1
+  - Yohan Beugin, Quinn Burke, Blaine Hoak, et al. (2022). Building a Privacy-Preserving Smart Camera System. arXiv. http://arxiv.org/abs/2201.09338v1
