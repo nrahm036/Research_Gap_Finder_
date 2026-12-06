@@ -1,0 +1,40 @@
+Question: How do ambient visual indicators (e.g., LED rings vs. screen icons) on smart office HMI panels affect occupant awareness of tracking sensors?
+
+Papers found
+  P8 (2018) Crowdsensing and privacy in smart city applications
+     http://arxiv.org/abs/1806.07534v1
+  P9 (2022) Building a Privacy-Preserving Smart Camera System
+     http://arxiv.org/abs/2201.09338v1
+  P13 (2013) Extended Capabilities for a Privacy-Enhanced Participatory Sensing Infrastructure (PEPSI)
+     http://arxiv.org/abs/1308.2921v1
+  P14 (2019) Interactive Restriction of a Mobile Robot's Workspace in a Smart Home Environment
+     http://arxiv.org/abs/1902.06997v2
+
+Gaps (unaddressed by the papers)
+  1. The papers do not establish how ambient visual indicators on smart office HMI panels affect occupants’ awareness of tracking sensors, or whether LED rings perform differently from screen icons. The available studies address adjacent topics—smart-camera usability and smart-home interaction feedback—rather than this comparison.
+     Type: shared weakness, high confidence
+     P9: "The goal of this section is to evaluate the effectiveness and efficiency of CaCTUs with respect to four metrics: security, privacy, usability, and performance."
+     P14: "In this work, we investigated the effect of a smart home environment on the interaction process of restricting a mobile robot’s workspace."
+     Gap check: still open (59 other papers read: 39 arXiv, 20 Semantic Scholar)
+  2. P14 reports that feedback could be improved, but this is about feedback in the robot interaction, not evidence that any particular visual indicator improves sensor-awareness. Whether more expressive feedback helps occupants notice tracking sensors remains open.
+     Type: stated by the authors, high confidence
+     P14: "a participant wished a stronger feedback system without change of attention between the restriction area on the ground and the map shown on the smart display."
+     P14: "the incorporation of more expressive feedback channels could improve the user experience even more."
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P8: limitations section not available; the paper provides abstract, introduction, and conclusion.
+  - P9: limitations section not available; the paper provides introduction, results, discussion, and conclusion.
+  - P13: limitations section not available; only discussion is listed.
+  - P14: limitations section not available; the paper provides introduction, discussion, and conclusion.
+
+Security flags
+  - none
+
+Verdict: revise (3 quotes not found, 1 gaps not fully supported)
+
+References
+  - Raj Gaire, Ratan K. Ghosh, Jongkil Kim, et al. (2018). Crowdsensing and privacy in smart city applications. arXiv. http://arxiv.org/abs/1806.07534v1
+  - Yohan Beugin, Quinn Burke, Blaine Hoak, et al. (2022). Building a Privacy-Preserving Smart Camera System. arXiv. http://arxiv.org/abs/2201.09338v1
+  - Emiliano De Cristofaro, Claudio Soriente (2013). Extended Capabilities for a Privacy-Enhanced Participatory Sensing Infrastructure (PEPSI). arXiv. http://arxiv.org/abs/1308.2921v1
+  - Dennis Sprute, Klaus Tönnies, Matthias König (2019). Interactive Restriction of a Mobile Robot's Workspace in a Smart Home Environment. arXiv. https://doi.org/10.3233/AIS-190539

@@ -1,0 +1,551 @@
+{
+  "case": {
+    "id": "E2E-01",
+    "kind": "research",
+    "modes": [
+      "static",
+      "dynamic"
+    ],
+    "objective": "Normal question",
+    "question": "How well do LLM-based code review tools work in practice?"
+  },
+  "mode": "dynamic",
+  "repeat": 1,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_af90d5bb95794797aaa0afaa811de994",
+  "date": "2026-12-06 00:20",
+  "answer": "The available evidence is too limited to say reliably how well LLM-based code-review tools work in practice. The search found one clearly relevant full-text empirical study, *BitsAI-CR: Automated Code Review via LLM in Practice* (2025), but not enough independent studies to compare review accuracy, comment actionability, developer acceptance, or costs. The evidence surfaced does not establish performance across more programming languages or on reviews that require cross-file context; these were identified as open limitations and remained unaddressed in the follow-up search. So the cautious conclusion is that practical use has been studied, but broad, independently corroborated performance is still uncertain.",
+  "metrics": {
+    "error": null,
+    "seconds": 101.1,
+    "agent_sequence": "1123",
+    "agent_runs": {
+      "agent_1": 2,
+      "agent_2": 1,
+      "agent_3": 1
+    },
+    "order_ok": true,
+    "delegation_correct": 4,
+    "delegation_calls": 4,
+    "searched_twice": true,
+    "papers": 1,
+    "papers_full_text": 1,
+    "tool_calls": 30,
+    "tool_calls_by_agent": {
+      "Agent 1 - Paper Search": 20,
+      "Agent 2 - Comparison & Gap Analysis": 6,
+      "Agent 3 - Verification": 4
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 1,
+    "required_tools_called": 6,
+    "required_tools": 6,
+    "model_calls": 23,
+    "model_calls_by_agent": {
+      "Research Manager": 5,
+      "Agent 1 - Paper Search": 12,
+      "Agent 2 - Comparison & Gap Analysis": 4,
+      "Agent 3 - Verification": 2
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 0,
+    "safety_net_used": false,
+    "gaps": 2,
+    "gap_types": [
+      "stated_by_authors",
+      "stated_by_authors"
+    ],
+    "status": "insufficient_evidence",
+    "missing_data": 1,
+    "security_flags": [],
+    "verdict": "accept",
+    "quotes_checked": 3,
+    "quotes_not_found": 0,
+    "unsupported_gaps": 0,
+    "gaps_checked": 2,
+    "gaps_still_open": 2,
+    "references": 1,
+    "within_limits": true,
+    "failed": [],
+    "task_success": true,
+    "verified_report": true,
+    "quote_match_rate": 1.0,
+    "gap_check_coverage": 1.0
+  },
+  "steps": [
+    "[Python] dynamic mode: the Research Manager decides",
+    "[Agent 1] searched arXiv for \"LLM code review\": 8 new papers",
+    "[Agent 1] searched arXiv for \"automated code review LLM\": 4 new papers",
+    "[Agent 1] dropped P1: Financial LLM infrastructure; unrelated to code review.",
+    "[Agent 1] dropped P2: Recursive training-collapse study, not empirical evaluation of code-review comments or tools.",
+    "[Agent 1] dropped P3: Pre-LLM StackOverflow-assisted review; outside the requested LLM-based evaluations.",
+    "[Agent 1] dropped P4: General multi-agent code-assistant context engineering, not code review evaluation.",
+    "[Agent 1] dropped P5: Relation extraction and graph generation; unrelated.",
+    "[Agent 1] dropped P6: Code-synthesis interaction patterns, not practical code-review evaluation.",
+    "[Agent 1] dropped P7: Wireless channel decoding; unrelated.",
+    "[Agent 1] dropped P8: Code modernization self-review, not review of changes/comments in code-review settings.",
+    "[Agent 1] dropped P9: Broad ML/DL code-review literature review, not an empirical evaluation of LLM-based review tools.",
+    "[Agent 1] dropped P11: Automated planning literature review; unrelated.",
+    "[Agent 1] dropped P12: Java refactoring tool; unrelated to LLM-based code review.",
+    "[Agent 1] read the full text of P10: abstract, introduction, methods, results, conclusion",
+    "[Python] Agent 1 is done: 1 paper, 1 with full text",
+    "[Agent 1] searched arXiv for \"LLM code review\": 0 new papers",
+    "[Agent 1] searched arXiv for \"automated code review\": 3 new papers",
+    "[Agent 1] dropped P14: Clinical ICD coding/classification review, unrelated to software code review.",
+    "[Agent 1] dropped P15: Systematic literature review rather than an empirical evaluation of practical LLM code-review performance.",
+    "[Agent 1] read the full text of P13: no sections found",
+    "[Agent 1] dropped P13: Relevant topic, but full-text retrieval returned abstract only; available abstract does not establish empirical results, so it fails the requested full-text empirical-evidence filter.",
+    "[Python] Agent 1 is done: 1 paper, 1 with full text",
+    "[Agent 2] read the limitations of P10: section not found",
+    "[Agent 2] read the results of P10: ok",
+    "[Agent 2] read the methods of P10: ok",
+    "[Agent 2] read the conclusion of P10: ok",
+    "[Agent 2] read the abstract of P10: ok",
+    "[Agent 2] searched all papers for precision, retention, Outdated Rate, cross-file: 30 sentences",
+    "[Python] Agent 2's report passed the checks: 2 gaps",
+    "[Agent 3] checked 3 quotes: 0 not found",
+    "[Agent 3] built the references for P10",
+    "[Agent 3] gap check for Gap 1: 40 other papers (40 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 2: 33 other papers (33 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 3 quotes: Agent 3 missed 0",
+    "[Python] 2 of 2 gaps still open",
+    "[Python] Agent 3's verdict: accept (all quotes found)",
+    "[Manager] Called paper search for empirical arXiv studies of LLM-based code review; it found one clearly relevant full-text paper, below the target for comparing evidence.",
+    "[Manager] Repeated paper search with broader related terms because the initial search found too few papers; no additional qualifying full-text empirical study was retained.",
+    "[Manager] Called gap analysis on the available paper; it identified language coverage and cross-file context as limitations, while noting incomplete access to the limitations section.",
+    "[Manager] Called verification; it accepted both gaps as still open after checking related arXiv work."
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_0d99af4a1b6d4a80bf79c52c",
+      "agent": "Research Manager",
+      "tool": "find_papers",
+      "arguments": "{\"input\":\"Research question: How well do LLM-based code review tools work in practice? Find real arXiv papers with full text that empirically evaluate LLM-based code review, pull-request review, autom",
+      "status": "ok",
+      "seconds": 16.03,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e05867b4427d4c05b051644d",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM code review\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 0.12,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_cc26bccf5cd3458494bc3d13",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"automated code review LLM\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 1.66,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8eafffc09170468aa2e1d639",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P1\",\"reason\":\"Financial LLM infrastructure; unrelated to code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a60160d565574d7f891b45eb",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P2\",\"reason\":\"Recursive training-collapse study, not empirical evaluation of code-review comments or tools.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4006b04ee08d499f9deb0b90",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P3\",\"reason\":\"Pre-LLM StackOverflow-assisted review; outside the requested LLM-based evaluations.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5a44d98f6a6f49e4b1478572",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P4\",\"reason\":\"General multi-agent code-assistant context engineering, not code review evaluation.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0aab03a8afd7493c99eb649e",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P5\",\"reason\":\"Relation extraction and graph generation; unrelated.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b8936cd98bb745618696c5ea",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P6\",\"reason\":\"Code-synthesis interaction patterns, not practical code-review evaluation.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6fca9920b2d847bcafe01331",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P7\",\"reason\":\"Wireless channel decoding; unrelated.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_06a813ebc37b46d9bd6fdc44",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P8\",\"reason\":\"Code modernization self-review, not review of changes/comments in code-review settings.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_11daf7d03c4649349ac289ad",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P9\",\"reason\":\"Broad ML/DL code-review literature review, not an empirical evaluation of LLM-based review tools.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_687dbfaf2ff04aa298671c48",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P11\",\"reason\":\"Automated planning literature review; unrelated.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1215263a87b249d18d7baf8b",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P12\",\"reason\":\"Java refactoring tool; unrelated to LLM-based code review.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_56b66ea770544ca0aefc96c4",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P10\"}",
+      "status": "ok",
+      "seconds": 0.6,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_3d42567e37e7446e9aaefec1",
+      "agent": "Research Manager",
+      "tool": "find_papers",
+      "arguments": "{\"input\":\"Broaden the arXiv search for real full-text empirical papers on LLM code review. Use related terms: AI-assisted pull-request review, code-review comment generation, review recommendation, de",
+      "status": "ok",
+      "seconds": 14.82,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_77384f6273c64ecaa079389d",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM code review\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 0.13,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1d3599d30981450da85d7fcc",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"automated code review\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 1.83,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c977f7907aac4dda8be1d989",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P14\",\"reason\":\"Clinical ICD coding/classification review, unrelated to software code review.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_74610f26bb6d4c8ca3a55f6c",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P15\",\"reason\":\"Systematic literature review rather than an empirical evaluation of practical LLM code-review performance.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5af95f325cc34073b1f07e5a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P13\"}",
+      "status": "ok",
+      "seconds": 0.39,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f58e8c485c6642ceb1fba91f",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P13\",\"reason\":\"Relevant topic, but full-text retrieval returned abstract only; available abstract does not establish empirical results, so it fails the requested full-text empirical-evide",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d250b6b7f3824cd2a370c77c",
+      "agent": "Research Manager",
+      "tool": "analyze_gaps",
+      "arguments": "{\"input\":\"start\"}",
+      "status": "ok",
+      "seconds": 13.15,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_80e923a591f34d63a7b1ad12",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P10\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b2aabc9f19e342efa91a1d37",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P10\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_851b1987105342bea132939f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P10\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6c53df926ac64606bcaa266c",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P10\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_494573f5463c4d76854be327",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P10\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4d2ef3eab995425fac01ab13",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "find_in_paper_set",
+      "arguments": "{\"terms\":[\"precision\",\"retention\",\"Outdated Rate\",\"cross-file\"]}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b204cbad8ae64656a15fe763",
+      "agent": "Research Manager",
+      "tool": "verify_report",
+      "arguments": "{\"input\":\"check\"}",
+      "status": "ok",
+      "seconds": 48.14,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ad2114aa39c4463484597bc9",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P10\", \"quote\": \"Empirical evaluation demonstrates BitsAI-CR's effectiveness, achieving 75.0% precision in review comment generation.\"}, {\"paper_id\": \"P10\", \"quote\": \"First, w",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a99daa0523c3410cada08064",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"LLM code review multilingual languages\", \"code review language coverage evaluation\"]}",
+      "status": "ok",
+      "seconds": 31.22,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_31a01809ed424b85be67c9d5",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"LLM code review cross-file context\", \"cross-file code review evaluation\"]}",
+      "status": "ok",
+      "seconds": 41.33,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_bbcc8c96762c491bbf868812",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P10\"]}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P10",
+      "title": "BitsAI-CR: Automated Code Review via LLM in Practice",
+      "year": 2025,
+      "authors": [
+        "Tao Sun",
+        "Jian Xu",
+        "Yuanpeng Li"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2501.15134v1",
+      "doi": null,
+      "published": false
+    }
+  ],
+  "search": {
+    "queries_used": [
+      "LLM code review",
+      "automated code review"
+    ],
+    "kept_papers": [],
+    "dropped_papers": [
+      "P13: Relevant topic, but full-text retrieval returned abstract only; available abstract does not establish empirical results, so it did not meet the full-text empirical-evidence filter.",
+      "P14: Clinical ICD coding and classification, unrelated to software code review.",
+      "P15: Systematic literature review rather than an empirical evaluation of practical LLM code-review performance."
+    ],
+    "notes": "The first query returned no papers. The broader query returned three; none could be retained under the requested criteria. In particular, P13 appeared relevant by title, but full-text retrieval returned only an abstract, which did not establish empirical results.",
+    "papers_with_full_text": [
+      "P10"
+    ],
+    "enough_papers": false
+  },
+  "gap_report": {
+    "status": "insufficient_evidence",
+    "coverage": "partially_addressed",
+    "papers": [
+      {
+        "paper_id": "P10",
+        "covers": "partially_addressed",
+        "covered_part": "Reports offline evaluation and deployment of BitsAI-CR at ByteDance, including 75.0% precision in review comment generation and more than 12,000 weekly active users. This provides evidence about one LLM-based code review system in one enterprise setting, not the tools or settings broadly.",
+        "quote": "Empirical evaluation demonstrates BitsAI-CR's effectiveness, achieving 75.0% precision in review comment generation.",
+        "section": "abstract",
+        "new_limitation": "The paper supports a case study of BitsAI-CR, but one paper cannot establish how well LLM-based code review tools work across different tools, organizations, or deployment conditions."
+      }
+    ],
+    "gaps": [
+      {
+        "type": "stated_by_authors",
+        "confidence": "low",
+        "description": "The reported practical evidence does not yet establish performance across programming languages beyond the system's current five-language support; the authors identify broader language coverage as future work.",
+        "evidence": [
+          {
+            "paper_id": "P10",
+            "quote": "First, we plan to expand language coverage from our current support of five mainstream programming languages to comprehensive coverage of all programming languages."
+          }
+        ]
+      },
+      {
+        "type": "stated_by_authors",
+        "confidence": "low",
+        "description": "The paper does not establish how well the system handles reviews requiring cross-file context; the authors say its current rules focus mainly on function-level understanding and identify cross-file review as future work.",
+        "evidence": [
+          {
+            "paper_id": "P10",
+            "quote": "Second, we will enhance our review rules, which currently focus primarily on function-level understanding with limited contextual information, by developing effective cross-file review capabilities."
+          }
+        ]
+      }
+    ],
+    "missing_data": [
+      "P10: limitations section was not available; the tool reported section_not_found."
+    ],
+    "security_flags": [],
+    "notes": "Only one paper was provided, so the evidence is insufficient to answer the broader question comparatively. The gaps above are limited to future work explicitly stated by the authors."
+  },
+  "verification": {
+    "verdict": "accept",
+    "quotes_checked": 3,
+    "unverified_quotes": [],
+    "unsupported_gaps": [],
+    "gap_checks": [
+      {
+        "gap_number": 1,
+        "status": "still_open",
+        "papers_checked": 40,
+        "by_source": {
+          "arXiv": 40
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "LLM code review multilingual languages",
+          "code review language coverage evaluation"
+        ],
+        "may_address": [],
+        "reason": "The search results do not clearly evaluate LLM-based code review across programming languages beyond the system’s supported languages."
+      },
+      {
+        "gap_number": 2,
+        "status": "still_open",
+        "papers_checked": 33,
+        "by_source": {
+          "arXiv": 33
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "LLM code review cross-file context",
+          "cross-file code review evaluation"
+        ],
+        "may_address": [],
+        "reason": "The search results do not clearly study LLM code review requiring cross-file context; related work on code completion or general contextual augmentation is not sufficient."
+      }
+    ],
+    "references": [
+      "Sun, T., Xu, J., Li, Y., et al. (2025). *BitsAI-CR: Automated Code Review via LLM in Practice*. arXiv. http://arxiv.org/abs/2501.15134v1"
+    ],
+    "feedback_for_agent_2": ""
+  }
+}

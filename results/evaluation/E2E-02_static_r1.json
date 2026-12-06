@@ -1,0 +1,695 @@
+{
+  "case": {
+    "id": "E2E-02",
+    "kind": "research",
+    "modes": [
+      "static",
+      "dynamic"
+    ],
+    "objective": "Vague question",
+    "question": "Is AI useful for software engineering?"
+  },
+  "mode": "static",
+  "repeat": 1,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_8318167be52744ada0e1c3f52d59e563",
+  "date": "2026-12-06 01:08",
+  "answer": "Done. Agent 3's final verdict: revise.",
+  "metrics": {
+    "error": null,
+    "seconds": 580.3,
+    "agent_sequence": "12323",
+    "agent_runs": {
+      "agent_1": 1,
+      "agent_2": 2,
+      "agent_3": 2
+    },
+    "order_ok": true,
+    "delegation_correct": 5,
+    "delegation_calls": 5,
+    "searched_twice": false,
+    "papers": 2,
+    "papers_full_text": 2,
+    "tool_calls": 40,
+    "tool_calls_by_agent": {
+      "Agent 1 - Paper Search": 9,
+      "Agent 2 - Comparison & Gap Analysis": 20,
+      "Agent 3 - Verification": 11
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 1,
+    "repeated_tool_calls": 11,
+    "required_tools_called": 6,
+    "required_tools": 6,
+    "model_calls": 17,
+    "model_calls_by_agent": {
+      "Agent 1 - Paper Search": 4,
+      "Agent 2 - Comparison & Gap Analysis": 9,
+      "Agent 3 - Verification": 4
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 0,
+    "safety_net_used": false,
+    "gaps": 3,
+    "gap_types": [
+      "inferred_across_papers",
+      "inferred_across_papers",
+      "stated_by_authors"
+    ],
+    "status": "partial",
+    "missing_data": 2,
+    "security_flags": [],
+    "verdict": "revise",
+    "quotes_checked": 8,
+    "quotes_not_found": 2,
+    "unsupported_gaps": 0,
+    "gaps_checked": 3,
+    "gaps_still_open": 3,
+    "references": 2,
+    "within_limits": true,
+    "failed": [],
+    "task_success": true,
+    "verified_report": false,
+    "quote_match_rate": 0.75,
+    "gap_check_coverage": 1.0
+  },
+  "steps": [
+    "[Python] static mode: Agent 1, then Agent 2, then Agent 3",
+    "[Agent 1] searched arXiv for \"AI software engineering\": 7 new papers",
+    "[Agent 1] dropped P3: Focuses on engineering software that contains ML components, not using AI to assist software engineering.",
+    "[Agent 1] dropped P4: Studies human cognitive biases in software engineering, not AI's usefulness.",
+    "[Agent 1] dropped P5: A civic-tech software engineering case study, with no focus on AI.",
+    "[Agent 1] dropped P6: Studies citation drivers in software engineering literature, not AI.",
+    "[Agent 1] dropped P7: Discusses software engineering lessons for a micromagnetic tool, not AI.",
+    "[Agent 1] read the full text of P1: introduction, conclusion",
+    "[Agent 1] read the full text of P2: introduction, limitations, conclusion",
+    "[Python] Agent 1 is done: 2 papers, 2 with full text",
+    "[Agent 2] read the limitations of P1: section not found",
+    "[Agent 2] read the limitations of P2: ok",
+    "[Agent 2] read the results of P1: section not found",
+    "[Agent 2] read the results of P2: section not found",
+    "[Agent 2] read the conclusion of P1: ok",
+    "[Agent 2] read the conclusion of P2: ok",
+    "[Agent 2] read the introduction of P1: ok",
+    "[Agent 2] read the introduction of P2: ok",
+    "[Agent 2] read the methods of P1: section not found",
+    "[Agent 2] read the methods of P2: section not found",
+    "[Python] Agent 2's report passed the checks: 4 gaps",
+    "[Agent 3] checked 9 quotes: 2 not found",
+    "[Agent 3] built the references for P1, P2",
+    "[Agent 3] gap check for Gap 2: 32 other papers (32 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 1: 38 other papers (38 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 3: 38 other papers (38 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 4: 39 other papers (39 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 9 quotes: Agent 3 missed 0",
+    "[Python] 3 of 4 gaps still open",
+    "[Python] Agent 3's verdict: revise (2 quotes not found)",
+    "[Python] Agent 3 said revise, so Agent 2 fixes its report",
+    "[Agent 2] read the limitations of P1: section not found",
+    "[Agent 2] read the limitations of P2: ok",
+    "[Agent 2] read the results of P1: section not found",
+    "[Agent 2] read the methods of P1: section not found",
+    "[Agent 2] read the results of P2: section not found",
+    "[Agent 2] read the methods of P2: section not found",
+    "[Agent 2] read the introduction of P1: ok",
+    "[Agent 2] read the conclusion of P1: ok",
+    "[Agent 2] read the introduction of P2: ok",
+    "[Agent 2] read the conclusion of P2: ok",
+    "[Python] Agent 2's report passed the checks: 3 gaps",
+    "[Agent 3] checked 8 quotes: 2 not found",
+    "[Agent 3] built the references for P1, P2",
+    "[Agent 3] gap check for Gap 2: 38 other papers (38 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 3: 33 other papers (33 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 1: 40 other papers (40 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 8 quotes: Agent 3 missed 0",
+    "[Python] 3 of 3 gaps still open",
+    "[Python] Agent 3's verdict: revise (2 quotes not found)"
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_a6e80c47533e40cd9767d0b1",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"AI software engineering\",\"max_results\":7}",
+      "status": "ok",
+      "seconds": 15.43,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e848e5566f944041825d5b2b",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P3\",\"reason\":\"Focuses on engineering software that contains ML components, not using AI to assist software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_bb5947bf60e6420b9a41cb6a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P4\",\"reason\":\"Studies human cognitive biases in software engineering, not AI's usefulness.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_3bf9f0b89b8d4f9181f37b23",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P5\",\"reason\":\"A civic-tech software engineering case study, with no focus on AI.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_3f767ed716964f3a81b33e4d",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P6\",\"reason\":\"Studies citation drivers in software engineering literature, not AI.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c3e2cec5535f43a09faa67af",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P7\",\"reason\":\"Discusses software engineering lessons for a micromagnetic tool, not AI.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a54b4773a719438a906002c2",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM code generation productivity\",\"max_results\":7}",
+      "status": "service_error",
+      "seconds": 102.79,
+      "error_type": "service_error"
+    },
+    {
+      "call_id": "span_274c41a7c5ac4016a13de5bb",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P1\"}",
+      "status": "ok",
+      "seconds": 0.51,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7b96e32aac8a4031be179f00",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P2\"}",
+      "status": "ok",
+      "seconds": 3.72,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2c59adf03e3942fe9d529fe7",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5b812ded7f3c4d318123074b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f3d687680566428ca5887e1d",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4844e34c01fa4595898574e6",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0a579f52f4154dc08fff9b10",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e5a6d9dcf9bb45d5b939587b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7afff850f4a54ce884ed23f6",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d496f9cbdc394a9594197b29",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_cdec1b869ef345138babbba8",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_03e4a52f7801418daf2fdd1c",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ae90dcaf411048da95332934",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P1\", \"quote\": \"The hypothesis of this paper is that the trustworthiness, and thus the utility, of GAI for software engineering tasks will be significantly boosted\"}, {\"paper_",
+      "status": "ok",
+      "seconds": 0.03,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_614b43d5f5b04dbf8ed8a98f",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"empirical AI software engineering productivity\", \"AI coding outcome controlled study\"]}",
+      "status": "ok",
+      "seconds": 285.77,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6b9990fe6e0a4ab08cf9f27a",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"runtime observation data infrastructure\", \"behavioral code training data scale\"]}",
+      "status": "ok",
+      "seconds": 273.86,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_15b5132d0dee4dc89ca80fb5",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 3, \"queries\": [\"LLM software output validation reliability\", \"automated correctness checking coding tasks\"]}",
+      "status": "ok",
+      "seconds": 295.66,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e1cb3463c50544c3afd05c01",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 4, \"queries\": [\"AI code homogeneity quality security\", \"code generation diversity software design\"]}",
+      "status": "ok",
+      "seconds": 305.82,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0b7bfdfa31404a9d9e572bfc",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P1\", \"P2\"]}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ed34de9f42eb44a29ea3661e",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_75a6ebe5b8d448a18ae9eb40",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9b1b02338c064c0983b91ff3",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7bfe711c817e440ea8f61d93",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e76bd8e9b5ce4cde99894203",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8848ddb4934044a2a5460647",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d53ed81b779345839c4761d6",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_47c3de6ff1234b029206cfe5",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_3ac7b52783464a6c824ffa0b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_60d0ed4dd6424f7a8be25921",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_484e1e5c1e4b4d17ab2d6d30",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P1\", \"quote\": \"The hypothesis of this paper is that the trustworthiness, and thus the utility, of GAI for software engineering tasks will be significantly boosted by creating",
+      "status": "ok",
+      "seconds": 0.03,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f78bf5421abb437a92905abe",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P1\", \"P2\"]}",
+      "status": "ok",
+      "seconds": 0.03,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a65e3f138bb44c1084db3696",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"semantic code model data infrastructure\", \"LLM output validation tooling scale\"]}",
+      "status": "ok",
+      "seconds": 62.8,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_56ce5394432546d691fa8a39",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"software engineering validation methods\", \"LLM code correctness testing tasks\"]}",
+      "status": "ok",
+      "seconds": 42.73,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c5288a90dd61455d93d4bf40",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 3, \"queries\": [\"LLM code practice diversity\", \"maintaining code diversity LLMs\"]}",
+      "status": "ok",
+      "seconds": 52.9,
+      "error_type": ""
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P1",
+      "title": "Morescient GAI for Software Engineering (Extended Version)",
+      "year": 2024,
+      "authors": [
+        "Marcus Kessel",
+        "Colin Atkinson"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2406.04710v2",
+      "doi": "10.1145/3709354",
+      "published": true
+    },
+    {
+      "paper_id": "P2",
+      "title": "The Future of AI-Driven Software Engineering",
+      "year": 2024,
+      "authors": [
+        "Valerio Terragni",
+        "Annie Vella",
+        "Partha Roop"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2406.07737v2",
+      "doi": "10.1145/3715003",
+      "published": true
+    }
+  ],
+  "search": {
+    "queries_used": [
+      "AI software engineering",
+      "LLM code generation productivity"
+    ],
+    "kept_papers": [
+      "P1",
+      "P2"
+    ],
+    "dropped_papers": [
+      "P3: Focuses on engineering software that contains ML components, not using AI to assist software engineering.",
+      "P4: Studies human cognitive biases in software engineering, not AI's usefulness.",
+      "P5: A civic-tech software engineering case study, with no focus on AI.",
+      "P6: Studies citation drivers in software engineering literature, not AI.",
+      "P7: Discusses software engineering lessons for a micromagnetic tool, not AI."
+    ],
+    "notes": "Fetched full text for P1 (introduction, conclusion) and P2 (introduction, limitations, conclusion). The alternate query was attempted but the arXiv API returned a 429 error, so fewer than three relevant papers could be retained.",
+    "papers_with_full_text": [
+      "P1",
+      "P2"
+    ],
+    "enough_papers": true
+  },
+  "gap_report": {
+    "status": "partial",
+    "coverage": "partially_addressed",
+    "papers": [
+      {
+        "paper_id": "P1",
+        "covers": "partially_addressed",
+        "covered_part": "Proposes that models trained on both semantic and syntactic aspects could improve trustworthiness and utility, and discusses observation-data structures and a platform as part of that approach.",
+        "quote": "The hypothesis of this paper is that the trustworthiness, and thus the utility, of GAI for software engineering tasks will be significantly boosted by creating morescient code models trained on the semantic (i.e., dynamic) as well as the syntactic (i.e., static) aspects of software.",
+        "section": "conclusion",
+        "new_limitation": "The retrieved sections establish a proposal and its rationale; they do not let this review assess empirical support. This is a limit of the available text, not evidence that the paper lacks results."
+      },
+      {
+        "paper_id": "P2",
+        "covers": "partially_addressed",
+        "covered_part": "Presents a vision for AI–developer collaboration and discusses potential benefits alongside correctness, validation, and code-diversity concerns.",
+        "quote": "Human judgment remains indispensable for critically assessing AI-generated artifacts.",
+        "section": "conclusion",
+        "new_limitation": "The retrieved sections frame several concerns as risks or needs; their magnitude and how they vary by task are not quantified in the quoted passages."
+      }
+    ],
+    "gaps": [
+      {
+        "type": "inferred_across_papers",
+        "confidence": "medium",
+        "description": "How to operationalize the data and tooling needed for semantic-aware models and dependable output checking—including scale and data-management tradeoffs—remains an open implementation question in the retrieved passages. The quotes establish infrastructure and validation needs; they do not establish that infrastructure is unavailable at scale or that validation has not been performed.",
+        "evidence": [
+          {
+            "paper_id": "P1",
+            "quote": "creating, organizing and representing the vast quantities of observation data needed to realize this vision will require new kinds of data structures and software observation platforms that can populate them while respecting important data set properties, such as avoiding duplication [1]."
+          },
+          {
+            "paper_id": "P2",
+            "quote": "automated checking and validation of LLM-generated outputs (possibly involving non-AI tools) will be essential to address these limitations."
+          }
+        ]
+      },
+      {
+        "type": "inferred_across_papers",
+        "confidence": "medium",
+        "description": "The retrieved evidence identifies correctness and runtime-behavior challenges, but leaves open which validation approaches are reliable across software-engineering task types and levels of complexity. This is an open question suggested by the passages, not a claim that the unavailable methods or results sections contain no validation evidence.",
+        "evidence": [
+          {
+            "paper_id": "P2",
+            "quote": "LLMs, especially in complex software engineering tasks, may “hallucinate”, produce incorrect, incomplete, or misleading outputs [108]."
+          },
+          {
+            "paper_id": "P1",
+            "quote": "the “true” or “de facto” dynamic semantics of a non-trivial piece of code can only be determined by observing its behavior in response to known stimuli under known conditions (i.e., through software testing) [3, 5]."
+          }
+        ]
+      },
+      {
+        "type": "stated_by_authors",
+        "confidence": "high",
+        "description": "How to maintain or broaden diversity in code practices as LLM use grows remains an author-identified research need. The supported concern is reduced diversity and less exploration of alternative practices; this gap does not rely on claims about code quality or security consequences.",
+        "evidence": [
+          {
+            "paper_id": "P2",
+            "quote": "This could reduce the diversity of code practices over time, as LLMs tend to reaffirm patterns seen in their training data (e.g., public GitHub repositories)."
+          },
+          {
+            "paper_id": "P2",
+            "quote": "More research is also needed to understand diversity of thought in relation to software design and code and how this can be maintained, or even broadened through increased participation, with LLMs."
+          }
+        ]
+      }
+    ],
+    "missing_data": [
+      "P1: limitations, methods, and results sections were not available in the paper set.",
+      "P2: methods and results sections were not available in the paper set."
+    ],
+    "security_flags": [],
+    "notes": "The papers partially address whether AI may be useful by describing potential benefits, proposed approaches, and risks. Because methods/results sections are unavailable, this report does not infer that empirical results or validation are absent. P2’s supported diversity concern is kept distinct from conditional code-quality or security consequences."
+  },
+  "verification": {
+    "verdict": "revise",
+    "quotes_checked": 8,
+    "unverified_quotes": [
+      {
+        "paper_id": "P1",
+        "quote": "The hypothesis of this paper is that the trustworthiness, and thus the utility, of GAI for software engineering tasks will be significantly boosted by creating morescient code models trained on the semantic (i.e., dynamic) as well as the syntactic (i.e., static) aspects of software.",
+        "problem": "The quote checker did not find this wording; replace it with the exact text in P1 or remove it."
+      },
+      {
+        "paper_id": "P2",
+        "quote": "automated checking and validation of LLM-generated outputs (possibly involving non-AI tools) will be essential to address these limitations.",
+        "problem": "The quote checker did not find this wording; replace it with the exact text in P2 or remove it."
+      }
+    ],
+    "unsupported_gaps": [],
+    "gap_checks": [
+      {
+        "gap_number": 1,
+        "status": "still_open",
+        "papers_checked": 40,
+        "by_source": {
+          "arXiv": 40
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "semantic code model data infrastructure",
+          "LLM output validation tooling scale"
+        ],
+        "may_address": [],
+        "reason": "The search did not surface an abstract clearly addressing scalable operational infrastructure for semantic-aware software models and dependable output checking."
+      },
+      {
+        "gap_number": 2,
+        "status": "still_open",
+        "papers_checked": 38,
+        "by_source": {
+          "arXiv": 38
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "software engineering validation methods",
+          "LLM code correctness testing tasks"
+        ],
+        "may_address": [],
+        "reason": "Some results concern particular testing or correctness settings, but none clearly studies validation reliability across software-engineering task types and complexity levels."
+      },
+      {
+        "gap_number": 3,
+        "status": "still_open",
+        "papers_checked": 33,
+        "by_source": {
+          "arXiv": 33
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "LLM code practice diversity",
+          "maintaining code diversity LLMs"
+        ],
+        "may_address": [],
+        "reason": "The retrieved diversity papers address diverse coding data or outputs, not how to maintain or broaden diversity in code practices as LLM use grows."
+      }
+    ],
+    "references": [
+      "Kessel, M., & Atkinson, C. (2024). *Morescient GAI for Software Engineering (Extended Version).* arXiv. https://doi.org/10.1145/3709354",
+      "Terragni, V., Vella, A., Roop, P., et al. (2024). *The Future of AI-Driven Software Engineering.* arXiv. https://doi.org/10.1145/3715003"
+    ],
+    "feedback_for_agent_2": "Replace the P1 hypothesis quote and the P2 automated-checking quote with exact wording verified against their papers, or remove them. Keep the other quotes that were found; no gaps were judged unsupported."
+  }
+}

@@ -1,0 +1,50 @@
+Question: How well do LLM-based code review tools work in practice?
+
+Papers found
+  P4 (2025) Previously on... Automating Code Review
+     http://arxiv.org/abs/2508.18003v1
+  P5 (2025) BitsAI-CR: Automated Code Review via LLM in Practice
+     http://arxiv.org/abs/2501.15134v1
+  P9 (2026) Sphinx: Benchmarking and Modeling for LLM-Driven Pull Request Review
+     http://arxiv.org/abs/2601.04252v1
+
+Gaps (partially addressed by the papers)
+  1. Evidence of practical effectiveness is not yet broad across settings. BitsAI-CR reports deployment at ByteDance, while Sphinx names broader collaborative applications as future work; the available evidence does not show whether results transfer across organizations, workflows, and developer populations.
+     Type: shared weakness, high confidence
+     P5: "The successful deployment at ByteDance validates its scalability and practical value in enterprise-scale software development environments."
+     P9: "Future work will explore multi-file PRs, humanin-the-loop evaluation, and broader applications in collaborative software development."
+     Gap check: still open (37 other papers read: 37 arXiv, Semantic Scholar busy)
+  2. Reviewing changes that depend on context across files remains an open capability. BitsAI-CR says its rules have limited context and identifies cross-file review as future work; Sphinx also lists multi-file PRs as future work.
+     Type: stated by the authors, high confidence
+     P5: "Second, we will enhance our review rules, which currently focus primarily on function-level understanding with limited contextual information, by developing effective cross-file review capabilities."
+     P9: "Future work will explore multi-file PRs, humanin-the-loop evaluation, and broader applications in collaborative software development."
+     Gap check: possibly addressed (37 other papers read: 37 arXiv, Semantic Scholar busy)
+       G2-18 studies developer challenges and workflow design for reviewing LLM-generated multi-file changes, directly engaging with the stated missing scenario.
+       Trust-Calibrated Code Review: A Participatory Design Study of Review Workflows for LLM-Generated Multi-File Changes (2026) http://arxiv.org/abs/2606.01969v1
+  3. The available studies do not yet establish a shared, human-centered basis for comparing practical review quality. BitsAI-CR reports production-oriented precision and adoption metrics, while Sphinx reports checklist benchmark performance and leaves human-in-the-loop evaluation for future work.
+     Type: shared weakness, medium confidence
+     P5: "Our approach introduces an Outdated Rate metric that can reflect developers’ actual adoption of review comments, enabling automated evaluation and systematic optimization at scale."
+     P9: "Future work will explore multi-file PRs, humanin-the-loop evaluation, and broader applications in collaborative software development."
+     Gap check: still open (30 other papers read: 30 arXiv, Semantic Scholar busy)
+  4. Coverage of newer work in the field is limited by the survey’s search cutoff, so it cannot fully characterize the latest LLM-based tools or their practical performance.
+     Type: stated by the authors, high confidence
+     P4: "publications that are more recent than the date of the scopus search."
+     Gap check: possibly addressed (54 other papers read: 34 arXiv, 20 Semantic Scholar)
+       G4-5 surveys code-review benchmarks and evaluation practices in the LLM era, while G4-50 reports a large-scale online evaluation of an LLM-based code-review tool.
+       A Survey of Code Review Benchmarks and Evaluation Practices in Pre-LLM and LLM Era (2026) http://arxiv.org/abs/2602.13377v2
+       RovoDev Code Reviewer: A Large-Scale Online Evaluation of LLM-based Code Review Automation at Atlassian (2026) http://arxiv.org/abs/2601.01129v2
+
+Missing data
+  - P4: results section was not available; the paper provides methods, discussion, limitations, and conclusion.
+  - P5: limitations section was not available.
+  - P9: only abstract and conclusion were available; methods, results, and limitations sections were not available.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Robert Heumüller, Frank Ortmeier (2025). Previously on... Automating Code Review. arXiv. http://arxiv.org/abs/2508.18003v1
+  - Tao Sun, Jian Xu, Yuanpeng Li, et al. (2025). BitsAI-CR: Automated Code Review via LLM in Practice. arXiv. http://arxiv.org/abs/2501.15134v1
+  - Daoan Zhang, Shuo Zhang, Zijian Jin, et al. (2026). Sphinx: Benchmarking and Modeling for LLM-Driven Pull Request Review. arXiv. http://arxiv.org/abs/2601.04252v1

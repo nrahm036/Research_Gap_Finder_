@@ -1,0 +1,1244 @@
+{
+  "case": {
+    "id": "E2E-02",
+    "kind": "research",
+    "modes": [
+      "static",
+      "dynamic"
+    ],
+    "objective": "Vague question",
+    "question": "Is AI useful for software engineering?"
+  },
+  "mode": "dynamic",
+  "repeat": 2,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_3b5c30f00abd4af787e6162ef397804a",
+  "date": "2026-12-06 10:46",
+  "answer": "**Yes—AI can be useful in software engineering, but it is not reliably beneficial in every task or setting.** The retrieved arXiv papers examine coding assistants in workflows, developers’ experiences with Copilot, generated-code quality, security weaknesses, prompt robustness, and corporate use. Taken together, they suggest potential assistance, alongside meaningful risks and uneven evidence; they do not establish that AI consistently improves professional software engineering overall.\n\nTwo gaps remained open after verification: whether results generalize across professional teams, tasks, and development settings; and whether productivity or code-quality benefits reliably translate into secure code. The evidence is limited and mixed in scope, including benchmark and GitHub-derived data, and some papers were available only as abstracts. Prompt robustness and developer workflow have relevant studies, so I would not describe those as definitively unresolved based on this search.",
+  "metrics": {
+    "error": null,
+    "seconds": 307.0,
+    "agent_sequence": "122323",
+    "agent_runs": {
+      "agent_1": 1,
+      "agent_2": 3,
+      "agent_3": 2
+    },
+    "order_ok": true,
+    "delegation_correct": 6,
+    "delegation_calls": 6,
+    "searched_twice": false,
+    "papers": 6,
+    "papers_full_text": 4,
+    "tool_calls": 82,
+    "tool_calls_by_agent": {
+      "Agent 1 - Paper Search": 22,
+      "Agent 2 - Comparison & Gap Analysis": 50,
+      "Agent 3 - Verification": 10
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 30,
+    "required_tools_called": 6,
+    "required_tools": 6,
+    "model_calls": 43,
+    "model_calls_by_agent": {
+      "Research Manager": 8,
+      "Agent 1 - Paper Search": 18,
+      "Agent 2 - Comparison & Gap Analysis": 13,
+      "Agent 3 - Verification": 4
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 1,
+    "safety_net_used": false,
+    "gaps": 2,
+    "gap_types": [
+      "inferred_across_papers",
+      "inferred_across_papers"
+    ],
+    "status": "partial",
+    "missing_data": 4,
+    "security_flags": [],
+    "verdict": "accept",
+    "quotes_checked": 11,
+    "quotes_not_found": 0,
+    "unsupported_gaps": 0,
+    "gaps_checked": 2,
+    "gaps_still_open": 2,
+    "references": 6,
+    "within_limits": true,
+    "failed": [],
+    "task_success": true,
+    "verified_report": true,
+    "quote_match_rate": 1.0,
+    "gap_check_coverage": 1.0
+  },
+  "steps": [
+    "[Python] dynamic mode: the Research Manager decides",
+    "[Agent 1] searched arXiv for \"AI software engineering empirical\": 8 new papers",
+    "[Agent 1] dropped P3: About developing ML-enabled software with systems engineering, not evaluating AI tools used for software engineering.",
+    "[Agent 1] dropped P4: Systematic mapping of human cognitive biases, unrelated to AI tools or methods in software engineering.",
+    "[Agent 1] dropped P5: Civic-tech software engineering case study, unrelated to AI.",
+    "[Agent 1] dropped P7: Editorial about teaching empirical methods, not an AI-for-software-engineering evaluation.",
+    "[Agent 1] dropped P8: Studies API documentation directives, unrelated to AI.",
+    "[Agent 1] searched arXiv for \"LLM code generation evaluation\": 8 new papers",
+    "[Agent 1] dropped P11: Financial LLM deployment and model efficiency, not software engineering tasks.",
+    "[Agent 1] dropped P12: General evaluation of LLM textual outputs, not software engineering.",
+    "[Agent 1] dropped P13: LLM citation attribution study in general domains, unrelated to software engineering.",
+    "[Agent 1] searched arXiv for \"LLM software engineering\": 4 new papers",
+    "[Agent 1] searched arXiv for \"GitHub Copilot empirical\": 8 new papers",
+    "[Agent 1] dropped P17: Studies stereotypes in LLM portrayals of software engineers, not empirical AI use or effectiveness in software engineering.",
+    "[Agent 1] dropped P19: Studies citation patterns in software engineering publications, not AI/LLM tools for software development.",
+    "[Agent 1] dropped P20: About lessons from the Nmag scientific software project, not AI/LLM-assisted software engineering.",
+    "[Agent 1] dropped P25: Tutor CoPilot concerns AI support for educators, not coding assistants or software engineering.",
+    "[Agent 1] read the full text of P18: introduction, methods, results, conclusion",
+    "[Agent 1] read the full text of P23: introduction, results, discussion, limitations, conclusion",
+    "[Agent 1] read the full text of P24: no sections found",
+    "[Agent 1] read the full text of P27: abstract, introduction, methods, results, discussion",
+    "[Agent 1] read the full text of P28: no sections found",
+    "[Agent 1] read the full text of P21: limitations, methods",
+    "[Python] dropped P1, P2, P6, P9, P10, P14, P15, P16, P22, P26: not in Agent 1's kept papers",
+    "[Python] Agent 1 is done: 6 papers, 4 with full text",
+    "[Agent 2] read the limitations of P23: ok",
+    "[Agent 2] read the discussion of P27: ok",
+    "[Agent 2] read the limitations of P21: ok",
+    "[Agent 2] read the methods of P18: ok",
+    "[Agent 2] read the results of P18: ok",
+    "[Agent 2] read the methods of P21: ok",
+    "[Agent 2] read the results of P23: ok",
+    "[Agent 2] read the methods of P27: ok",
+    "[Agent 2] read the abstract of P24: ok",
+    "[Agent 2] read the abstract of P28: ok",
+    "[Agent 2] read the results of P27: ok",
+    "[Agent 2] read the conclusion of P18: ok",
+    "[Agent 2] read the discussion of P23: ok",
+    "[Agent 2] read the conclusion of P23: ok",
+    "[Agent 2] searched all papers for benefit, productivity, limitation, correctness, vulnerable: 65 sentences",
+    "[Agent 2] read the abstract of P21: ok",
+    "[Python] Agent 2's report broke a rule: Add a missing_data line for: P18, P27.",
+    "[Agent 2] read the limitations of P21: ok",
+    "[Agent 2] read the limitations of P23: ok",
+    "[Agent 2] read the limitations of P27: section not found",
+    "[Agent 2] read the limitations of P18: section not found",
+    "[Agent 2] read the limitations of P24: abstract only",
+    "[Agent 2] read the limitations of P28: abstract only",
+    "[Agent 2] read the methods of P21: ok",
+    "[Agent 2] read the results of P23: ok",
+    "[Agent 2] read the results of P18: ok",
+    "[Agent 2] read the methods of P18: ok",
+    "[Agent 2] read the results of P27: ok",
+    "[Agent 2] read the methods of P27: ok",
+    "[Agent 2] read the conclusion of P23: ok",
+    "[Agent 2] read the conclusion of P18: ok",
+    "[Agent 2] read the limitations of P21: ok",
+    "[Agent 2] read the discussion of P27: ok",
+    "[Agent 2] read the abstract of P27: ok",
+    "[Agent 2] read the discussion of P23: ok",
+    "[Agent 2] read the abstract of P24: ok",
+    "[Agent 2] read the abstract of P28: ok",
+    "[Python] Agent 2's report passed the checks: 4 gaps",
+    "[Agent 3] built the references for P18, P21, P23, P24, P27, P28",
+    "[Agent 3] checked 12 quotes: 2 not found",
+    "[Agent 3] gap check for Gap 1: 40 other papers (40 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 2: 33 other papers (33 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 4: 27 other papers (27 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 3: 36 other papers (36 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 13 quotes: Agent 3 missed 0",
+    "[Python] 2 of 4 gaps still open",
+    "[Python] Agent 3's verdict: revise (2 quotes not found)",
+    "[Agent 2] read the limitations of P21: ok",
+    "[Agent 2] read the limitations of P23: ok",
+    "[Agent 2] read the limitations of P27: section not found",
+    "[Agent 2] read the limitations of P18: section not found",
+    "[Agent 2] read the limitations of P24: abstract only",
+    "[Agent 2] read the limitations of P28: abstract only",
+    "[Agent 2] read the methods of P21: ok",
+    "[Agent 2] read the results of P18: ok",
+    "[Agent 2] read the methods of P18: ok",
+    "[Agent 2] read the results of P23: ok",
+    "[Agent 2] read the methods of P27: ok",
+    "[Agent 2] read the results of P27: ok",
+    "[Agent 2] read the abstract of P24: ok",
+    "[Agent 2] read the abstract of P28: ok",
+    "[Python] Agent 2's report passed the checks: 2 gaps",
+    "[Agent 3] built the references for P18, P21, P23, P24, P27, P28",
+    "[Agent 3] checked 11 quotes: 0 not found",
+    "[Agent 3] gap check for Gap 2: 38 other papers (38 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 1: 40 other papers (40 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 11 quotes: Agent 3 missed 0",
+    "[Python] 2 of 2 gaps still open",
+    "[Python] Agent 3's verdict: accept (all quotes found)",
+    "[Manager] Called find_papers; the initial search errored, so retried with broader terms and found six relevant papers, four with full text.",
+    "[Manager] Called analyze_gaps('start'); it errored, so retried with the error as feedback and received a partial analysis.",
+    "[Manager] Called verify_report; it requested revisions to unsupported claims and unverified quotations, so I asked analyze_gaps to narrow the claims and remove those quotes.",
+    "[Manager] Called verify_report again; it accepted the revised report and confirmed two gaps as still open."
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_407c127a11eb48fb8fdefeee",
+      "agent": "Research Manager",
+      "tool": "find_papers",
+      "arguments": "{\"input\":\"Research question: Is AI useful for software engineering? Find real arXiv papers with full text that evaluate AI tools or methods in software engineering, including coding assistants, code g",
+      "status": "error",
+      "seconds": 15.99,
+      "error_type": "Error running tool (non-fatal)"
+    },
+    {
+      "call_id": "span_19f214aee0274208974dfbc3",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"AI software engineering empirical\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 0.82,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_501b7316e8434ffe96cd756b",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P3\",\"reason\":\"About developing ML-enabled software with systems engineering, not evaluating AI tools used for software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_256b2dfdc9794a29929c67a7",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P4\",\"reason\":\"Systematic mapping of human cognitive biases, unrelated to AI tools or methods in software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_dd4815a1631e48e7af604f94",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P5\",\"reason\":\"Civic-tech software engineering case study, unrelated to AI.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0df7c79564c341249ca92492",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P7\",\"reason\":\"Editorial about teaching empirical methods, not an AI-for-software-engineering evaluation.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4ab4a4bfb5834d4696d88eb9",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P8\",\"reason\":\"Studies API documentation directives, unrelated to AI.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e53bcfc1b16446b8905110e9",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM code generation evaluation\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 0.61,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9c84c419a031498aa6e1d80a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P11\",\"reason\":\"Financial LLM deployment and model efficiency, not software engineering tasks.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6b73419fb9f6489baf7d7b75",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P12\",\"reason\":\"General evaluation of LLM textual outputs, not software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_763c4745b74b49da9068c8b4",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P13\",\"reason\":\"LLM citation attribution study in general domains, unrelated to software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_aff6768187734788b7cd9d18",
+      "agent": "Research Manager",
+      "tool": "find_papers",
+      "arguments": "{\"input\":\"Broaden the search: empirical arXiv research on AI/LLMs for software engineering, including GitHub Copilot and other coding assistants, code generation, debugging, testing, code review, and ",
+      "status": "ok",
+      "seconds": 34.21,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_729751ea4f404eaaa6f3ad3d",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM software engineering\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 0.51,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_75062c04e17645c6967b4087",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"GitHub Copilot empirical\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 2.05,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_682df845f8a14b1d97ec6a8a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P17\",\"reason\":\"Studies stereotypes in LLM portrayals of software engineers, not empirical AI use or effectiveness in software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d595b0f8a7114b2bbfba5a3b",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P19\",\"reason\":\"Studies citation patterns in software engineering publications, not AI/LLM tools for software development.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_fa1d74ef87534fe2a300597a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P20\",\"reason\":\"About lessons from the Nmag scientific software project, not AI/LLM-assisted software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a690db9624204e99bfcf07fc",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P25\",\"reason\":\"Tutor CoPilot concerns AI support for educators, not coding assistants or software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5ea71a657a844df3811e7bae",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P18\"}",
+      "status": "ok",
+      "seconds": 0.59,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_405c822ebdb9444fb46faf68",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P21\"}",
+      "status": "ok",
+      "seconds": 16.76,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_55ce01df7224474ab6dc5c59",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P23\"}",
+      "status": "ok",
+      "seconds": 3.93,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f4bdea2bc9164287adee987e",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P24\"}",
+      "status": "ok",
+      "seconds": 7.07,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_78b91712097a44fb8265f918",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P27\"}",
+      "status": "ok",
+      "seconds": 10.57,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_43e015c6f5b04007becd9a0e",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P28\"}",
+      "status": "ok",
+      "seconds": 13.66,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e26584b9c15a4a6eb5048ddb",
+      "agent": "Research Manager",
+      "tool": "analyze_gaps",
+      "arguments": "{\"input\":\"start\"}",
+      "status": "error",
+      "seconds": 24.53,
+      "error_type": "Error running tool (non-fatal)"
+    },
+    {
+      "call_id": "span_e6a5ce08255640728884032c",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P21\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_07ad8f9cdfcc4c47b23dba94",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P23\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f2d3614579e7436c8280e629",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_12c79e540e0149f68345ae5b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a1e13b5bf5ca4fff8ef7e970",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_3701a8aff01e47e1a64b638a",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P21\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_bae728c830884c28b05c6008",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P23\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_23014601f30f4da996754e7c",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4cc7930e9db44ff5bb131e86",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ef032479115244aa997c55cf",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_73156f86e9f34f1b81769b1d",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P28\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4297e7c9841d4bb49668ea06",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1e2a773c9f82405197fff668",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P23\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_16a673d7b52f48f59df6c339",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P23\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b9485fee566d438cb2b2d32f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "find_in_paper_set",
+      "arguments": "{\"terms\":[\"benefit\",\"productivity\",\"limitation\",\"correctness\",\"vulnerable\"]}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f835780197ca466fb8128099",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P21\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_24b131f8c7824811911c5ce1",
+      "agent": "Research Manager",
+      "tool": "analyze_gaps",
+      "arguments": "{\"input\":\"The previous analyze_gaps('start') call returned this error: 'An error occurred while running the tool. Please try again.' Please compare the retrieved arXiv papers and identify what remains",
+      "status": "ok",
+      "seconds": 27.25,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_001cada125d64563972c761f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P21\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_29d23a27558e4174abe1db9f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P23\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_25e50104d5154a429804599b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7847d6e06f8144b4b1804798",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_cb51c6959b004c7688159808",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_08e8a13a32da490ebef99f07",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P28\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a235c4a10ec04edf993e7d70",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P21\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8bd2ab854970429a9c2234af",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P23\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c1795345fb424507894ebe94",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8628ff0c576e4159a7547a41",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9a47ea10064544adb9033bb0",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1c4c0ee57f6149a0b8f75d96",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6952a4c6c1fd48fe9e1c8052",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P23\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4e64836eedf24747a45667c2",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d151a053814f4498948add48",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P21\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_fc49aed82f374d75b84e5d4b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d82b4b9054ad428d884da9a3",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f2d538d392c247a5b3152026",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P23\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ee2c4008a96a43dbb5129b10",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5969544b3f7d42f78ff5440e",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P28\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2923e20604914193a61736e7",
+      "agent": "Research Manager",
+      "tool": "verify_report",
+      "arguments": "{\"input\":\"check\"}",
+      "status": "ok",
+      "seconds": 101.11,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d70f125350a54934a829ca27",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P18\", \"quote\": \"LLMs can accelerate drafting and reduce friction for routine implementation, but they do not remove the need for human judgment tasks such as constraint inter",
+      "status": "ok",
+      "seconds": 0.04,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c45508aa1fb44e48a6aeee35",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"real world AI coding generalizability\", \"diverse developer productivity studies\"]}",
+      "status": "ok",
+      "seconds": 50.68,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1cbe3e3705004eecb8302dc4",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"AI code security deployment safeguards\", \"secure AI assisted coding outcomes\"]}",
+      "status": "ok",
+      "seconds": 60.9,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b9512afe872f4672b4238af6",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 3, \"queries\": [\"prompt paraphrase code generation robustness\", \"semantic prompt variation code correctness\"]}",
+      "status": "ok",
+      "seconds": 81.43,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_76475259bc1c48229511cdd9",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 4, \"queries\": [\"AI coding development process effort\", \"developer workflow process measures AI\"]}",
+      "status": "ok",
+      "seconds": 71.24,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c45c625259e64edd9991995e",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P18\", \"P21\", \"P23\", \"P24\", \"P27\", \"P28\"]}",
+      "status": "ok",
+      "seconds": 0.04,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_be6f5530cda74c598969f9ad",
+      "agent": "Research Manager",
+      "tool": "analyze_gaps",
+      "arguments": "{\"input\":\"Replace/remove unverified quotes. Narrow the generalization gap to verified evidence supported by retrieved papers. Correct P21 section attribution per verifier. Incorporate verifier's statu",
+      "status": "ok",
+      "seconds": 21.66,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_088ffff1582040b3af5dfb78",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P21\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_436b5ba0d2c64931bea1ac4c",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P23\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1dbf72ccc9244a158a959230",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1f287c6dbd1b4cc9847ec8df",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c54c57b82b8c4c03bca1a545",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_516414657ef441ea835cdf43",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P28\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0298b7b33b324fa0b58f6eb9",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P21\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_08cf65806a4a4cf787a5febb",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_07d1387a7a4b43949c095959",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P18\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_10f7b4d8ba234926a5e98602",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P23\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_148d8448c1c444dbb1714061",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7128f1a4bd1b42f49313a224",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6d9b2cbeb12a41669d3a24b7",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_94f83f86197a4efc805d1847",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P28\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_34c3b7c09e114fc8a86b9a87",
+      "agent": "Research Manager",
+      "tool": "verify_report",
+      "arguments": "{\"input\":\"check\"}",
+      "status": "ok",
+      "seconds": 69.72,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_70d14f1c5b574e81931f3c84",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P18\", \"quote\": \"The target population consists of undergraduate students from the University of Colombo School of Computing (UCSC), Sri Lanka.\"}, {\"paper_id\": \"P21\", \"quote\":",
+      "status": "ok",
+      "seconds": 0.04,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_029336a2e0954f6497477880",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"professional software teams field study\", \"cross-institution AI coding effectiveness\"]}",
+      "status": "ok",
+      "seconds": 56.51,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2c63e21c5e964ffe915341b0",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"Copilot secure code productivity\", \"AI coding security outcomes\"]}",
+      "status": "ok",
+      "seconds": 46.28,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c2213811a2c14f9a8798d5d7",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P18\", \"P21\", \"P23\", \"P24\", \"P27\", \"P28\"]}",
+      "status": "ok",
+      "seconds": 0.04,
+      "error_type": ""
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P18",
+      "title": "A Mixed-Method Empirical Study of LLM Assistance in Software Engineering Workflows",
+      "year": 2026,
+      "authors": [
+        "Pamali D. Weerasinghe",
+        "Roshan N. Rajapakse",
+        "Isuru Dharmadasa"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2609.04214v1",
+      "doi": "10.5220/0014983500004015",
+      "published": true
+    },
+    {
+      "paper_id": "P21",
+      "title": "Practices and Challenges of Using GitHub Copilot: An Empirical Study",
+      "year": 2023,
+      "authors": [
+        "Beiqi Zhang",
+        "Peng Liang",
+        "Xiyu Zhou"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2303.08733v3",
+      "doi": "10.18293/SEKE2023-077",
+      "published": true
+    },
+    {
+      "paper_id": "P23",
+      "title": "Security Weaknesses of Copilot-Generated Code in GitHub Projects: An Empirical Study",
+      "year": 2023,
+      "authors": [
+        "Yujia Fu",
+        "Peng Liang",
+        "Amjed Tahir"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2310.02059v4",
+      "doi": null,
+      "published": false
+    },
+    {
+      "paper_id": "P24",
+      "title": "On the Robustness of Code Generation Techniques: An Empirical Study on GitHub Copilot",
+      "year": 2023,
+      "authors": [
+        "Antonio Mastropaolo",
+        "Luca Pascarella",
+        "Emanuela Guglielmi"
+      ],
+      "availability": "abstract_only",
+      "link": "http://arxiv.org/abs/2302.00438v1",
+      "doi": null,
+      "published": false
+    },
+    {
+      "paper_id": "P27",
+      "title": "Evaluating the Code Quality of AI-Assisted Code Generation Tools: An Empirical Study on GitHub Copilot, Amazon CodeWhisperer, and ChatGPT",
+      "year": 2023,
+      "authors": [
+        "Burak Yetiştiren",
+        "Işık Özsoy",
+        "Miray Ayerdem"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2304.10778v2",
+      "doi": null,
+      "published": false
+    },
+    {
+      "paper_id": "P28",
+      "title": "The Impact of AI Tool on Engineering at ANZ Bank An Empirical Study on GitHub Copilot within Corporate Environment",
+      "year": 2024,
+      "authors": [
+        "Sayan Chatterjee",
+        "Ching Louis Liu",
+        "Gareth Rowland"
+      ],
+      "availability": "abstract_only",
+      "link": "http://arxiv.org/abs/2402.05636v2",
+      "doi": null,
+      "published": false
+    }
+  ],
+  "search": {
+    "queries_used": [
+      "LLM software engineering",
+      "GitHub Copilot empirical"
+    ],
+    "kept_papers": [
+      "P18",
+      "P21",
+      "P23",
+      "P24",
+      "P27",
+      "P28"
+    ],
+    "dropped_papers": [
+      "P17: Studies stereotypes in LLM portrayals of software engineers, not empirical AI use or effectiveness in software engineering.",
+      "P19: Studies citation patterns in software engineering publications, not AI/LLM tools for software development.",
+      "P20: About lessons from the Nmag scientific software project, not AI/LLM-assisted software engineering.",
+      "P25: Tutor CoPilot concerns AI support for educators, not coding assistants or software engineering."
+    ],
+    "notes": "Fetched full text for all six kept papers. Full text was available for P18, P21, P23, and P27; P24 and P28 returned abstract-only. The search surfaced additional relevant Copilot papers, but the kept set is capped at six.",
+    "papers_with_full_text": [
+      "P18",
+      "P21",
+      "P23",
+      "P27"
+    ],
+    "enough_papers": true
+  },
+  "gap_report": {
+    "status": "partial",
+    "coverage": "partially_addressed",
+    "papers": [
+      {
+        "paper_id": "P18",
+        "covers": "partially_addressed",
+        "covered_part": "Reports frequent LLM use and verification practices, and includes a task-based comparison; its participant population is undergraduate students at one university.",
+        "quote": "The target population consists of undergraduate students from the University of Colombo School of Computing (UCSC), Sri Lanka.",
+        "section": "methods",
+        "new_limitation": "This study design does not, by itself, establish whether the findings generalize to professional software teams or other institutions."
+      },
+      {
+        "paper_id": "P21",
+        "covers": "partially_addressed",
+        "covered_part": "Studies Copilot practices and challenges through qualitative analysis. The evidence cited here is from the methods section, not the limitations section.",
+        "quote": "For RQ4, RQ5, and RQ6, we conducted a qualitative data analysis by applying the Constant Comparison method [18].",
+        "section": "methods",
+        "new_limitation": "The retrieved methods evidence describes an analysis of reported practices and challenges; it does not establish causal effects on engineering outcomes."
+      },
+      {
+        "paper_id": "P23",
+        "covers": "partially_addressed",
+        "covered_part": "Examines security weaknesses in Copilot-generated code from GitHub projects and states limits to the dataset’s diversity and generalizability.",
+        "quote": "Since the data from GitHub are not diversified enough, we had a higher number of code snippets originating from the Game projects.",
+        "section": "limitations",
+        "new_limitation": "Security findings from this dataset may not represent code-generation use across other platforms or a wider range of security scenarios."
+      },
+      {
+        "paper_id": "P24",
+        "covers": "partially_addressed",
+        "covered_part": "Tests whether semantically equivalent prompt wording changes Copilot’s recommendations and their correctness.",
+        "quote": "Our results show that modifying the description results in different code recommendations in ~46% of cases.",
+        "section": "abstract",
+        "new_limitation": "Only the abstract was available, so further limitations cannot be assessed here."
+      },
+      {
+        "paper_id": "P27",
+        "covers": "partially_addressed",
+        "covered_part": "Benchmarks code-generation validity and correctness on HumanEval problems; the results show generated code is not consistently correct.",
+        "quote": "We observed that for46.3% of the problems, GitHub Copilot managed to generate the correct code for the given problem, whereas it completely failed to provide a correct solution for 30.5% of the problems.",
+        "section": "results",
+        "new_limitation": "The retrieved experiment uses benchmark programming problems; it does not alone show how performance transfers to varied, ongoing software-engineering work."
+      },
+      {
+        "paper_id": "P28",
+        "covers": "partially_addressed",
+        "covered_part": "Its abstract reports a corporate Copilot evaluation and productivity findings, while describing the security impact as inconclusive.",
+        "quote": "Results showed a notable boost in productivity and code quality with GitHub Copilot, though its impact on code security remained inconclusive.",
+        "section": "abstract",
+        "new_limitation": "Only the abstract was available, so detailed methods and limitations cannot be assessed here."
+      }
+    ],
+    "gaps": [
+      {
+        "type": "inferred_across_papers",
+        "confidence": "high",
+        "description": "Broad generalization remains unresolved in this paper set: the evidence includes a single-university undergraduate population, a benchmark dataset, and a GitHub-derived security dataset whose authors say is not diverse enough. These retrieved studies therefore do not establish usefulness across the full range of professional teams, tasks, and development settings.",
+        "evidence": [
+          {
+            "paper_id": "P18",
+            "quote": "The target population consists of undergraduate students from the University of Colombo School of Computing (UCSC), Sri Lanka."
+          },
+          {
+            "paper_id": "P27",
+            "quote": "For our experiment, we use the HumanEval dataset proposed by Chen et al. (2021). This dataset contains 164 problems."
+          },
+          {
+            "paper_id": "P23",
+            "quote": "Since the data from GitHub are not diversified enough, we had a higher number of code snippets originating from the Game projects."
+          }
+        ]
+      },
+      {
+        "type": "inferred_across_papers",
+        "confidence": "medium",
+        "description": "Whether productivity and code-quality gains reliably translate into secure code remains unresolved in the retrieved evidence: the corporate study’s abstract calls the security impact inconclusive, and the security study identifies limits in the diversity of its GitHub data.",
+        "evidence": [
+          {
+            "paper_id": "P28",
+            "quote": "though its impact on code security remained inconclusive."
+          },
+          {
+            "paper_id": "P23",
+            "quote": "we acknowledge the need to collect more diverse code snippets from different platforms to increase the generalizability of the results."
+          }
+        ]
+      }
+    ],
+    "missing_data": [
+      "P18: limitations section was not available; conclusions about its limitations are not inferred from that section.",
+      "P24: abstract-only availability; limitations section unavailable.",
+      "P27: limitations section was not available.",
+      "P28: abstract-only availability; limitations section unavailable."
+    ],
+    "security_flags": [],
+    "notes": "Overall, the papers provide evidence that AI coding tools can be useful for some tasks, but also show correctness, robustness, generalizability, and security concerns. Prompt robustness and process-measurement are not presented here as definitely open gaps: the verifier notes that other arXiv work may address them (ReCode, 2022; Transforming Software Development..., 2024), and those works were not retrieved or assessed in this paper set."
+  },
+  "verification": {
+    "verdict": "accept",
+    "quotes_checked": 11,
+    "unverified_quotes": [],
+    "unsupported_gaps": [],
+    "gap_checks": [
+      {
+        "gap_number": 1,
+        "status": "still_open",
+        "papers_checked": 40,
+        "by_source": {
+          "arXiv": 40
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "professional software teams field study",
+          "cross-institution AI coding effectiveness"
+        ],
+        "may_address": [],
+        "reason": "The search results did not identify an abstract clearly studying whether AI coding-tool findings generalize across professional teams, tasks, and development settings."
+      },
+      {
+        "gap_number": 2,
+        "status": "still_open",
+        "papers_checked": 38,
+        "by_source": {
+          "arXiv": 38
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "Copilot secure code productivity",
+          "AI coding security outcomes"
+        ],
+        "may_address": [],
+        "reason": "The results include studies of Copilot security, but none clearly examines whether productivity or code-quality gains reliably translate into secure code."
+      }
+    ],
+    "references": [
+      "Weerasinghe, P. D., Rajapakse, R. N., Dharmadasa, I., et al. (2026). A Mixed-Method Empirical Study of LLM Assistance in Software Engineering Workflows. arXiv. https://doi.org/10.5220/0014983500004015",
+      "Zhang, B., Liang, P., Zhou, X., et al. (2023). Practices and Challenges of Using GitHub Copilot: An Empirical Study. arXiv. https://doi.org/10.18293/SEKE2023-077",
+      "Fu, Y., Liang, P., Tahir, A., et al. (2023). Security Weaknesses of Copilot-Generated Code in GitHub Projects: An Empirical Study. arXiv. http://arxiv.org/abs/2310.02059v4",
+      "Mastropaolo, A., Pascarella, L., Guglielmi, E., et al. (2023). On the Robustness of Code Generation Techniques: An Empirical Study on GitHub Copilot. arXiv. http://arxiv.org/abs/2302.00438v1",
+      "Yetiştiren, B., Özsoy, I., Ayerdem, M., et al. (2023). Evaluating the Code Quality of AI-Assisted Code Generation Tools: An Empirical Study on GitHub Copilot, Amazon CodeWhisperer, and ChatGPT. arXiv. http://arxiv.org/abs/2304.10778v2",
+      "Chatterjee, S., Liu, C. L., Rowland, G., et al. (2024). The Impact of AI Tool on Engineering at ANZ Bank An Empirical Study on GitHub Copilot within Corporate Environment. arXiv. http://arxiv.org/abs/2402.05636v2"
+    ],
+    "feedback_for_agent_2": ""
+  }
+}

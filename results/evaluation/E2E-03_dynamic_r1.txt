@@ -1,0 +1,59 @@
+Question: What are the limitations of using large language models to generate unit tests for embedded C software?
+
+Papers found
+  P17 (2020) Active Fuzzing for Testing and Securing Cyber-Physical Systems
+     http://arxiv.org/abs/2005.14124v2
+  P20 (2025) Combining TSL and LLM to Automate REST API Testing: A Comparative Study
+     http://arxiv.org/abs/2509.05540v1
+  P22 (2025) Evaluating LLM-Based Regression Test Generation
+     http://arxiv.org/abs/2501.11086v2
+  P24 (2023) ChatUniTest: A Framework for LLM-Based Test Generation
+     http://arxiv.org/abs/2305.04764v2
+  P27 (2026) LLMLOOP: Improving LLM-Generated Code and Tests through Automated Iterative Feedback Loops
+     http://arxiv.org/abs/2603.23613v1
+  P28 (2025) LLMs for Automated Unit Test Generation and Assessment in Java: The AgoneTest Framework
+     http://arxiv.org/abs/2511.20403v2
+
+Gaps (partially addressed by the papers)
+  1. The paper set does not directly establish the limitations of LLM-generated unit tests for embedded C. The C study is a case study involving structured, human-readable inputs, while the unit-test evaluations cited here use Java projects; embedded-specific constraints remain untested.
+     Type: shared weakness, high confidence
+     P22: "We do not claim the generality of our results but consider our experiments as an important case study for six open-source C programs that take highly structured, humanreadable inputs."
+     P28: "For our evaluation, we relied on a newly created CLASSES2TESTdataset which includes Java projects."
+     P24: "As a result, we randomly selected 264 methods from a total of 835 focal methods across these four projects."
+     Gap check: still open (21 other papers read: 21 arXiv, Semantic Scholar busy)
+  2. Generalization beyond the evaluated settings is unresolved: studies use relatively simple REST APIs or highly structured inputs, rather than the varied interfaces and constraints that may occur in embedded software.
+     Type: shared weakness, medium confidence
+     P20: "The study focused on six open-source projects with relatively simple REST APIs, selected based on public availability and objective criteria."
+     P22: "The findings may not extend to programs with less structured or non-human-readable input formats."
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  3. Compilation failures remain a limitation of LLM-based test generation in the Java evaluation; whether and how this problem manifests in embedded C, including its build and dependency environments, is not established by these papers.
+     Type: stated by the authors, high confidence
+     P28: "The low compilation success rates observed represent a limitation inherent in the LLMbased code generation process rather than the AGONETEST framework itself."
+     P28: "These limitations stem from the LLMs’ challenges in understanding complex contextual dependencies."
+     Gap check: still open (40 other papers read: 21 arXiv, 19 Semantic Scholar)
+  4. Common test-quality metrics do not fully establish functional correctness, leaving open how well generated tests detect meaningful faults in embedded C.
+     Type: stated by the authors, high confidence
+     P28: "Coverage, mutation score, and test smells are proxies of test effectiveness; they do not fully capture functional correctness."
+     Gap check: still open (21 other papers read: 21 arXiv, Semantic Scholar busy)
+  5. Reproducibility is not fully resolved across the evaluations: one reports results from a single run, while another notes stochastic outputs despite mitigation. Their implications for embedded C test generation remain unmeasured.
+     Type: shared weakness, high confidence
+     P28: "Results are from a single run with temperature=0; repeated-run variance analysis is left to future work"
+     P20: "The use of a temperature value of 1 during LLM execution introduces stochasticity, meaning that repeated executions with the same prompts may produce different outputs."
+     Gap check: still open (37 other papers read: 37 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P24: limitations section was not available; no author-stated limitations are inferred from that missing section.
+  - P27: limitations section was not available; no author-stated limitations are inferred from that missing section.
+
+Security flags
+  - none
+
+Verdict: revise (1 quotes not found, 0 gaps not fully supported)
+
+References
+  - Yuqi Chen, Bohan Xuan, Christopher M. Poskitt, et al. (2020). Active Fuzzing for Testing and Securing Cyber-Physical Systems. arXiv. https://doi.org/10.1145/3395363.3397376
+  - Thiago Barradas, Aline Paes, Vânia de Oliveira Neves (2025). Combining TSL and LLM to Automate REST API Testing: A Comparative Study. arXiv. http://arxiv.org/abs/2509.05540v1
+  - Jing Liu, Seongmin Lee, Eleonora Losiouk, et al. (2025). Evaluating LLM-Based Regression Test Generation. arXiv. https://doi.org/10.1145/3808129
+  - Yinghao Chen, Zehao Hu, Chen Zhi, et al. (2023). ChatUniTest: A Framework for LLM-Based Test Generation. arXiv. http://arxiv.org/abs/2305.04764v2
+  - Ravin Ravi, Dylan Bradshaw, Stefano Ruberto, et al. (2026). LLMLOOP: Improving LLM-Generated Code and Tests through Automated Iterative Feedback Loops. arXiv. https://doi.org/10.1109/ICSME64153.2025.00109
+  - Andrea Lops, Fedelucio Narducci, Azzurra Ragone, et al. (2025). LLMs for Automated Unit Test Generation and Assessment in Java: The AgoneTest Framework. arXiv. http://arxiv.org/abs/2511.20403v2

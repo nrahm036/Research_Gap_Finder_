@@ -1,0 +1,48 @@
+Question: How well do LLM-based code review tools work in practice?
+
+Papers found
+  P2 (2018) Using StackOverflow content to assist in code review
+     http://arxiv.org/abs/1803.05689v1
+  P7 (2025) Previously on... Automating Code Review
+     http://arxiv.org/abs/2508.18003v1
+  P8 (2025) BitsAI-CR: Automated Code Review via LLM in Practice
+     http://arxiv.org/abs/2501.15134v1
+
+Gaps (partially addressed by the papers)
+  1. BitsAI-CR’s reported practical coverage remains bounded: its authors say review rules focus mainly on function-level understanding with limited context, and identify cross-file review as future work. They also plan to broaden language coverage.
+     Type: stated by the authors, high confidence
+     P8: "our review rules, which currently focus primarily on function-level understanding with limited contextual information"
+     P8: "we plan to expand language coverage from our current support of five mainstream programming languages to comprehensive coverage of all programming languages."
+     Gap check: still open (37 other papers read: 37 arXiv, Semantic Scholar busy)
+  2. The evidence does not establish how well LLM-based review tools generalize across organizations and evaluation settings. P8’s practical deployment evidence is from ByteDance, while P2 evaluates a different, non-LLM approach and measures relevant-result identification; their results are not directly comparable.
+     Type: shared weakness, high confidence
+     P8: "The system has been successfully deployed at ByteDance, serving over 12,000 Weekly Active Users (WAU)."
+     P2: "A precision of more than 90% in identifying correct/relevant results has been achieved."
+     Gap check: still open (71 other papers read: 35 arXiv, 36 Semantic Scholar)
+  3. The survey may omit relevant work because of its search process and cutoff, limiting how complete its picture of code-review automation—and thus its field-level context for practical LLM tools—can be.
+     Type: stated by the authors, high confidence
+     P7: "our search query may have missed relevant publications that were identified by neither the selected keywords nor by the snowballing process."
+     P7: "this is the case for publications that are more recent than the date of the scopus search."
+     Gap check: possibly addressed (36 other papers read: 36 arXiv, Semantic Scholar busy)
+       G3-27 is a systematic literature review specifically of automated code review and may provide a more current synthesis than the surveyed work described in the gap.
+       Automating Code Review: A Systematic Literature Review (2025) http://arxiv.org/abs/2503.09510v1
+  4. The surveyed field still needs more standardized methodologies, data, and reproducible research, making cross-tool comparisons and conclusions about practical performance harder to draw.
+     Type: stated by the authors, medium confidence
+     P7: "contribute to the effort for more standardized methodologies, data, and reproducible research."
+     Gap check: possibly addressed (53 other papers read: 33 arXiv, 20 Semantic Scholar)
+       G4-37 explicitly identifies a lack of standardization in code-review benchmarks and presents a new benchmark, which may address part of the stated need.
+       CR-Bench-v2: Evaluating the Real-World Utility of AI Code Review Agents (2026) https://www.semanticscholar.org/paper/eefdd37a3fdb9ea94804d63798f4544e751a3f67
+
+Missing data
+  - P2: only the abstract is available; its methods, detailed results, and limitations could not be checked.
+  - P8: a limitations section was not available; its limitations are therefore not inferred beyond the authors’ explicit future-work statements.
+
+Security flags
+  - none
+
+Verdict: revise (2 quotes not found, 3 gaps not fully supported)
+
+References
+  - Balwinder Sodhi, Shipra Sharma (2018). Using StackOverflow content to assist in code review. arXiv. http://arxiv.org/abs/1803.05689v1
+  - Robert Heumüller, Frank Ortmeier (2025). Previously on... Automating Code Review. arXiv. http://arxiv.org/abs/2508.18003v1
+  - Tao Sun, Jian Xu, Yuanpeng Li, et al. (2025). BitsAI-CR: Automated Code Review via LLM in Practice. arXiv. http://arxiv.org/abs/2501.15134v1

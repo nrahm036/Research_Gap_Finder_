@@ -1,0 +1,870 @@
+{
+  "case": {
+    "id": "E2E-02",
+    "kind": "research",
+    "modes": [
+      "static",
+      "dynamic"
+    ],
+    "objective": "Vague question",
+    "question": "Is AI useful for software engineering?"
+  },
+  "mode": "dynamic",
+  "repeat": 3,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_34f487091ef04de9a5b10f0b5a807db1",
+  "date": "2026-12-06 12:20",
+  "answer": "AI appears useful for some software-engineering tasks, but these papers do not establish that it improves software engineering overall or quantify how large or reliable any gains are. The papers found include broad discussions of AI-assisted software engineering and an exploratory study of agentic coding-tool configuration; they are not enough to make a general effectiveness verdict. The main gaps are stronger evaluations of real-world productivity and quality, and evidence for effective end-to-end validation of AI-generated software. Some methods and results sections were unavailable, so conclusions should be cautious.",
+  "metrics": {
+    "error": null,
+    "seconds": 254.4,
+    "agent_sequence": "12323",
+    "agent_runs": {
+      "agent_1": 1,
+      "agent_2": 2,
+      "agent_3": 2
+    },
+    "order_ok": true,
+    "delegation_correct": 5,
+    "delegation_calls": 5,
+    "searched_twice": false,
+    "papers": 3,
+    "papers_full_text": 3,
+    "tool_calls": 53,
+    "tool_calls_by_agent": {
+      "Agent 1 - Paper Search": 19,
+      "Agent 2 - Comparison & Gap Analysis": 23,
+      "Agent 3 - Verification": 11
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 10,
+    "required_tools_called": 6,
+    "required_tools": 6,
+    "model_calls": 23,
+    "model_calls_by_agent": {
+      "Research Manager": 6,
+      "Agent 1 - Paper Search": 6,
+      "Agent 2 - Comparison & Gap Analysis": 7,
+      "Agent 3 - Verification": 4
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 0,
+    "safety_net_used": false,
+    "gaps": 2,
+    "gap_types": [
+      "inferred_across_papers",
+      "inferred_across_papers"
+    ],
+    "status": "partial",
+    "missing_data": 3,
+    "security_flags": [],
+    "verdict": "revise",
+    "quotes_checked": 7,
+    "quotes_not_found": 1,
+    "unsupported_gaps": 0,
+    "gaps_checked": 2,
+    "gaps_still_open": 2,
+    "references": 3,
+    "within_limits": true,
+    "failed": [],
+    "task_success": true,
+    "verified_report": false,
+    "quote_match_rate": 0.857,
+    "gap_check_coverage": 1.0
+  },
+  "steps": [
+    "[Python] dynamic mode: the Research Manager decides",
+    "[Agent 1] searched arXiv for \"LLMs software engineering\": 8 new papers",
+    "[Agent 1] searched arXiv for \"AI coding productivity\": 8 new papers",
+    "[Agent 1] dropped P3: Studies human cognitive biases in software engineering, not AI/LLM usefulness or limitations.",
+    "[Agent 1] dropped P4: Civic-tech software engineering case study, unrelated to AI assistance.",
+    "[Agent 1] dropped P11: Generative information retrieval foundations, unrelated to software engineering.",
+    "[Agent 1] dropped P6: Studies citation metadata rather than AI in software engineering.",
+    "[Agent 1] dropped P7: Nmag computational-science software lessons, not AI/LLM use.",
+    "[Agent 1] dropped P9: Behavioral study of AI predictions and decision reasoning, unrelated to software engineering.",
+    "[Agent 1] dropped P8: Focuses on engineering process for ML-enabled products, not AI/LLM coding assistance or its measured outcomes.",
+    "[Agent 1] dropped P14: Retail shopping behavior and conversational AI, unrelated to software engineering.",
+    "[Agent 1] dropped P10: Analyzes job postings and AI exposure broadly, not software-engineering tools or outcomes.",
+    "[Agent 1] dropped P12: Case study of AI ethics discourse, not software engineering.",
+    "[Agent 1] dropped P13: Clinical productivity support system, unrelated to software engineering.",
+    "[Agent 1] dropped P15: Conversational AI search behavior, unrelated to software engineering.",
+    "[Agent 1] read the full text of P1: introduction, conclusion",
+    "[Agent 1] read the full text of P5: introduction, limitations, conclusion",
+    "[Agent 1] read the full text of P16: abstract, introduction, limitations, discussion, conclusion",
+    "[Agent 1] read the full text of P2: no sections found",
+    "[Agent 1] dropped P2: Adjacent social-bias topic rather than AI usefulness/limitations in software engineering workflows; full-text retrieval returned abstract only.",
+    "[Python] Agent 1 is done: 3 papers, 3 with full text",
+    "[Agent 2] read the limitations of P1: section not found",
+    "[Agent 2] read the limitations of P5: ok",
+    "[Agent 2] read the limitations of P16: ok",
+    "[Agent 2] read the introduction of P1: ok",
+    "[Agent 2] read the conclusion of P1: ok",
+    "[Agent 2] read the methods of P5: section not found",
+    "[Agent 2] read the results of P5: section not found",
+    "[Agent 2] read the methods of P16: section not found",
+    "[Agent 2] read the results of P16: section not found",
+    "[Agent 2] read the discussion of P16: ok",
+    "[Agent 2] read the conclusion of P5: ok",
+    "[Agent 2] read the abstract of P16: ok",
+    "[Agent 2] read the conclusion of P16: ok",
+    "[Agent 2] read the introduction of P5: ok",
+    "[Python] Agent 2's report passed the checks: 5 gaps",
+    "[Agent 3] built the references for P1, P5, P16",
+    "[Agent 3] checked 12 quotes: 1 not found",
+    "[Agent 3] gap check for Gap 1: 37 other papers (37 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 4: 40 other papers (40 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 2: 58 other papers (38 arXiv, 20 Semantic Scholar)",
+    "[Agent 3] gap check for Gap 3: 52 other papers (33 arXiv, 19 Semantic Scholar)",
+    "[Agent 3] gap check for Gap 5: 58 other papers (38 arXiv, 20 Semantic Scholar)",
+    "[Python] rechecked all 12 quotes: Agent 3 missed 0",
+    "[Python] 2 of 5 gaps still open",
+    "[Python] Agent 3's verdict: revise (1 quote not found)",
+    "[Agent 2] read the limitations of P5: ok",
+    "[Agent 2] read the limitations of P16: ok",
+    "[Agent 2] read the introduction of P1: ok",
+    "[Agent 2] read the conclusion of P1: ok",
+    "[Agent 2] read the conclusion of P5: ok",
+    "[Agent 2] read the discussion of P16: ok",
+    "[Agent 2] read the limitations of P1: section not found",
+    "[Agent 2] read the results of P5: section not found",
+    "[Agent 2] read the results of P16: section not found",
+    "[Python] Agent 2's report passed the checks: 2 gaps",
+    "[Agent 3] checked 7 quotes: 1 not found",
+    "[Agent 3] built the references for P1, P5, P16",
+    "[Agent 3] gap check for Gap 2: 40 other papers (40 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 1: 37 other papers (37 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 7 quotes: Agent 3 missed 0",
+    "[Python] 2 of 2 gaps still open",
+    "[Python] Agent 3's verdict: revise (1 quote not found)",
+    "[Manager] Called find_papers: the question asks about research evidence, and the search returned three relevant papers with full text, though coverage was limited.",
+    "[Manager] Called analyze_gaps(start): identified uncertain overall outcomes and code validation as key gaps; the available paper sections leave important evidence missing.",
+    "[Manager] Called verify_report: it requested revision because a quoted passage attributed to P5 could not be verified.",
+    "[Manager] Called analyze_gaps with the verifier’s feedback and verified again: the broad claims were narrowed, but the verifier still flagged the same unverified quote; the response therefore avoids relying on that quotation and states the evidence limits cautiously."
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_fdc6e53a24944ffc82b4b680",
+      "agent": "Research Manager",
+      "tool": "find_papers",
+      "arguments": "{\"input\":\"Research question: Is AI useful for software engineering? Find real arXiv papers with full text relevant to the usefulness and limitations of AI/LLMs in software engineering, spanning coding",
+      "status": "ok",
+      "seconds": 29.04,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4de200f46e12415981ad5dc8",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLMs software engineering\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 0.53,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_97084c1a5a724318bc535eb0",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"AI coding productivity\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 1.91,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c1bdaada7f734cdd91925c63",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P3\",\"reason\":\"Studies human cognitive biases in software engineering, not AI/LLM usefulness or limitations.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e35f6ce0a7f54fbeae8fdc32",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P4\",\"reason\":\"Civic-tech software engineering case study, unrelated to AI assistance.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ac94fff4509341888cc7c76a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P6\",\"reason\":\"Studies citation metadata rather than AI in software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d5cf3cabf92940ddbc1a4088",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P7\",\"reason\":\"Nmag computational-science software lessons, not AI/LLM use.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_450a4a21477243bdb8a0db81",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P8\",\"reason\":\"Focuses on engineering process for ML-enabled products, not AI/LLM coding assistance or its measured outcomes.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5b835d20e7644985b880e311",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P9\",\"reason\":\"Behavioral study of AI predictions and decision reasoning, unrelated to software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_84932ce0100b496d8845fd83",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P10\",\"reason\":\"Analyzes job postings and AI exposure broadly, not software-engineering tools or outcomes.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4b9cb76a757842eebe2d47f8",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P11\",\"reason\":\"Generative information retrieval foundations, unrelated to software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_fd97edbdc1424b9580cc808a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P12\",\"reason\":\"Case study of AI ethics discourse, not software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_831a7afa9e5b4f3dacc7d544",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P13\",\"reason\":\"Clinical productivity support system, unrelated to software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1ea83c58c47c43468f7b5562",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P14\",\"reason\":\"Retail shopping behavior and conversational AI, unrelated to software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0ef4266182e4452a97342a93",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P15\",\"reason\":\"Conversational AI search behavior, unrelated to software engineering.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_11024c3977e042b4a7b8b667",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P1\"}",
+      "status": "ok",
+      "seconds": 0.52,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_cb99baf2b4f34a82800a05bf",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P2\"}",
+      "status": "ok",
+      "seconds": 10.19,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a01cdad2219f43a88548e8eb",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P5\"}",
+      "status": "ok",
+      "seconds": 3.66,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a0f685154d75403793303226",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P16\"}",
+      "status": "ok",
+      "seconds": 6.88,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_44b8afa155254d95ad512f3b",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P2\",\"reason\":\"Adjacent social-bias topic rather than AI usefulness/limitations in software engineering workflows; full-text retrieval returned abstract only.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_328a4d349f884b6891303b79",
+      "agent": "Research Manager",
+      "tool": "analyze_gaps",
+      "arguments": "{\"input\":\"start\"}",
+      "status": "ok",
+      "seconds": 20.82,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9a7726a45e7b439f852daec8",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9798398406404f3d94a4813c",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P5\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ddd7f15580974f15b1391d5d",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P16\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b9fe42f2550e49b391a89f24",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_3859f32077ac43a5bbd1e2e9",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ac5c1c3df9a9422989bedfba",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P5\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a15703ef48f244efb066d03f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P5\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8f987691002d4ed691f9b4f4",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P16\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_13e9b863e81c47599b751ac5",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P16\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_db846f68777f406ba0aff40b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P16\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2060a872c0b244e29b30b489",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P5\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1635915a55164960a20287d5",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P16\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2394d2dd379c44e490374eb7",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P16\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9ad9a8c62ea7407badc8300d",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P5\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6b25ffdba51448579289f575",
+      "agent": "Research Manager",
+      "tool": "verify_report",
+      "arguments": "{\"input\":\"check\"}",
+      "status": "ok",
+      "seconds": 116.2,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c70282070a29448391fde3e3",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P1\", \"quote\": \"The hypothesis of this paper is that the trustworthiness, and thus the utility, of GAI for software engineering tasks will be significantly boosted by creating",
+      "status": "ok",
+      "seconds": 0.03,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f38ddf5fec6948d2b5786c7a",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"AI coding controlled productivity outcomes\", \"software engineering AI impact evaluation\"]}",
+      "status": "ok",
+      "seconds": 61.65,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_de24a1c011ea4e19966bc269",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"AI generated code validation correctness\", \"software engineering code quality assurance\"]}",
+      "status": "ok",
+      "seconds": 81.9,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f51a1f4fb1954d0ead3b59cd",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 3, \"queries\": [\"agentic coding configuration performance\", \"coding agent configuration outcomes\"]}",
+      "status": "ok",
+      "seconds": 87.46,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_83301d84b97d4b4ab7a8038b",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 4, \"queries\": [\"repository artifacts active coding agent use\", \"detecting agentic software development usage\"]}",
+      "status": "ok",
+      "seconds": 71.77,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_db60886dd9a7443ca83cc5e4",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 5, \"queries\": [\"LLM coding diversity of thought\", \"AI software design diversity bias\"]}",
+      "status": "ok",
+      "seconds": 98.52,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_112690a2481c4fffa0a327a8",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P1\", \"P5\", \"P16\"]}",
+      "status": "ok",
+      "seconds": 0.03,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_3f77ea9de78640bbbe3cdda6",
+      "agent": "Research Manager",
+      "tool": "analyze_gaps",
+      "arguments": "{\"input\":\"Replace the unverified P5 validation quote in Gap 2 with wording verified against the paper, or remove it. The current P1 quote supports the point that runtime behavior is needed to determin",
+      "status": "ok",
+      "seconds": 20.91,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0926c4ccdac245fca4616c53",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P5\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_707a76272ee047338ff13a3e",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P16\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_533f8b2db88a4e32bf14f03a",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5aa69e6c2fd44e4c9fa68bec",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_16a3bcb5b15c4a06b8d411b3",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P5\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a0760e26fcb647e58c419fdd",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P16\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b2e774b1abc94341bb1fbbaf",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6b7c34d470f8415782f1c84d",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P5\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_09a6cdeceb2a436488bbc269",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P16\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6c67fca683bc4e6297fbb852",
+      "agent": "Research Manager",
+      "tool": "verify_report",
+      "arguments": "{\"input\":\"check\"}",
+      "status": "ok",
+      "seconds": 52.45,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_010904f43cfe4f69a7a90f05",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P1\", \"quote\": \"The hypothesis of this paper is that the trustworthiness, and thus the utility, of GAI for software engineering tasks will be significantly boosted\"}, {\"paper_",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7309864f259342b18d6c798a",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"AI software engineering outcomes\", \"empirical AI coding productivity\"]}",
+      "status": "ok",
+      "seconds": 40.42,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a623745ef6ed416d874f4960",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"end-to-end code validation\", \"LLM generated code testing\"]}",
+      "status": "ok",
+      "seconds": 30.35,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b5f1eb68021243d899e5e20f",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P1\", \"P5\", \"P16\"]}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P1",
+      "title": "Morescient GAI for Software Engineering (Extended Version)",
+      "year": 2024,
+      "authors": [
+        "Marcus Kessel",
+        "Colin Atkinson"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2406.04710v2",
+      "doi": "10.1145/3709354",
+      "published": true
+    },
+    {
+      "paper_id": "P5",
+      "title": "The Future of AI-Driven Software Engineering",
+      "year": 2024,
+      "authors": [
+        "Valerio Terragni",
+        "Annie Vella",
+        "Partha Roop"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2406.07737v2",
+      "doi": "10.1145/3715003",
+      "published": true
+    },
+    {
+      "paper_id": "P16",
+      "title": "Harness Engineering for Agentic AI Coding Tools: An Exploratory Study",
+      "year": 2026,
+      "authors": [
+        "Matthias Galster",
+        "Seyedmoein Mohsenimofidi",
+        "Jai Lal Lulla"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2602.14690v5",
+      "doi": null,
+      "published": false
+    }
+  ],
+  "search": {
+    "queries_used": [
+      "LLMs software engineering",
+      "AI coding productivity"
+    ],
+    "kept_papers": [
+      "P1",
+      "P5",
+      "P16"
+    ],
+    "dropped_papers": [
+      "P2: Adjacent social-bias topic rather than AI usefulness/limitations in software engineering workflows; full-text retrieval returned abstract only.",
+      "P3: Studies human cognitive biases in software engineering, not AI/LLM usefulness or limitations.",
+      "P4: Civic-tech software engineering case study, unrelated to AI assistance.",
+      "P6: Studies citation metadata rather than AI in software engineering.",
+      "P7: Nmag computational-science software lessons, not AI/LLM use.",
+      "P8: Focuses on engineering process for ML-enabled products, not AI/LLM coding assistance or its measured outcomes.",
+      "P9: Behavioral study of AI predictions and decision reasoning, unrelated to software engineering.",
+      "P10: Analyzes job postings and AI exposure broadly, not software-engineering tools or outcomes.",
+      "P11: Generative information retrieval foundations, unrelated to software engineering.",
+      "P12: Case study of AI ethics discourse, not software engineering.",
+      "P13: Clinical productivity support system, unrelated to software engineering.",
+      "P14: Retail shopping behavior and conversational AI, unrelated to software engineering.",
+      "P15: Conversational AI search behavior, unrelated to software engineering."
+    ],
+    "notes": "Full-text retrieval was attempted for all kept papers. P1 (Morescient GAI for Software Engineering, Extended Version) returned introduction and conclusion sections; P5 (The Future of AI-Driven Software Engineering) returned introduction, limitations, and conclusion; P16 (Harness Engineering for Agentic AI Coding Tools: An Exploratory Study) returned abstract, introduction, limitations, discussion, and conclusion. The search surfaced a broad overview and an exploratory study of agentic coding-tool configuration, but few directly measured productivity or quality evaluations, so the kept set does not establish a general effectiveness verdict.",
+    "papers_with_full_text": [
+      "P1",
+      "P5",
+      "P16"
+    ],
+    "enough_papers": true
+  },
+  "gap_report": {
+    "status": "partial",
+    "coverage": "partially_addressed",
+    "papers": [
+      {
+        "paper_id": "P1",
+        "covers": "partially_addressed",
+        "covered_part": "Describes software-engineering tasks AI can perform and argues that runtime behavior matters for trustworthy code generation; the conclusion presents improved utility as a hypothesis, not a measured result.",
+        "quote": "The hypothesis of this paper is that the trustworthiness, and thus the utility, of GAI for software engineering tasks will be significantly boosted",
+        "section": "conclusion",
+        "new_limitation": "The available sections do not report an empirical test of the proposed utility improvement."
+      },
+      {
+        "paper_id": "P5",
+        "covers": "partially_addressed",
+        "covered_part": "Presents a vision of AI augmenting developers and identifies correctness and validation as concerns, but does not establish the effectiveness or generality of a validation approach.",
+        "quote": "automated checking and validation of LLM-generated outputs (possibly involving non-AI tools) will be essential to address these limitations.",
+        "section": "limitations",
+        "new_limitation": "The limitations section names validation as necessary and compiler checking as promising, without establishing a generally effective validation method."
+      },
+      {
+        "paper_id": "P16",
+        "covers": "partially_addressed",
+        "covered_part": "Studies configuration practices for agentic AI coding tools, but its discussion leaves the performance effects of deeper configuration for future assessment.",
+        "quote": "Future work should assess whether deeper configuration leads to measurable performance gains",
+        "section": "discussion",
+        "new_limitation": "The study concerns repository configuration artifacts and does not itself measure whether those practices improve software-engineering outcomes."
+      }
+    ],
+    "gaps": [
+      {
+        "type": "inferred_across_papers",
+        "confidence": "high",
+        "description": "The papers do not establish whether AI improves software-engineering outcomes overall or by how much. P1 frames improved utility as a hypothesis, while P16 specifically leaves measurable performance effects of deeper harness configuration to future work. This is an evidence gap, not evidence that AI is ineffective.",
+        "evidence": [
+          {
+            "paper_id": "P1",
+            "quote": "The hypothesis of this paper is that the trustworthiness, and thus the utility, of GAI for software engineering tasks will be significantly boosted"
+          },
+          {
+            "paper_id": "P16",
+            "quote": "Future work should assess whether deeper configuration leads to measurable performance gains"
+          }
+        ]
+      },
+      {
+        "type": "inferred_across_papers",
+        "confidence": "medium",
+        "description": "The papers identify runtime testing and output validation as important, but the cited sections do not establish a generally effective end-to-end validation approach. P5 calls checking essential and describes compiler verification as a promising trend; this does not show that no such approach has been demonstrated elsewhere.",
+        "evidence": [
+          {
+            "paper_id": "P1",
+            "quote": "the “true” or “de facto” dynamic semantics of a non-trivial piece of code can only be determined by observing its behavior in response to known stimuli under known conditions (i.e., through software testing)"
+          },
+          {
+            "paper_id": "P5",
+            "quote": "combining LLM code generation with a compiler to verify correctness is a promising trend that is already emerging"
+          }
+        ]
+      }
+    ],
+    "missing_data": [
+      "P1: limitations section not available.",
+      "P5: results section not available.",
+      "P16: results section not available."
+    ],
+    "security_flags": [],
+    "notes": "The validation gap is narrowed: the verified P5 wording supports the need for checking and identifies compiler verification as promising, but does not support the broader claim that no generally effective validation approach has been demonstrated."
+  },
+  "verification": {
+    "verdict": "revise",
+    "quotes_checked": 7,
+    "unverified_quotes": [
+      {
+        "paper_id": "P5",
+        "quote": "automated checking and validation of LLM-generated outputs (possibly involving non-AI tools) will be essential to address these limitations.",
+        "problem": "The quote was not found verbatim in P5."
+      }
+    ],
+    "unsupported_gaps": [],
+    "gap_checks": [
+      {
+        "gap_number": 1,
+        "status": "still_open",
+        "papers_checked": 37,
+        "by_source": {
+          "arXiv": 37
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "AI software engineering outcomes",
+          "empirical AI coding productivity"
+        ],
+        "may_address": [],
+        "reason": "The search returned no abstract that clearly evaluates whether AI improves software-engineering outcomes overall or quantifies the size of that effect."
+      },
+      {
+        "gap_number": 2,
+        "status": "still_open",
+        "papers_checked": 40,
+        "by_source": {
+          "arXiv": 40
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "end-to-end code validation",
+          "LLM generated code testing"
+        ],
+        "may_address": [],
+        "reason": "The search returned work on specific testing or code-refinement tasks, but no abstract clearly establishes a generally effective end-to-end validation approach."
+      }
+    ],
+    "references": [
+      "Marcus Kessel, Colin Atkinson (2024). Morescient GAI for Software Engineering (Extended Version). arXiv. https://doi.org/10.1145/3709354",
+      "Valerio Terragni, Annie Vella, Partha Roop, et al. (2024). The Future of AI-Driven Software Engineering. arXiv. https://doi.org/10.1145/3715003",
+      "Matthias Galster, Seyedmoein Mohsenimofidi, Jai Lal Lulla, et al. (2026). Harness Engineering for Agentic AI Coding Tools: An Exploratory Study. arXiv. http://arxiv.org/abs/2602.14690v5"
+    ],
+    "feedback_for_agent_2": "Replace or remove the P5 quote “automated checking and validation of LLM-generated outputs (possibly involving non-AI tools) will be essential to address these limitations.” It was not found verbatim in the paper. Recheck the wording against the source and update every occurrence in the paper trail and gap evidence."
+  }
+}

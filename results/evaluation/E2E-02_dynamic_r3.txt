@@ -1,0 +1,36 @@
+Question: Is AI useful for software engineering?
+
+Papers found
+  P1 (2024) Morescient GAI for Software Engineering (Extended Version)
+     http://arxiv.org/abs/2406.04710v2
+  P5 (2024) The Future of AI-Driven Software Engineering
+     http://arxiv.org/abs/2406.07737v2
+  P16 (2026) Harness Engineering for Agentic AI Coding Tools: An Exploratory Study
+     http://arxiv.org/abs/2602.14690v5
+
+Gaps (partially addressed by the papers)
+  1. The papers do not establish whether AI improves software-engineering outcomes overall or by how much. P1 frames improved utility as a hypothesis, while P16 specifically leaves measurable performance effects of deeper harness configuration to future work. This is an evidence gap, not evidence that AI is ineffective.
+     Type: shared weakness, high confidence
+     P1: "The hypothesis of this paper is that the trustworthiness, and thus the utility, of GAI for software engineering tasks will be significantly boosted"
+     P16: "Future work should assess whether deeper configuration leads to measurable performance gains"
+     Gap check: still open (37 other papers read: 37 arXiv, Semantic Scholar busy)
+  2. The papers identify runtime testing and output validation as important, but the cited sections do not establish a generally effective end-to-end validation approach. P5 calls checking essential and describes compiler verification as a promising trend; this does not show that no such approach has been demonstrated elsewhere.
+     Type: shared weakness, medium confidence
+     P1: "the “true” or “de facto” dynamic semantics of a non-trivial piece of code can only be determined by observing its behavior in response to known stimuli under known conditions (i.e., through software testing)"
+     P5: "combining LLM code generation with a compiler to verify correctness is a promising trend that is already emerging"
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P1: limitations section not available.
+  - P5: results section not available.
+  - P16: results section not available.
+
+Security flags
+  - none
+
+Verdict: revise (1 quotes not found, 0 gaps not fully supported)
+
+References
+  - Marcus Kessel, Colin Atkinson (2024). Morescient GAI for Software Engineering (Extended Version). arXiv. https://doi.org/10.1145/3709354
+  - Valerio Terragni, Annie Vella, Partha Roop, et al. (2024). The Future of AI-Driven Software Engineering. arXiv. https://doi.org/10.1145/3715003
+  - Matthias Galster, Seyedmoein Mohsenimofidi, Jai Lal Lulla, et al. (2026). Harness Engineering for Agentic AI Coding Tools: An Exploratory Study. arXiv. http://arxiv.org/abs/2602.14690v5

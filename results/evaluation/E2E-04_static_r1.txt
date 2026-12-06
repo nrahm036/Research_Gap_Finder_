@@ -1,0 +1,32 @@
+Question: How do ambient visual indicators (e.g., LED rings vs. screen icons) on smart office HMI panels affect occupant awareness of tracking sensors?
+
+Papers found
+  P7 (2019) Interactive Restriction of a Mobile Robot's Workspace in a Smart Home Environment
+     http://arxiv.org/abs/1902.06997v2
+  P9 (2022) Building a Privacy-Preserving Smart Camera System
+     http://arxiv.org/abs/2201.09338v1
+
+Gaps (partially addressed by the papers)
+  1. Neither paper directly establishes whether LED rings, screen icons, or other ambient visual indicators differ in their effect on occupants’ awareness of tracking sensors. P7 reports interaction and experience outcomes; P9 reports a functional user evaluation, but the cited evaluation scope does not identify indicator comparisons or awareness as outcomes.
+     Type: shared weakness, high confidence
+     P7: "our results suggest that a smart environment can signiﬁcantly improve the interaction time (Hypothesis 1) and user experience (Hypothesis 2)"
+     P9: "We performed a functional user evaluation of our implementation of CaCTUs with ten participants."
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  2. The cited evaluations do not establish ambient-indicator awareness testing or HMI deployment in an office setting. P7 describes a smart-home setting, while P9 describes a camera-and-companion-app implementation; neither cited scope establishes the requested office-panel context.
+     Type: shared weakness, high confidence
+     P7: "This is a typical setting for a smart home environment."
+     P9: "Experiments were performed using a Raspberry Pi 4 Model B with 2GB of RAM, equipped with a camera module."
+     Gap check: still open (39 other papers read: 39 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P7: limitations section not available in the paper set.
+  - P9: limitations section not available in the paper set.
+
+Security flags
+  - none
+
+Verdict: revise (0 quotes not found, 2 gaps not fully supported)
+
+References
+  - Dennis Sprute, Klaus Tönnies, Matthias König (2019). Interactive Restriction of a Mobile Robot's Workspace in a Smart Home Environment. arXiv. https://doi.org/10.3233/AIS-190539
+  - Yohan Beugin, Quinn Burke, Blaine Hoak, et al. (2022). Building a Privacy-Preserving Smart Camera System. arXiv. http://arxiv.org/abs/2201.09338v1

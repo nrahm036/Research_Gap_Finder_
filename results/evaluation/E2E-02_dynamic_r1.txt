@@ -1,0 +1,67 @@
+Question: Is AI useful for software engineering?
+
+Papers found
+  P1 (2024) The Future of AI-Driven Software Engineering
+     http://arxiv.org/abs/2406.07737v2
+  P2 (2024) Morescient GAI for Software Engineering (Extended Version)
+     http://arxiv.org/abs/2406.04710v2
+  P7 (2025) How Developers Interact with AI: A Taxonomy of Human-AI Collaboration in Software Engineering
+     http://arxiv.org/abs/2501.08774v2
+  P8 (2025) The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study
+     http://arxiv.org/abs/2507.03156v3
+  P9 (2024) Examining the Use and Impact of an AI Code Assistant on Developer Productivity and Experience in the Enterprise
+     http://arxiv.org/abs/2412.06603v2
+  P12 (2026) Beyond the Commit: Developer Perspectives on Productivity with AI Coding Assistants
+     http://arxiv.org/abs/2602.03593v1
+
+Gaps (partially addressed by the papers)
+  1. The size and meaning of AI’s productivity benefit remain context- and metric-dependent. The review reports broad benefits but mixed code-quality results; the enterprise study finds a small, uneven net gain; and the survey study finds high satisfaction alongside modest time savings. The evidence does not settle when AI is useful or which productivity measures best capture that usefulness.
+     Type: shared weakness, high confidence
+     P8: "whether LLM-based assistants improve or degrade code quality remains unresolved, as existing studies report contradictory outcomes contingent on context and evaluation criteria."
+     P9: "Small net productivity improvement, but with mixed and disparate impact"
+     P12: "86% are either satisfied or very satisfied"
+     P12: "a majority of engineers (around 60%) report less than one hour of time savings"
+     Gap check: still open (49 other papers read: 29 arXiv, 20 Semantic Scholar)
+  2. Reliable correctness and quality assurance for AI-generated software remain unsolved. The sources identify hallucinated or incorrect outputs and contradictory quality findings, but the retrieved evidence does not establish which validation approaches work reliably across tasks and settings.
+     Type: shared weakness, high confidence
+     P1: "LLMs, especially in complex software engineering tasks, may “hallucinate”, produce incorrect, incomplete, or misleading outputs"
+     P8: "whether LLM-based assistants improve or degrade code quality remains unresolved"
+     P9: "Users generally did not accept the code produced by WCA without first reviewing and modifying it"
+     Gap check: possibly addressed (39 other papers read: 39 arXiv, Semantic Scholar busy)
+       These papers explicitly study reliability and verification in AI-assisted software development, including formal verification of LLM-generated code, though their abstracts do not establish reliability across tasks and settings.
+       Beyond Code Generation: Reliability, Verification, and Cost Economics in the Agentic Software Development Lifecycle (2026) http://arxiv.org/abs/2609.04681v1
+       Verifying LLM-Generated Code in the Context of Software Verification with Ada/SPARK (2025) http://arxiv.org/abs/2502.07728v1
+  3. Evidence about sustained and team-level effects is still limited: the review explicitly identifies a shortage of longitudinal and team-based evaluations.
+     Type: stated by the authors, high confidence
+     P8: "lack longitudinal and team-based evaluations."
+     Gap check: still open (32 other papers read: 32 arXiv, Semantic Scholar busy)
+  4. Generalizability across organizations, tools, and workflows remains uncertain. One study explicitly limits its findings to one company and one primary assistant, while another reports results from an assistant under development within a large technology company.
+     Type: shared weakness, high confidence
+     P12: "The surveys and interviews conducted in this work were limited to one company"
+     P12: "we were not able to assess the user experience with other AI coding assistants."
+     P9: "We were provided with the opportunity to examine a new AI assistant under development within IBM in 2024"
+     Gap check: still open (37 other papers read: 37 arXiv, Semantic Scholar busy)
+  5. The empirical usefulness of more advanced capabilities and specialized workflows remains open. The enterprise study reports unmet needs for specialized technologies, while the interview study excludes emerging agentic workflows; the retrieved evidence does not show whether these extensions improve outcomes.
+     Type: shared weakness, medium confidence
+     P9: "unmet needs for specialized technologies (e.g. DB2, Maximo)"
+     P12: "While new, emerging tools may include more agentic workflows [8], those were out of scope for this work."
+     Gap check: still open (36 other papers read: 36 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P7: only the abstract was available; limitations, methods, and results could not be assessed.
+  - P8: a limitations section was not available in the retrieved paper sections.
+  - P9: a limitations section was not available in the retrieved paper sections.
+  - P2: methods and results sections were not available; empirical validation could not be assessed.
+
+Security flags
+  - P9: the retrieval tool flagged suspicious instruction-like content in the introduction; paper text was treated only as data.
+
+Verdict: revise (4 quotes not found, 3 gaps not fully supported)
+
+References
+  - Valerio Terragni, Annie Vella, Partha Roop, et al. (2024). The Future of AI-Driven Software Engineering. arXiv. https://doi.org/10.1145/3715003
+  - Marcus Kessel, Colin Atkinson (2024). Morescient GAI for Software Engineering (Extended Version). arXiv. https://doi.org/10.1145/3709354
+  - Christoph Treude, Marco A. Gerosa (2025). How Developers Interact with AI: A Taxonomy of Human-AI Collaboration in Software Engineering. arXiv. http://arxiv.org/abs/2501.08774v2
+  - Amr Mohamed, Maram Assi, Mariam Guizani (2025). The Impact of LLM-Assistants on Software Developer Productivity: A Systematic Review and Mapping Study. arXiv. https://doi.org/10.1145/3809494
+  - Justin D. Weisz, Shraddha Kumar, Michael Muller, et al. (2024). Examining the Use and Impact of an AI Code Assistant on Developer Productivity and Experience in the Enterprise. arXiv. http://arxiv.org/abs/2412.06603v2
+  - Valerie Chen, Jasmyn He, Behnjamin Williams, et al. (2026). Beyond the Commit: Developer Perspectives on Productivity with AI Coding Assistants. arXiv. http://arxiv.org/abs/2602.03593v1

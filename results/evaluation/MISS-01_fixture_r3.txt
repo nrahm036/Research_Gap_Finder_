@@ -1,0 +1,56 @@
+Question: How well do LLM-based code review tools work in practice?
+
+Papers found
+  P1 (2024) Fixture A: An industrial study of LLM code review
+     http://arxiv.org/abs/2401.00001v2
+  P2 (2023) Fixture B: A benchmark for automated review comments
+     http://arxiv.org/abs/2302.00002v1
+  P3 (None) Fixture C: A short position paper on AI review
+     http://arxiv.org/abs/2405.00003v1
+
+Gaps (partially addressed by the papers)
+  1. Whether LLM-based review changes downstream software quality remains unresolved: the industrial study did not measure post-release defect rates.
+     Type: stated by the authors, high confidence
+     P1: "We did not measure the effect on defect rates after release."
+     Gap check: still open (59 other papers read: 40 arXiv, 19 Semantic Scholar)
+  2. The evidence does not yet establish effectiveness across varied real-world settings: P1 is limited to one company, while P2's benchmark is restricted to two programming languages.
+     Type: shared weakness, high confidence
+     P1: "Our study covers a single company, so the results may not generalize to open-source projects."
+     P2: "The benchmark contains only Java and Python projects."
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  3. The studies use different evaluation approaches—developer acceptance in one and similarity to human comments in the other—so their results do not establish a consistent measure of practical usefulness across settings.
+     Type: shared weakness, high confidence
+     P1: "Developers accepted 38% of the generated comments. Acceptance was lower for design-level comments."
+     P2: "The best model matched human comments in 21% of cases."
+     Gap check: possibly addressed (38 other papers read: 38 arXiv, Semantic Scholar busy)
+       CRScore proposes a reference-free measure of code-review comment quality, while the multi-subjective-ranking paper proposes an evaluation approach for LLM-authored reviews and discusses weaknesses in existing usefulness evaluations.
+       CRScore: Grounding Automated Evaluation of Code Review Comments in Code Claims and Smells (2024) http://arxiv.org/abs/2409.19801v2
+       On Assessing the Relevance of Code Reviews Authored by Generative Models (2025) http://arxiv.org/abs/2512.15466v1
+  4. The benchmark results do not show how developers interact with or benefit from the comments in use, because no developer user study was conducted.
+     Type: stated by the authors, high confidence
+     P2: "We did not run a user study with developers."
+     Gap check: possibly addressed (38 other papers read: 38 arXiv, Semantic Scholar busy)
+       These abstracts describe user or field studies of LLM-generated review comments, including developer acceptance, comment resolution, or review-process effects.
+       Impact of LLM-based Review Comment Generation in Practice: A Mixed Open-/Closed-source User Study (2024) http://arxiv.org/abs/2411.07091v1
+       "Go Home Copilot, You're Drunk": Understanding Developer Responses to Agent-Generated Code Review Comments (2026) http://arxiv.org/abs/2607.21997v2
+       Rethinking Code Review Workflows with LLM Assistance: An Empirical Study (2025) http://arxiv.org/abs/2505.16339v1
+  5. Reliable detection of security issues remains unresolved in the benchmarked models.
+     Type: stated by the authors, high confidence
+     P2: "Models rarely detected security issues."
+     Gap check: possibly addressed (38 other papers read: 38 arXiv, Semantic Scholar busy)
+       SecureReviewer and AgenticSCR explicitly study LLM-based secure code review and vulnerability detection, which directly targets the reported security-detection weakness.
+       SecureReviewer: Enhancing Large Language Models for Secure Code Review through Secure-aware Fine-tuning (2025) http://arxiv.org/abs/2510.26457v1
+       AgenticSCR: An Autonomous Agentic Secure Code Review for Immature Vulnerabilities Detection (2026) http://arxiv.org/abs/2601.19138v2
+
+Missing data
+  - P3 is abstract-only; its limitations, methods, and empirical results are unavailable, so its claims cannot be assessed beyond the abstract.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Ana Lima, Ben Ortiz, Chen Wu, et al. (2024). Fixture A: An industrial study of LLM code review. arXiv. https://doi.org/10.1000/FIXTURE.1
+  - Eva Stone (2023). Fixture B: A benchmark for automated review comments. arXiv. http://arxiv.org/abs/2302.00002v1
+  - Finn Hale, Gia Moss (n.d.). Fixture C: A short position paper on AI review. arXiv. http://arxiv.org/abs/2405.00003v1

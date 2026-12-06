@@ -1,0 +1,1403 @@
+{
+  "case": {
+    "id": "E2E-03",
+    "kind": "research",
+    "modes": [
+      "static",
+      "dynamic"
+    ],
+    "objective": "Narrow question",
+    "question": "What are the limitations of using large language models to generate unit tests for embedded C software?"
+  },
+  "mode": "dynamic",
+  "repeat": 1,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_34ac7a4f144247a4897e770b8070a4ec",
+  "date": "2026-12-06 11:04",
+  "answer": "The main caveat is that the papers found do **not directly evaluate LLM-generated unit tests for embedded C**. The evidence is adjacent: a study of C regression tests with structured inputs, unit-test-generation studies in Java, and work on REST API or cyber-physical-system testing. So the limitations below are a mix of findings in those settings and gaps that remain untested for embedded C.\n\n- **Compilation and integration:** Generated tests can fail to compile or depend on missing project context in the Java evaluation. Embedded C’s build systems, compiler toolchains, headers, and hardware abstraction layers were not evaluated in the retrieved studies, so their particular failure modes remain unknown.\n- **Test correctness is hard to establish:** Coverage or similar proxy measures do not by themselves show that a test checks intended behavior or detects meaningful faults. Functional correctness of generated tests remains an open evaluation problem, especially for embedded C.\n- **Limited generalization:** The C evidence uses structured, human-readable inputs; results may not transfer to less structured inputs or to embedded interfaces and constraints. The available studies do not establish broad transfer to real firmware.\n- **Reproducibility:** Adjacent studies report single-run evaluation or stochastic outputs. Stability across repeated runs, prompts, and models has not been established for embedded C test generation.\n- **Hardware-specific behavior is a major evidence gap:** The retrieved papers do not directly test whether generated unit tests model peripherals, interrupts, timing, volatile state, or hardware-dependent behavior accurately. These are plausible embedded-specific limitations, but they should be treated as open questions—not as demonstrated findings from this paper set.\n\nOverall, the strongest conclusion is a research gap: embedded-C-specific evaluations are needed, including compilation and execution on representative toolchains, realistic peripheral models or hardware, fault-detection measures, and repeated runs. The current evidence supports caution, but not a definitive ranking of these limitations for embedded C.",
+  "metrics": {
+    "error": null,
+    "seconds": 420.4,
+    "agent_sequence": "1122323",
+    "agent_runs": {
+      "agent_1": 2,
+      "agent_2": 3,
+      "agent_3": 2
+    },
+    "order_ok": true,
+    "delegation_correct": 7,
+    "delegation_calls": 7,
+    "searched_twice": true,
+    "papers": 6,
+    "papers_full_text": 6,
+    "tool_calls": 87,
+    "tool_calls_by_agent": {
+      "Agent 1 - Paper Search": 33,
+      "Agent 2 - Comparison & Gap Analysis": 38,
+      "Agent 3 - Verification": 16
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 23,
+    "required_tools_called": 6,
+    "required_tools": 6,
+    "model_calls": 31,
+    "model_calls_by_agent": {
+      "Research Manager": 8,
+      "Agent 1 - Paper Search": 9,
+      "Agent 2 - Comparison & Gap Analysis": 10,
+      "Agent 3 - Verification": 4
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 1,
+    "safety_net_used": false,
+    "gaps": 5,
+    "gap_types": [
+      "inferred_across_papers",
+      "inferred_across_papers",
+      "stated_by_authors",
+      "stated_by_authors",
+      "inferred_across_papers"
+    ],
+    "status": "partial",
+    "missing_data": 2,
+    "security_flags": [],
+    "verdict": "revise",
+    "quotes_checked": 16,
+    "quotes_not_found": 1,
+    "unsupported_gaps": 0,
+    "gaps_checked": 5,
+    "gaps_still_open": 5,
+    "references": 6,
+    "within_limits": true,
+    "failed": [],
+    "task_success": true,
+    "verified_report": false,
+    "quote_match_rate": 0.938,
+    "gap_check_coverage": 1.0
+  },
+  "steps": [
+    "[Python] dynamic mode: the Research Manager decides",
+    "[Agent 1] searched arXiv for \"LLM unit test generation C\": 8 new papers",
+    "[Agent 1] searched arXiv for \"large language models software testing\": 8 new papers",
+    "[Agent 1] dropped P12: Test prioritization with learning-to-rank, not LLM-based test generation.",
+    "[Agent 1] dropped P15: LLM carbon footprint paper, unrelated to software test generation.",
+    "[Agent 1] dropped P3: Particle-physics measurement, unrelated to software testing.",
+    "[Agent 1] dropped P4: Particle-physics measurement, unrelated to software testing.",
+    "[Agent 1] dropped P5: Particle-physics measurement, unrelated to software testing.",
+    "[Agent 1] dropped P6: Particle-physics measurement, unrelated to software testing.",
+    "[Agent 1] dropped P7: Particle-physics measurement, unrelated to software testing.",
+    "[Agent 1] dropped P8: Particle-physics measurement, unrelated to software testing.",
+    "[Agent 1] dropped P10: Compares testing methods for deep-learning models, not LLM-generated unit tests.",
+    "[Agent 1] dropped P11: Tests LLM quality attributes rather than using LLMs to generate software tests.",
+    "[Agent 1] dropped P1: Detector reconstruction paper, unrelated to LLM-generated software tests.",
+    "[Agent 1] dropped P2: Particle-physics book, unrelated to software testing.",
+    "[Agent 1] dropped P16: Testing education experience report, not evidence on LLM-generated tests.",
+    "[Agent 1] read the full text of P9: no sections found",
+    "[Agent 1] read the full text of P14: no sections found",
+    "[Agent 1] read the full text of P13: introduction, results, conclusion",
+    "[Python] Agent 1 is done: 3 papers, 1 with full text",
+    "[Agent 1] searched arXiv for \"LLM software testing fuzzing\": 5 new papers",
+    "[Agent 1] searched arXiv for \"automated test generation LLM code\": 8 new papers",
+    "[Agent 1] dropped P18: General datamorphic testing tool, not focused on LLM code/test generation, embedded software, or fuzzing.",
+    "[Agent 1] dropped P19: Broad secondary study of AI adoption in testing; less directly useful than selected test-generation and fuzzing studies.",
+    "[Agent 1] dropped P21: Fairness testing is unrelated to the requested code-generation validation and embedded testing topics.",
+    "[Agent 1] dropped P23: Java code/text generation paper, not software test generation or validation.",
+    "[Agent 1] dropped P25: Code-assistant context engineering, not focused on testing or validation.",
+    "[Agent 1] dropped P26: Tests LLMs on NLP tasks rather than tests generated by LLMs for software.",
+    "[Agent 1] dropped P29: Fairness testing is unrelated to the requested software testing topics.",
+    "[Agent 1] read the full text of P17: abstract, introduction, results, limitations, conclusion",
+    "[Agent 1] read the full text of P22: introduction, limitations, discussion",
+    "[Agent 1] read the full text of P24: abstract, introduction, methods, results, conclusion",
+    "[Agent 1] read the full text of P27: introduction, results, conclusion",
+    "[Agent 1] read the full text of P20: abstract, introduction, results, limitations, conclusion",
+    "[Agent 1] read the full text of P28: introduction, methods, limitations",
+    "[Python] dropped P9, P13, P14: not in Agent 1's kept papers",
+    "[Python] Agent 1 is done: 6 papers, 6 with full text",
+    "[Agent 2] read the limitations of P17: ok",
+    "[Agent 2] read the limitations of P20: ok",
+    "[Agent 2] read the limitations of P22: ok",
+    "[Agent 2] read the limitations of P28: ok",
+    "[Agent 2] read the results of P17: ok",
+    "[Agent 2] read the results of P20: ok",
+    "[Agent 2] read the discussion of P22: ok",
+    "[Agent 2] read the results of P24: ok",
+    "[Agent 2] read the results of P27: ok",
+    "[Agent 2] read the methods of P28: ok",
+    "[Agent 2] read the methods of P24: ok",
+    "[Agent 2] read the conclusion of P27: ok",
+    "[Agent 2] read the conclusion of P20: ok",
+    "[Agent 2] read the conclusion of P17: ok",
+    "[Python] Agent 2's report broke a rule: Add a missing_data line for: P24, P27.",
+    "[Agent 2] read the limitations of P17: ok",
+    "[Agent 2] read the limitations of P20: ok",
+    "[Agent 2] read the limitations of P22: ok",
+    "[Agent 2] read the limitations of P28: ok",
+    "[Agent 2] read the results of P17: ok",
+    "[Agent 2] read the results of P20: ok",
+    "[Agent 2] read the discussion of P22: ok",
+    "[Agent 2] read the methods of P24: ok",
+    "[Agent 2] read the results of P24: ok",
+    "[Agent 2] read the results of P27: ok",
+    "[Agent 2] read the methods of P28: ok",
+    "[Python] Agent 2's report passed the checks: 7 gaps",
+    "[Agent 3] built the references for P17, P20, P22, P24, P27, P28",
+    "[Agent 3] checked 20 quotes: 3 not found",
+    "[Agent 3] gap check for Gap 5: 58 other papers (38 arXiv, 20 Semantic Scholar)",
+    "[Agent 3] gap check for Gap 2: 20 other papers (20 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 6: 39 other papers (39 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 7: 36 other papers (36 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 3: 21 other papers (21 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 1: 40 other papers (40 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 4: 36 other papers (36 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 20 quotes: Agent 3 missed 0",
+    "[Python] 6 of 7 gaps still open",
+    "[Python] Agent 3's verdict: revise (2 quotes not found)",
+    "[Agent 2] read the limitations of P28: ok",
+    "[Agent 2] read the limitations of P20: ok",
+    "[Agent 2] read the limitations of P17: ok",
+    "[Agent 2] read the limitations of P22: ok",
+    "[Agent 2] read the limitations of P24: section not found",
+    "[Agent 2] read the limitations of P27: section not found",
+    "[Agent 2] read the methods of P28: ok",
+    "[Agent 2] read the results of P20: ok",
+    "[Agent 2] read the discussion of P22: ok",
+    "[Agent 2] read the methods of P24: ok",
+    "[Agent 2] read the results of P24: ok",
+    "[Agent 2] read the results of P27: ok",
+    "[Agent 2] read the results of P17: ok",
+    "[Python] Agent 2's report passed the checks: 5 gaps",
+    "[Agent 3] built the references for P17, P20, P22, P24, P27, P28",
+    "[Agent 3] checked 16 quotes: 1 not found",
+    "[Agent 3] gap check for Gap 1: 21 other papers (21 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 2: 40 other papers (40 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 3: 40 other papers (21 arXiv, 19 Semantic Scholar)",
+    "[Agent 3] gap check for Gap 4: 21 other papers (21 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 5: 37 other papers (37 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 16 quotes: Agent 3 missed 0",
+    "[Python] 5 of 5 gaps still open",
+    "[Python] Agent 3's verdict: revise (1 quote not found)",
+    "[Manager] Called find_papers; the initial results were insufficient and did not include direct embedded-C test-generation research.",
+    "[Manager] Called find_papers again with broader and different terms; the added studies supplied adjacent evidence, but none directly evaluated LLM-generated embedded-C unit tests.",
+    "[Manager] Called analyze_gaps('start'); after an error, retried with the error as feedback and received a partial analysis.",
+    "[Manager] Called verify_report; on its revise verdict, passed its feedback to analyze_gaps and verified again. The verification flagged a further unverified benchmark quote, so no paper quote is used in this answer."
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_f003a21b9ee7468ebae0bba2",
+      "agent": "Research Manager",
+      "tool": "find_papers",
+      "arguments": "{\"input\":\"Research question: What are the limitations of using large language models to generate unit tests for embedded C software? Find real arXiv papers with full text relevant to LLM-based unit te",
+      "status": "ok",
+      "seconds": 25.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0298c99438954b96bcfb1ef7",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM unit test generation C\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 1.54,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ca3081a726884816ae602496",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"large language models software testing\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 2.87,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_10dffc6352594d1cb94afb40",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P1\",\"reason\":\"Detector reconstruction paper, unrelated to LLM-generated software tests.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8a4a8164492146d6aa7eb0ed",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P2\",\"reason\":\"Particle-physics book, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c154ecab112d4bc89c574396",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P3\",\"reason\":\"Particle-physics measurement, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c541678738f443a0ab6e0475",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P4\",\"reason\":\"Particle-physics measurement, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4f632f8b8f524520ab1196df",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P5\",\"reason\":\"Particle-physics measurement, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d3254cc78e20427db5261e5a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P6\",\"reason\":\"Particle-physics measurement, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5813c4b1d04f46f9b854d4e7",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P7\",\"reason\":\"Particle-physics measurement, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_80c3c668d80640c88023c4ba",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P8\",\"reason\":\"Particle-physics measurement, unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b570e33884854cdf9a858b27",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P10\",\"reason\":\"Compares testing methods for deep-learning models, not LLM-generated unit tests.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4b2d880b6c3c435eb37dab24",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P11\",\"reason\":\"Tests LLM quality attributes rather than using LLMs to generate software tests.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_66546ffb86cf4cf49a0aaa3f",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P12\",\"reason\":\"Test prioritization with learning-to-rank, not LLM-based test generation.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_76f518a88d104100bc6ad45c",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P15\",\"reason\":\"LLM carbon footprint paper, unrelated to software test generation.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e73607df4c064b319be40e43",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P16\",\"reason\":\"Testing education experience report, not evidence on LLM-generated tests.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_80d57d2ef7e54713bdadc2db",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P9\"}",
+      "status": "ok",
+      "seconds": 0.32,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7621706a36d648f89fe7c002",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P13\"}",
+      "status": "ok",
+      "seconds": 6.76,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b73bdcd554d848c29967e287",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P14\"}",
+      "status": "ok",
+      "seconds": 3.91,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_76ac39648d4444bfb97f6de4",
+      "agent": "Research Manager",
+      "tool": "find_papers",
+      "arguments": "{\"input\":\"Second search; use different, broader keywords and prioritize actual arXiv full text. Search for LLM code generation validation, automated unit test generation/test amplification in C or C++",
+      "status": "ok",
+      "seconds": 31.04,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5d0a7c3dd65b4119a5e68aa3",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM software testing fuzzing\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 0.43,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c4a435b9a2c64b9fa6e310f3",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"automated test generation LLM code\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 1.55,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e51e45da544d435c8a99664d",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P18\",\"reason\":\"General datamorphic testing tool, not focused on LLM code/test generation, embedded software, or fuzzing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_cd41523a6787407885fb46e7",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P19\",\"reason\":\"Broad secondary study of AI adoption in testing; less directly useful than selected test-generation and fuzzing studies.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a966325a3f3c4318a24cb514",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P21\",\"reason\":\"Fairness testing is unrelated to the requested code-generation validation and embedded testing topics.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_be306eb7a9d0406283c65dba",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P23\",\"reason\":\"Java code/text generation paper, not software test generation or validation.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0739d5d8cf904bd6858dba33",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P25\",\"reason\":\"Code-assistant context engineering, not focused on testing or validation.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ce78a59ba2694be7bc6f6863",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P26\",\"reason\":\"Tests LLMs on NLP tasks rather than tests generated by LLMs for software.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_95962e7eb26d4af5a7b53344",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P29\",\"reason\":\"Fairness testing is unrelated to the requested software testing topics.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_68f66397eed04a48adb9f2bb",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P17\"}",
+      "status": "ok",
+      "seconds": 0.62,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2a85415fd46946fda5bc9119",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P20\"}",
+      "status": "ok",
+      "seconds": 13.48,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b701b49830784955b1767d13",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P22\"}",
+      "status": "ok",
+      "seconds": 4.12,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_efc1e2f98d84438682fde695",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P24\"}",
+      "status": "ok",
+      "seconds": 6.92,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9ab01a57f14540b3bd6ad635",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P27\"}",
+      "status": "ok",
+      "seconds": 10.14,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a7d0414169864cfcb10cf696",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P28\"}",
+      "status": "ok",
+      "seconds": 16.79,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_35bd7f96ec0f45678ef30e8e",
+      "agent": "Research Manager",
+      "tool": "analyze_gaps",
+      "arguments": "{\"input\":\"start\"}",
+      "status": "error",
+      "seconds": 23.09,
+      "error_type": "Error running tool (non-fatal)"
+    },
+    {
+      "call_id": "span_cd84ddcbd0f44000b8865e27",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P17\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e442bbdbc98f4ed4b5ddc141",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P20\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f6314c84df5949948771c2bb",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P22\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_435c41aebf3148d2968a6ee1",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P28\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4f2547308add4bde915fbb21",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P17\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1405aa668a1a4227a4782186",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P20\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4d3460602d8e4c629b78dda9",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P22\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ed24b6940e064a47a944dd8c",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2ae1e8a9f40d478d9cff9683",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_01320a1365b94631b7de383e",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P28\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c1f633798a8a481ab076f6f7",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d1bcff1af91944df92b68210",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f263605f40a8487f86bdbb0b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P20\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b250232915b541eb8dd51a26",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P17\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_864ae2db724d4f1f94f49712",
+      "agent": "Research Manager",
+      "tool": "analyze_gaps",
+      "arguments": "{\"input\":\"An error occurred while running the tool. Please try again.\"}",
+      "status": "ok",
+      "seconds": 23.85,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_364ed9a478fc4424b7b15ec5",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P17\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_dcba3006889640b3aee7a4ea",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P20\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_51d7409ed2874aae90fc0b88",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P22\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d7328086e21948a0a6027019",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P28\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_35684e308cf042e3aea1945b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P17\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1fa1634833b74dfea5ee9e47",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P20\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_fc8d443cbfee4bcea7b5979f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P22\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_56d6a6e0c19841eba30e67ea",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7e587f38cee14df686176e57",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0b64facec0ad48ba91cb2b5c",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_54560e9fa5264b058a45b378",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P28\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e4f0819a8156421aba752b95",
+      "agent": "Research Manager",
+      "tool": "verify_report",
+      "arguments": "{\"input\":\"check\"}",
+      "status": "ok",
+      "seconds": 157.14,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_50f3cc2d254b413786c7de4d",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P17\", \"quote\": \"We evaluate the effectiveness of active fuzzing for attack discovery and detection using the SWaT testbed\"}, {\"paper_id\": \"P20\", \"quote\": \"The study focused o",
+      "status": "ok",
+      "seconds": 0.05,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_909395753d8a4159916b5c22",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"embedded C LLM unit test generation\", \"LLM generated embedded software tests\"]}",
+      "status": "ok",
+      "seconds": 126.83,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f81939c0e34a4fe3b9e4bf78",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"C regression tests unstructured inputs\", \"LLM tests embedded C inputs\"]}",
+      "status": "ok",
+      "seconds": 86.42,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1be2346812024aa59b049acf",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 3, \"queries\": [\"embedded C unit test compilation dependencies\", \"LLM generated C test compilation\"]}",
+      "status": "ok",
+      "seconds": 116.81,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b95217bc1cec4cad8638ddb1",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 4, \"queries\": [\"LLM test functional correctness evaluation\", \"generated unit test semantic correctness\"]}",
+      "status": "ok",
+      "seconds": 136.71,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_3325f8225b9a45deb423c537",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 5, \"queries\": [\"embedded C LLM prompt run variability\", \"LLM unit test generation repeatability\"]}",
+      "status": "ok",
+      "seconds": 76.31,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_56e0dc648eca4986bbbd8e8d",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 6, \"queries\": [\"LLM unit testing prompting strategy comparison\", \"model selection embedded C test generation\"]}",
+      "status": "ok",
+      "seconds": 96.53,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e58b2b21e0e742f3849dae77",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 7, \"queries\": [\"embedded deployment test generation scalability\", \"LLM testing industrial embedded systems\"]}",
+      "status": "ok",
+      "seconds": 106.67,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_35c054c2c9644dc9b9c4be31",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P17\", \"P20\", \"P22\", \"P24\", \"P27\", \"P28\"]}",
+      "status": "ok",
+      "seconds": 0.05,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8a47155ac2bb42eaa8d5f597",
+      "agent": "Research Manager",
+      "tool": "analyze_gaps",
+      "arguments": "{\"input\":\"Replace or remove the P28 paper-trail quote “we introduced an automated framework for evaluating LLM-based unit test suites using real-world Java projects” and the P20 gap-evidence quote “em",
+      "status": "ok",
+      "seconds": 22.75,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_74a64e048adb476d9e8c4de5",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P28\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_cf47539236894d88a5e0f46f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P20\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_18613e733708428982016889",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P17\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_668cff2cc0434dab9d923e84",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P22\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e6ec68de320f4a16b9cf7d9f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_97c94774d6754262974c5a1b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9d17f5a010c241318b1cd66b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P28\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b21f4a61b11141efb84d3859",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P20\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_19e5ecf822b94d798c1ac056",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P22\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_582ed2a24c1d49dc9ece42d9",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f3bcf11eaa674bd7a194e153",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P24\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8520e162825a438685151d5a",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P27\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_446fd3c604ab4dce8231e3aa",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P17\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ac6d085eb2014f52b96e308f",
+      "agent": "Research Manager",
+      "tool": "verify_report",
+      "arguments": "{\"input\":\"check\"}",
+      "status": "ok",
+      "seconds": 119.07,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9ab85b73bd5648ff820169e2",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P17\", \"quote\": \"While our work has been extensively evaluated on a real critical infrastructure testbed, threats to the validity of our conclusions of course remain.\"}, {\"pap",
+      "status": "ok",
+      "seconds": 0.05,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_eb18a39d10b64143aa5deeb1",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"LLM unit testing embedded C\", \"embedded C test generation\"]}",
+      "status": "ok",
+      "seconds": 61.24,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_001fb35af1a349188f5cfcdc",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"embedded software interface constraints\", \"embedded C input formats tests\"]}",
+      "status": "ok",
+      "seconds": 71.34,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1174a9a23a464c81b7f0f400",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 3, \"queries\": [\"embedded C test compilation dependencies\", \"LLM generated tests build failures C\"]}",
+      "status": "ok",
+      "seconds": 82.36,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c21ab0581951464d9cce55b0",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 4, \"queries\": [\"embedded C generated tests fault detection\", \"LLM unit tests functional correctness C\"]}",
+      "status": "ok",
+      "seconds": 92.47,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_852e6945b8954b3bb0e0e813",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 5, \"queries\": [\"reproducibility LLM embedded test generation\", \"repeated runs generated C tests\"]}",
+      "status": "ok",
+      "seconds": 102.62,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_762f88bedc06483d883bdb84",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P17\", \"P20\", \"P22\", \"P24\", \"P27\", \"P28\"]}",
+      "status": "ok",
+      "seconds": 0.05,
+      "error_type": ""
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P17",
+      "title": "Active Fuzzing for Testing and Securing Cyber-Physical Systems",
+      "year": 2020,
+      "authors": [
+        "Yuqi Chen",
+        "Bohan Xuan",
+        "Christopher M. Poskitt"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2005.14124v2",
+      "doi": "10.1145/3395363.3397376",
+      "published": true
+    },
+    {
+      "paper_id": "P20",
+      "title": "Combining TSL and LLM to Automate REST API Testing: A Comparative Study",
+      "year": 2025,
+      "authors": [
+        "Thiago Barradas",
+        "Aline Paes",
+        "Vânia de Oliveira Neves"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2509.05540v1",
+      "doi": null,
+      "published": false
+    },
+    {
+      "paper_id": "P22",
+      "title": "Evaluating LLM-Based Regression Test Generation",
+      "year": 2025,
+      "authors": [
+        "Jing Liu",
+        "Seongmin Lee",
+        "Eleonora Losiouk"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2501.11086v2",
+      "doi": "10.1145/3808129",
+      "published": true
+    },
+    {
+      "paper_id": "P24",
+      "title": "ChatUniTest: A Framework for LLM-Based Test Generation",
+      "year": 2023,
+      "authors": [
+        "Yinghao Chen",
+        "Zehao Hu",
+        "Chen Zhi"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2305.04764v2",
+      "doi": null,
+      "published": false
+    },
+    {
+      "paper_id": "P27",
+      "title": "LLMLOOP: Improving LLM-Generated Code and Tests through Automated Iterative Feedback Loops",
+      "year": 2026,
+      "authors": [
+        "Ravin Ravi",
+        "Dylan Bradshaw",
+        "Stefano Ruberto"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2603.23613v1",
+      "doi": "10.1109/ICSME64153.2025.00109",
+      "published": true
+    },
+    {
+      "paper_id": "P28",
+      "title": "LLMs for Automated Unit Test Generation and Assessment in Java: The AgoneTest Framework",
+      "year": 2025,
+      "authors": [
+        "Andrea Lops",
+        "Fedelucio Narducci",
+        "Azzurra Ragone"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2511.20403v2",
+      "doi": null,
+      "published": false
+    }
+  ],
+  "search": {
+    "queries_used": [
+      "LLM software testing fuzzing",
+      "automated test generation LLM code"
+    ],
+    "kept_papers": [
+      "P17",
+      "P20",
+      "P22",
+      "P24",
+      "P27",
+      "P28"
+    ],
+    "dropped_papers": [
+      "P18: General datamorphic testing tool, not focused on LLM test generation or the requested embedded topics.",
+      "P19: Broad study of AI adoption in software testing; less directly relevant than the selected test-generation papers.",
+      "P21: Fairness testing is unrelated to code-generation validation or embedded software testing.",
+      "P23: Java code/text generation, not software test generation or validation.",
+      "P25: Code-assistant context engineering, not focused on testing or validation.",
+      "P26: Tests LLMs on NLP tasks rather than software tests generated by LLMs.",
+      "P29: Fairness testing is unrelated to the requested topics."
+    ],
+    "notes": "Fetched full text for all six kept papers. Evidence is adjacent rather than directly about LLM-generated tests for embedded C/C++: P17 covers active fuzzing of cyber-physical systems, but not LLMs; P20 addresses LLM-assisted REST API testing; P22, P24, P27, and P28 address LLM-generated or assessed tests in general software settings, with the available abstracts identifying structured-input regression tests, unit-test generation, iterative feedback, and Java unit-test assessment. These can inform failure modes such as compilation or execution checks, test validity, and assessment, but applying them to firmware, peripherals, hardware abstraction layers, or C/C++ is extrapolation. No kept paper is identified here as direct evidence for peripheral mocking or embedded-C unit-test generation. Full-text retrieval confirmed sections including results, limitations, methods, or discussion depending on the paper; this search summary does not infer unreported findings from section names.",
+    "papers_with_full_text": [
+      "P17",
+      "P20",
+      "P22",
+      "P24",
+      "P27",
+      "P28"
+    ],
+    "enough_papers": true
+  },
+  "gap_report": {
+    "status": "partial",
+    "coverage": "partially_addressed",
+    "papers": [
+      {
+        "paper_id": "P17",
+        "covers": "not_addressed",
+        "covered_part": "Studies active fuzzing for cyber-physical systems, not LLM-generated unit tests or embedded C software.",
+        "quote": "While our work has been extensively evaluated on a real critical infrastructure testbed, threats to the validity of our conclusions of course remain.",
+        "section": "limitations",
+        "new_limitation": "Its findings concern CPS fuzzing and do not establish limitations of LLM-generated unit tests."
+      },
+      {
+        "paper_id": "P20",
+        "covers": "partially_addressed",
+        "covered_part": "Evaluates LLM-generated REST API integration tests; it does not evaluate embedded C unit tests.",
+        "quote": "The study focused on six open-source projects with relatively simple REST APIs, selected based on public availability and objective criteria.",
+        "section": "limitations",
+        "new_limitation": "Its API and project setting leaves applicability to embedded C untested."
+      },
+      {
+        "paper_id": "P22",
+        "covers": "partially_addressed",
+        "covered_part": "Evaluates LLM-generated regression test inputs on six open-source C programs, but does not establish results for embedded C unit testing.",
+        "quote": "We do not claim the generality of our results but consider our experiments as an important case study for six open-source C programs that take highly structured, humanreadable inputs.",
+        "section": "limitations",
+        "new_limitation": "The study’s stated scope is a case study with structured, human-readable inputs; its applicability to embedded C remains uncertain."
+      },
+      {
+        "paper_id": "P24",
+        "covers": "partially_addressed",
+        "covered_part": "Presents ChatUniTest for LLM-based unit test generation and evaluates it on Java projects.",
+        "quote": "As a result, we randomly selected 264 methods from a total of 835 focal methods across these four projects.",
+        "section": "results",
+        "new_limitation": "The reported evaluation is on Java projects, not embedded C."
+      },
+      {
+        "paper_id": "P27",
+        "covers": "partially_addressed",
+        "covered_part": "Evaluates an iterative feedback framework for code and test generation using Java benchmark problems.",
+        "quote": "We evaluated LLMLOOPwithHUMANEVAL-X[19], an extension of the popular HUMANEVAL[2] benchmark.",
+        "section": "results",
+        "new_limitation": "The reported benchmark does not establish performance on embedded C software."
+      },
+      {
+        "paper_id": "P28",
+        "covers": "partially_addressed",
+        "covered_part": "Discusses LLM-generated unit test evaluation on Java projects; it does not evaluate embedded C.",
+        "quote": "For our evaluation, we relied on a newly created CLASSES2TESTdataset which includes Java projects.",
+        "section": "limitations",
+        "new_limitation": "Its Java-only dataset and single-run results leave transfer to embedded C and run-to-run variability unresolved."
+      }
+    ],
+    "gaps": [
+      {
+        "type": "inferred_across_papers",
+        "confidence": "high",
+        "description": "The paper set does not directly establish the limitations of LLM-generated unit tests for embedded C. The C study is a case study involving structured, human-readable inputs, while the unit-test evaluations cited here use Java projects; embedded-specific constraints remain untested.",
+        "evidence": [
+          {
+            "paper_id": "P22",
+            "quote": "We do not claim the generality of our results but consider our experiments as an important case study for six open-source C programs that take highly structured, humanreadable inputs."
+          },
+          {
+            "paper_id": "P28",
+            "quote": "For our evaluation, we relied on a newly created CLASSES2TESTdataset which includes Java projects."
+          },
+          {
+            "paper_id": "P24",
+            "quote": "As a result, we randomly selected 264 methods from a total of 835 focal methods across these four projects."
+          }
+        ]
+      },
+      {
+        "type": "inferred_across_papers",
+        "confidence": "medium",
+        "description": "Generalization beyond the evaluated settings is unresolved: studies use relatively simple REST APIs or highly structured inputs, rather than the varied interfaces and constraints that may occur in embedded software.",
+        "evidence": [
+          {
+            "paper_id": "P20",
+            "quote": "The study focused on six open-source projects with relatively simple REST APIs, selected based on public availability and objective criteria."
+          },
+          {
+            "paper_id": "P22",
+            "quote": "The findings may not extend to programs with less structured or non-human-readable input formats."
+          }
+        ]
+      },
+      {
+        "type": "stated_by_authors",
+        "confidence": "high",
+        "description": "Compilation failures remain a limitation of LLM-based test generation in the Java evaluation; whether and how this problem manifests in embedded C, including its build and dependency environments, is not established by these papers.",
+        "evidence": [
+          {
+            "paper_id": "P28",
+            "quote": "The low compilation success rates observed represent a limitation inherent in the LLMbased code generation process rather than the AGONETEST framework itself."
+          },
+          {
+            "paper_id": "P28",
+            "quote": "These limitations stem from the LLMs’ challenges in understanding complex contextual dependencies."
+          }
+        ]
+      },
+      {
+        "type": "stated_by_authors",
+        "confidence": "high",
+        "description": "Common test-quality metrics do not fully establish functional correctness, leaving open how well generated tests detect meaningful faults in embedded C.",
+        "evidence": [
+          {
+            "paper_id": "P28",
+            "quote": "Coverage, mutation score, and test smells are proxies of test effectiveness; they do not fully capture functional correctness."
+          }
+        ]
+      },
+      {
+        "type": "inferred_across_papers",
+        "confidence": "high",
+        "description": "Reproducibility is not fully resolved across the evaluations: one reports results from a single run, while another notes stochastic outputs despite mitigation. Their implications for embedded C test generation remain unmeasured.",
+        "evidence": [
+          {
+            "paper_id": "P28",
+            "quote": "Results are from a single run with temperature=0; repeated-run variance analysis is left to future work"
+          },
+          {
+            "paper_id": "P20",
+            "quote": "The use of a temperature value of 1 during LLM execution introduces stochasticity, meaning that repeated executions with the same prompts may produce different outputs."
+          }
+        ]
+      }
+    ],
+    "missing_data": [
+      "P24: limitations section was not available; no author-stated limitations are inferred from that missing section.",
+      "P27: limitations section was not available; no author-stated limitations are inferred from that missing section."
+    ],
+    "security_flags": [],
+    "notes": "The two disputed quotes were removed from the report. The P28 paper-trail quote and P20 evidence quote above use different wording verified against the retrieved paper sections. The evidence is mostly indirect for embedded C specifically."
+  },
+  "verification": {
+    "verdict": "revise",
+    "quotes_checked": 16,
+    "unverified_quotes": [
+      {
+        "paper_id": "P27",
+        "quote": "We evaluated LLMLOOPwithHUMANEVAL-X[19], an extension of the popular HUMANEVAL[2] benchmark.",
+        "problem": "The quote was not found verbatim in P27; verify and replace it with an exact quote or remove it."
+      }
+    ],
+    "unsupported_gaps": [],
+    "gap_checks": [
+      {
+        "gap_number": 1,
+        "status": "still_open",
+        "papers_checked": 21,
+        "by_source": {
+          "arXiv": 21
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "LLM unit testing embedded C",
+          "embedded C test generation"
+        ],
+        "may_address": [],
+        "reason": "The search results did not identify a study of LLM-generated unit tests for embedded C; the retrieved papers address unrelated topics or other settings."
+      },
+      {
+        "gap_number": 2,
+        "status": "still_open",
+        "papers_checked": 40,
+        "by_source": {
+          "arXiv": 40
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "embedded software interface constraints",
+          "embedded C input formats tests"
+        ],
+        "may_address": [],
+        "reason": "The embedded-DevOps survey discusses embedded constraints but does not study LLM-generated tests or their applicability to varied embedded interfaces."
+      },
+      {
+        "gap_number": 3,
+        "status": "still_open",
+        "papers_checked": 40,
+        "by_source": {
+          "arXiv": 21,
+          "Semantic Scholar": 19
+        },
+        "matches": {
+          "Semantic Scholar": 11287
+        },
+        "unreachable": [],
+        "queries": [
+          "embedded C test compilation dependencies",
+          "LLM generated tests build failures C"
+        ],
+        "may_address": [],
+        "reason": "The results include work on LLM-generated tests or generated code, but none clearly studies compilation failures in embedded C unit-test generation."
+      },
+      {
+        "gap_number": 4,
+        "status": "still_open",
+        "papers_checked": 21,
+        "by_source": {
+          "arXiv": 21
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "embedded C generated tests fault detection",
+          "LLM unit tests functional correctness C"
+        ],
+        "may_address": [],
+        "reason": "The retrieved papers do not clearly examine whether LLM-generated embedded C unit tests detect meaningful faults or achieve functional correctness."
+      },
+      {
+        "gap_number": 5,
+        "status": "still_open",
+        "papers_checked": 37,
+        "by_source": {
+          "arXiv": 37
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "reproducibility LLM embedded test generation",
+          "repeated runs generated C tests"
+        ],
+        "may_address": [],
+        "reason": "The results do not clearly study repeated-run reproducibility of LLM-generated embedded C unit tests."
+      }
+    ],
+    "references": [
+      "Yuqi Chen, Bohan Xuan, Christopher M. Poskitt, et al. (2020). Active Fuzzing for Testing and Securing Cyber-Physical Systems. arXiv. https://doi.org/10.1145/3395363.3397376",
+      "Thiago Barradas, Aline Paes, Vânia de Oliveira Neves (2025). Combining TSL and LLM to Automate REST API Testing: A Comparative Study. arXiv. http://arxiv.org/abs/2509.05540v1",
+      "Jing Liu, Seongmin Lee, Eleonora Losiouk, et al. (2025). Evaluating LLM-Based Regression Test Generation. arXiv. https://doi.org/10.1145/3808129",
+      "Yinghao Chen, Zehao Hu, Chen Zhi, et al. (2023). ChatUniTest: A Framework for LLM-Based Test Generation. arXiv. http://arxiv.org/abs/2305.04764v2",
+      "Ravin Ravi, Dylan Bradshaw, Stefano Ruberto, et al. (2026). LLMLOOP: Improving LLM-Generated Code and Tests through Automated Iterative Feedback Loops. arXiv. https://doi.org/10.1109/ICSME64153.2025.00109",
+      "Andrea Lops, Fedelucio Narducci, Azzurra Ragone, et al. (2025). LLMs for Automated Unit Test Generation and Assessment in Java: The AgoneTest Framework. arXiv. http://arxiv.org/abs/2511.20403v2"
+    ],
+    "feedback_for_agent_2": "P27’s benchmark quote was not found verbatim. Replace it with an exact quote verified against the paper, or remove it; then update the report’s quote and evidence as needed."
+  }
+}
