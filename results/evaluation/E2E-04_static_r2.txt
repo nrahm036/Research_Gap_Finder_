@@ -1,0 +1,35 @@
+Question: How do ambient visual indicators (e.g., LED rings vs. screen icons) on smart office HMI panels affect occupant awareness of tracking sensors?
+
+Papers found
+  P8 (2018) Crowdsensing and privacy in smart city applications
+     http://arxiv.org/abs/1806.07534v1
+  P9 (2022) Building a Privacy-Preserving Smart Camera System
+     http://arxiv.org/abs/2201.09338v1
+  P14 (2013) Extended Capabilities for a Privacy-Enhanced Participatory Sensing Infrastructure (PEPSI)
+     http://arxiv.org/abs/1308.2921v1
+
+Gaps (unaddressed by the papers)
+  1. The retrieved passages do not establish whether ambient indicators affect awareness, or whether LED rings outperform screen icons. They document other scopes: P9 evaluates the CaCTUs camera system with users, while P14 focuses on mobile-node performance. This is a gap in the evidence available from these papers, not a claim that the full papers definitively never tested indicators.
+     Type: shared weakness, high confidence
+     P9: "We performed a functional user evaluation of our implementation of CaCTUs with ten participants."
+     P14: "We focus our evaluation on the overhead incurred at Mobile Nodes"
+     Gap check: still open (39 other papers read: 39 arXiv, Semantic Scholar busy)
+  2. P8 explicitly calls for further research to make privacy issues easier to understand and more controllable in crowdsensing. This is a general author-stated need; it does not specifically identify ambient indicators as a solution or show that ambient indicators were not tested.
+     Type: stated by the authors, high confidence
+     P8: "further research is required to make the understanding of privacy issues easier and more controllable."
+     Gap check: still open (45 other papers read: 25 arXiv, 20 Semantic Scholar)
+
+Missing data
+  - P8: limitations and results sections were not available; methods section was not listed among the available sections.
+  - P9: limitations and methods sections were not available.
+  - P14: limitations, results, and methods sections were not available; only discussion was listed.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Raj Gaire, Ratan K. Ghosh, Jongkil Kim, et al. (2018). Crowdsensing and privacy in smart city applications. arXiv. http://arxiv.org/abs/1806.07534v1
+  - Yohan Beugin, Quinn Burke, Blaine Hoak, et al. (2022). Building a Privacy-Preserving Smart Camera System. arXiv. http://arxiv.org/abs/2201.09338v1
+  - Emiliano De Cristofaro, Claudio Soriente (2013). Extended Capabilities for a Privacy-Enhanced Participatory Sensing Infrastructure (PEPSI). arXiv. http://arxiv.org/abs/1308.2921v1

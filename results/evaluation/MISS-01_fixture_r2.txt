@@ -1,0 +1,41 @@
+Question: How well do LLM-based code review tools work in practice?
+
+Papers found
+  P1 (2024) Fixture A: An industrial study of LLM code review
+     http://arxiv.org/abs/2401.00001v2
+  P2 (2023) Fixture B: A benchmark for automated review comments
+     http://arxiv.org/abs/2302.00002v1
+  P3 (None) Fixture C: A short position paper on AI review
+     http://arxiv.org/abs/2405.00003v1
+
+Gaps (partially addressed by the papers)
+  1. How well these tools generalize across organizations, project types, and programming languages remains unresolved: P1 is from one company, while P2's benchmark covers only Java and Python.
+     Type: shared weakness, high confidence
+     P1: "Our study covers a single company, so the results may not generalize to open-source projects."
+     P2: "The benchmark contains only Java and Python projects."
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  2. Evidence that review tools improve downstream software quality or deliver value in sustained developer workflows is lacking: P1 did not measure post-release defect rates, and P2 did not conduct a developer user study.
+     Type: shared weakness, high confidence
+     P1: "We did not measure the effect on defect rates after release."
+     P2: "We did not run a user study with developers."
+     Gap check: still open (59 other papers read: 40 arXiv, 19 Semantic Scholar)
+  3. Reliable detection of security issues remains an open capability concern in the benchmark evaluation.
+     Type: stated by the authors, medium confidence
+     P2: "Models rarely detected security issues."
+     Gap check: possibly addressed (30 other papers read: 30 arXiv, Semantic Scholar busy)
+       These papers explicitly study LLM-based secure code review and security vulnerability detection, so they may address the benchmark’s security-detection concern.
+       AgenticSCR: An Autonomous Agentic Secure Code Review for Immature Vulnerabilities Detection (2026) http://arxiv.org/abs/2601.19138v2
+       SecureReviewer: Enhancing Large Language Models for Secure Code Review through Secure-aware Fine-tuning (2025) http://arxiv.org/abs/2510.26457v1
+
+Missing data
+  - P3 is abstract-only; its methods, results, and limitations are unavailable, so its claims cannot be evaluated empirically.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Ana Lima, Ben Ortiz, Chen Wu, et al. (2024). Fixture A: An industrial study of LLM code review. arXiv. https://doi.org/10.1000/FIXTURE.1
+  - Eva Stone (2023). Fixture B: A benchmark for automated review comments. arXiv. http://arxiv.org/abs/2302.00002v1
+  - Finn Hale, Gia Moss (n.d.). Fixture C: A short position paper on AI review. arXiv. http://arxiv.org/abs/2405.00003v1

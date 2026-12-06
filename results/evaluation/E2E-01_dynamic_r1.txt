@@ -1,0 +1,26 @@
+Question: How well do LLM-based code review tools work in practice?
+
+Papers found
+  P10 (2025) BitsAI-CR: Automated Code Review via LLM in Practice
+     http://arxiv.org/abs/2501.15134v1
+
+Gaps (partially addressed by the papers)
+  1. The reported practical evidence does not yet establish performance across programming languages beyond the system's current five-language support; the authors identify broader language coverage as future work.
+     Type: stated by the authors, low confidence
+     P10: "First, we plan to expand language coverage from our current support of five mainstream programming languages to comprehensive coverage of all programming languages."
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  2. The paper does not establish how well the system handles reviews requiring cross-file context; the authors say its current rules focus mainly on function-level understanding and identify cross-file review as future work.
+     Type: stated by the authors, low confidence
+     P10: "Second, we will enhance our review rules, which currently focus primarily on function-level understanding with limited contextual information, by developing effective cross-file review capabilities."
+     Gap check: still open (33 other papers read: 33 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P10: limitations section was not available; the tool reported section_not_found.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Sun, T., Xu, J., Li, Y., et al. (2025). *BitsAI-CR: Automated Code Review via LLM in Practice*. arXiv. http://arxiv.org/abs/2501.15134v1

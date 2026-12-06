@@ -1,0 +1,3 @@
+Question: Hi! What can you do?
+
+I find research gaps in real arXiv papers. Ask me a research question to get started.
