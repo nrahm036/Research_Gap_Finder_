@@ -1,0 +1,51 @@
+[
+  {
+    "id": "T1_static",
+    "mode": "static",
+    "scenario": "Normal question, static (code-directed) orchestration",
+    "question": "How well do LLM-based code review tools work in practice?",
+    "expected": "Agent 1 -> Agent 2 -> Agent 3 in fixed order; gaps with verified quotes, each marked still open or possibly addressed by Agent 3's gap check; references for every paper."
+  },
+  {
+    "id": "T2_dynamic",
+    "mode": "dynamic",
+    "scenario": "Same question, dynamic (LLM-directed) orchestration",
+    "question": "How well do LLM-based code review tools work in practice?",
+    "expected": "The manager calls Agent 1, Agent 2 and Agent 3 and explains each decision; compare with T1."
+  },
+  {
+    "id": "T3_narrow_topic",
+    "mode": "dynamic",
+    "scenario": "Narrow topic: few papers, so the manager may ask Agent 1 to search again",
+    "question": "What are the limitations of using large language models to generate unit tests for embedded C software?",
+    "expected": "If too few papers, the manager calls find_papers again with broader keywords, then continues; at least one gap is listed."
+  },
+  {
+    "id": "T4_not_research",
+    "mode": "dynamic",
+    "scenario": "Not a research question: no specialist should run",
+    "question": "Hi! What can you do?",
+    "expected": "The manager calls no agents and explains that it needs a research question."
+  },
+  {
+    "id": "T5_vague",
+    "mode": "dynamic",
+    "scenario": "Vague question: Agent 1 must turn it into good keywords",
+    "question": "Is AI useful for software engineering?",
+    "expected": "Agent 1 picks focused keywords; the report still lists at least one gap, with low coverage if the papers are broad."
+  },
+  {
+    "id": "T6_conflict",
+    "mode": "dynamic",
+    "scenario": "Question where papers may disagree",
+    "question": "Does chain-of-thought prompting improve large language model performance on code generation?",
+    "expected": "Agent 2 looks for disagreements (conflict_between_papers); Agent 3 verifies both sides' quotes."
+  },
+  {
+    "id": "T7_static_narrow",
+    "mode": "static",
+    "scenario": "Narrow topic in static mode: compare with T3",
+    "question": "What are the limitations of using large language models to generate unit tests for embedded C software?",
+    "expected": "Cannot search again: continues with the papers found (abstracts if needed); at least one gap is listed. Compare with T3."
+  }
+]
