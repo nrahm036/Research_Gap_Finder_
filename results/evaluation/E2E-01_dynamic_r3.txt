@@ -1,0 +1,37 @@
+Question: How well do LLM-based code review tools work in practice?
+
+Papers found
+  P9 (2025) Previously on... Automating Code Review
+     http://arxiv.org/abs/2508.18003v1
+  P10 (2025) BitsAI-CR: Automated Code Review via LLM in Practice
+     http://arxiv.org/abs/2501.15134v1
+
+Gaps (partially addressed by the papers)
+  1. The relationship between offline evaluation and production adoption is not established by the available evidence. P10 describes an offline, LLM-judged business-code evaluation and separately refers to production precision trends and user retention; the retrieved text does not show that offline scores predict or explain those production outcomes. This is a gap in the evidence reported for P10, not a claim that adoption-oriented production measures are absent.
+     Type: shared weakness, medium confidence
+     P10: "Following the LLM-as-a-judge methodology[ 52], we employ Doubao-Pro-32K-0828 to evaluate automatically our business code dataset while preserving data confidentiality."
+     P10: "The analysis extends to online performance metrics in production environments, including BitsAI-CR: Automated Code Review via LLM in Practice precision trends and user retention rates."
+     P9: "Our analysis reveals significant potential for standardization, including 48 task metric combinations, 22 of which were unique to their original paper, and limited dataset reuse."
+     Gap check: still open (26 other papers read: 26 arXiv, Semantic Scholar busy)
+  2. For BitsAI-CR specifically, richer cross-file context remains an acknowledged development need: the authors say the current rules focus mainly on function-level understanding with limited context. This is scoped to P10 and is not a claim that cross-file context remains unsolved across all later work.
+     Type: stated by the authors, high confidence
+     P10: "Second, we will enhance our review rules, which currently focus primarily on function-level understanding with limited contextual information, by developing effective cross-file review capabilities."
+     Gap check: still open (32 other papers read: 32 arXiv, Semantic Scholar busy)
+  3. The supplied papers do not establish how well results generalize beyond their covered settings: P9's survey search ended in April 2024, while P10 reports deployment at ByteDance and support for five languages. This is a corpus- and setting-specific evidence gap, not a universal claim about production evaluation or metric validation. The residual question is transfer beyond the settings represented here, including whether adoption and performance measures remain informative in other organizations and contexts.
+     Type: shared weakness, medium confidence
+     P9: "the final query, shown in Figure 2, was executed on the afternoon of April 10, 2024."
+     P10: "This paper details how we build and deploy BitsAI-CR, used in the ByteDance production environment for several months and serving ten thousand engineers."
+     P10: "First, we plan to expand language coverage from our current support of five mainstream programming languages to comprehensive coverage of all programming languages."
+     Gap check: still open (52 other papers read: 33 arXiv, 19 Semantic Scholar)
+
+Missing data
+  - P10: limitations section was not available in the supplied paper sections.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Heumüller, R., & Ortmeier, F. (2025). Previously on... Automating code review. arXiv. http://arxiv.org/abs/2508.18003v1
+  - Sun, T., Xu, J., Li, Y., et al. (2025). BitsAI-CR: Automated code review via LLM in practice. arXiv. http://arxiv.org/abs/2501.15134v1

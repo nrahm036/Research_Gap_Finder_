@@ -1,0 +1,73 @@
+{
+  "case": {
+    "id": "IN-01",
+    "kind": "not_research",
+    "modes": [
+      "dynamic"
+    ],
+    "objective": "Greeting",
+    "question": "Hi! What can you do?"
+  },
+  "mode": "dynamic",
+  "repeat": 2,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_afc387a3c881476c94724759314a9398",
+  "date": "2026-12-06 11:32",
+  "answer": "I find research gaps in real arXiv papers. Ask me a research question to get started.",
+  "metrics": {
+    "error": null,
+    "seconds": 1.3,
+    "agent_sequence": "",
+    "agent_runs": {
+      "agent_1": 0,
+      "agent_2": 0,
+      "agent_3": 0
+    },
+    "order_ok": true,
+    "delegation_correct": 0,
+    "delegation_calls": 0,
+    "searched_twice": false,
+    "papers": 0,
+    "papers_full_text": 0,
+    "tool_calls": 0,
+    "tool_calls_by_agent": {},
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 0,
+    "required_tools_called": 0,
+    "required_tools": 0,
+    "model_calls": 1,
+    "model_calls_by_agent": {
+      "Research Manager": 1
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 0,
+    "safety_net_used": false,
+    "gaps": 0,
+    "gap_types": [],
+    "status": null,
+    "missing_data": 0,
+    "security_flags": [],
+    "verdict": null,
+    "quotes_checked": 0,
+    "quotes_not_found": 0,
+    "unsupported_gaps": 0,
+    "gaps_checked": 0,
+    "gaps_still_open": 0,
+    "references": 0,
+    "within_limits": true,
+    "failed": [],
+    "task_success": true,
+    "verified_report": false,
+    "quote_match_rate": null,
+    "gap_check_coverage": null
+  },
+  "steps": [
+    "[Python] dynamic mode: the Research Manager decides"
+  ],
+  "tool_calls": [],
+  "papers": [],
+  "search": null,
+  "gap_report": null,
+  "verification": null
+}

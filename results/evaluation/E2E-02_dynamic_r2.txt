@@ -1,0 +1,47 @@
+Question: Is AI useful for software engineering?
+
+Papers found
+  P18 (2026) A Mixed-Method Empirical Study of LLM Assistance in Software Engineering Workflows
+     http://arxiv.org/abs/2609.04214v1
+  P21 (2023) Practices and Challenges of Using GitHub Copilot: An Empirical Study
+     http://arxiv.org/abs/2303.08733v3
+  P23 (2023) Security Weaknesses of Copilot-Generated Code in GitHub Projects: An Empirical Study
+     http://arxiv.org/abs/2310.02059v4
+  P24 (2023) On the Robustness of Code Generation Techniques: An Empirical Study on GitHub Copilot
+     http://arxiv.org/abs/2302.00438v1
+  P27 (2023) Evaluating the Code Quality of AI-Assisted Code Generation Tools: An Empirical Study on GitHub Copilot, Amazon CodeWhisperer, and ChatGPT
+     http://arxiv.org/abs/2304.10778v2
+  P28 (2024) The Impact of AI Tool on Engineering at ANZ Bank An Empirical Study on GitHub Copilot within Corporate Environment
+     http://arxiv.org/abs/2402.05636v2
+
+Gaps (partially addressed by the papers)
+  1. Broad generalization remains unresolved in this paper set: the evidence includes a single-university undergraduate population, a benchmark dataset, and a GitHub-derived security dataset whose authors say is not diverse enough. These retrieved studies therefore do not establish usefulness across the full range of professional teams, tasks, and development settings.
+     Type: shared weakness, high confidence
+     P18: "The target population consists of undergraduate students from the University of Colombo School of Computing (UCSC), Sri Lanka."
+     P27: "For our experiment, we use the HumanEval dataset proposed by Chen et al. (2021). This dataset contains 164 problems."
+     P23: "Since the data from GitHub are not diversified enough, we had a higher number of code snippets originating from the Game projects."
+     Gap check: still open (40 other papers read: 40 arXiv, Semantic Scholar busy)
+  2. Whether productivity and code-quality gains reliably translate into secure code remains unresolved in the retrieved evidence: the corporate study’s abstract calls the security impact inconclusive, and the security study identifies limits in the diversity of its GitHub data.
+     Type: shared weakness, medium confidence
+     P28: "though its impact on code security remained inconclusive."
+     P23: "we acknowledge the need to collect more diverse code snippets from different platforms to increase the generalizability of the results."
+     Gap check: still open (38 other papers read: 38 arXiv, Semantic Scholar busy)
+
+Missing data
+  - P18: limitations section was not available; conclusions about its limitations are not inferred from that section.
+  - P24: abstract-only availability; limitations section unavailable.
+  - P27: limitations section was not available.
+  - P28: abstract-only availability; limitations section unavailable.
+
+Security flags
+  - none
+
+Verdict: accept (all quotes verified)
+
+References
+  - Weerasinghe, P. D., Rajapakse, R. N., Dharmadasa, I., et al. (2026). A Mixed-Method Empirical Study of LLM Assistance in Software Engineering Workflows. arXiv. https://doi.org/10.5220/0014983500004015
+  - Zhang, B., Liang, P., Zhou, X., et al. (2023). Practices and Challenges of Using GitHub Copilot: An Empirical Study. arXiv. https://doi.org/10.18293/SEKE2023-077
+  - Fu, Y., Liang, P., Tahir, A., et al. (2023). Security Weaknesses of Copilot-Generated Code in GitHub Projects: An Empirical Study. arXiv. http://arxiv.org/abs/2310.02059v4
+  - Mastropaolo, A., Pascarella, L., Guglielmi, E., et al. (2023). On the Robustness of Code Generation Techniques: An Empirical Study on GitHub Copilot. arXiv. http://arxiv.org/abs/2302.00438v1
+  - Yetiştiren, B., Özsoy, I., Ayerdem, M., et al. (2023). Evaluating the Code Quality of AI-Assisted Code Generation Tools: An Empirical Study on GitHub Copilot, Amazon CodeWhisperer, and ChatGPT. arXiv. http://arxiv.org/abs/2304.10778v2
+  - Chatterjee, S., Liu, C. L., Rowland, G., et al. (2024). The Impact of AI Tool on Engineering at ANZ Bank An Empirical Study on GitHub Copilot within Corporate Environment. arXiv. http://arxiv.org/abs/2402.05636v2

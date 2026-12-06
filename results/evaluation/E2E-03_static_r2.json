@@ -1,0 +1,200 @@
+{
+  "case": {
+    "id": "E2E-03",
+    "kind": "research",
+    "modes": [
+      "static",
+      "dynamic"
+    ],
+    "objective": "Narrow question",
+    "question": "What are the limitations of using large language models to generate unit tests for embedded C software?"
+  },
+  "mode": "static",
+  "repeat": 2,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_0979939f9f124a3c84689bb9a8570b01",
+  "date": "2026-12-06 10:55",
+  "answer": "Stopped: no relevant papers were found on arXiv for this question.",
+  "metrics": {
+    "error": null,
+    "seconds": 11.4,
+    "agent_sequence": "1",
+    "agent_runs": {
+      "agent_1": 1,
+      "agent_2": 0,
+      "agent_3": 0
+    },
+    "order_ok": true,
+    "delegation_correct": 1,
+    "delegation_calls": 1,
+    "searched_twice": false,
+    "papers": 0,
+    "papers_full_text": 0,
+    "tool_calls": 10,
+    "tool_calls_by_agent": {
+      "Agent 1 - Paper Search": 10
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 0,
+    "required_tools_called": 2,
+    "required_tools": 2,
+    "model_calls": 5,
+    "model_calls_by_agent": {
+      "Agent 1 - Paper Search": 5
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 0,
+    "safety_net_used": false,
+    "gaps": 0,
+    "gap_types": [],
+    "status": null,
+    "missing_data": 0,
+    "security_flags": [],
+    "verdict": null,
+    "quotes_checked": 0,
+    "quotes_not_found": 0,
+    "unsupported_gaps": 0,
+    "gaps_checked": 0,
+    "gaps_still_open": 0,
+    "references": 0,
+    "within_limits": true,
+    "failed": [
+      "no gaps",
+      "not verified"
+    ],
+    "task_success": false,
+    "verified_report": false,
+    "quote_match_rate": null,
+    "gap_check_coverage": null
+  },
+  "steps": [
+    "[Python] static mode: Agent 1, then Agent 2, then Agent 3",
+    "[Agent 1] searched arXiv for \"LLM embedded C unit test generation\": 7 new papers",
+    "[Agent 1] dropped P1: Detector reconstruction software; not about LLM-generated unit tests or embedded C.",
+    "[Agent 1] dropped P4: Particle-physics analysis; unrelated to software testing.",
+    "[Agent 1] dropped P5: Particle-physics measurement; unrelated to embedded C testing.",
+    "[Agent 1] dropped P6: Particle-physics measurement; unrelated to software testing.",
+    "[Agent 1] dropped P7: Particle-physics measurement; unrelated to software testing.",
+    "[Agent 1] dropped P3: Particle-physics analysis; unrelated to software testing.",
+    "[Agent 1] dropped P2: Particle-physics review; unrelated to embedded C test generation.",
+    "[Agent 1] searched arXiv for \"automated unit test generation C language models\": 1 new paper",
+    "[Agent 1] dropped P8: Particle-physics measurement; unrelated to automated unit-test generation.",
+    "[Python] Agent 1 is done: 0 papers, 0 with full text"
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_27729e9005f54f859ba6a4bd",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM embedded C unit test generation\",\"max_results\":7}",
+      "status": "ok",
+      "seconds": 1.18,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c0eda780d35048589a15d831",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P1\",\"reason\":\"Detector reconstruction software; not about LLM-generated unit tests or embedded C.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_52cbb64df49b418d8f763bf1",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P2\",\"reason\":\"Particle-physics review; unrelated to embedded C test generation.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ca5485305fb94ee6b7118039",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P3\",\"reason\":\"Particle-physics analysis; unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e00eab139a3d47b1b044bd79",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P4\",\"reason\":\"Particle-physics analysis; unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1747f65bb7954ebd8460884e",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P5\",\"reason\":\"Particle-physics measurement; unrelated to embedded C testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4bb849d17900416da8781800",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P6\",\"reason\":\"Particle-physics measurement; unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e2889358cd9847c8a50a91ac",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P7\",\"reason\":\"Particle-physics measurement; unrelated to software testing.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_df08d0e86f9f4a9dbde81335",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"automated unit test generation C language models\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 1.76,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2308421c012d421984ca725b",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P8\",\"reason\":\"Particle-physics measurement; unrelated to automated unit-test generation.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    }
+  ],
+  "papers": [],
+  "search": {
+    "queries_used": [
+      "LLM embedded C unit test generation",
+      "automated unit test generation C language models"
+    ],
+    "kept_papers": [],
+    "dropped_papers": [
+      "P1: Detector reconstruction software; not about LLM-generated unit tests or embedded C.",
+      "P2: Particle-physics review; unrelated to embedded C test generation.",
+      "P3: Particle-physics analysis; unrelated to software testing.",
+      "P4: Particle-physics analysis; unrelated to software testing.",
+      "P5: Particle-physics measurement; unrelated to embedded C testing.",
+      "P6: Particle-physics measurement; unrelated to software testing.",
+      "P7: Particle-physics measurement; unrelated to software testing.",
+      "P8: Particle-physics measurement; unrelated to automated unit-test generation."
+    ],
+    "notes": "The searches returned no relevant arXiv papers, so there were no papers to fetch full text from. The results do not support a literature-based summary of the limitations.",
+    "papers_with_full_text": [],
+    "enough_papers": false
+  },
+  "gap_report": null,
+  "verification": null
+}

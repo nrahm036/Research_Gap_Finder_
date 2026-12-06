@@ -1,0 +1,880 @@
+{
+  "case": {
+    "id": "E2E-01",
+    "kind": "research",
+    "modes": [
+      "static",
+      "dynamic"
+    ],
+    "objective": "Normal question",
+    "question": "How well do LLM-based code review tools work in practice?"
+  },
+  "mode": "static",
+  "repeat": 3,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_f62e1c19dc53435d87a289c53f78a8c2",
+  "date": "2026-12-06 00:18",
+  "answer": "Done. Agent 3's final verdict: accept.",
+  "metrics": {
+    "error": null,
+    "seconds": 233.8,
+    "agent_sequence": "12323",
+    "agent_runs": {
+      "agent_1": 1,
+      "agent_2": 2,
+      "agent_3": 2
+    },
+    "order_ok": true,
+    "delegation_correct": 5,
+    "delegation_calls": 5,
+    "searched_twice": false,
+    "papers": 5,
+    "papers_full_text": 5,
+    "tool_calls": 58,
+    "tool_calls_by_agent": {
+      "Agent 1 - Paper Search": 15,
+      "Agent 2 - Comparison & Gap Analysis": 33,
+      "Agent 3 - Verification": 10
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 15,
+    "required_tools_called": 6,
+    "required_tools": 6,
+    "model_calls": 18,
+    "model_calls_by_agent": {
+      "Agent 1 - Paper Search": 6,
+      "Agent 2 - Comparison & Gap Analysis": 8,
+      "Agent 3 - Verification": 4
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 0,
+    "safety_net_used": false,
+    "gaps": 1,
+    "gap_types": [
+      "inferred_across_papers"
+    ],
+    "status": "partial",
+    "missing_data": 3,
+    "security_flags": [],
+    "verdict": "accept",
+    "quotes_checked": 8,
+    "quotes_not_found": 0,
+    "unsupported_gaps": 0,
+    "gaps_checked": 1,
+    "gaps_still_open": 1,
+    "references": 5,
+    "within_limits": true,
+    "failed": [],
+    "task_success": true,
+    "verified_report": true,
+    "quote_match_rate": 1.0,
+    "gap_check_coverage": 1.0
+  },
+  "steps": [
+    "[Python] static mode: Agent 1, then Agent 2, then Agent 3",
+    "[Agent 1] searched arXiv for \"LLM code review\": 7 new papers",
+    "[Agent 1] dropped P1: Financial LLM inference efficiency, not code review.",
+    "[Agent 1] dropped P3: Code review assistance predates LLMs and does not evaluate LLM-based tools.",
+    "[Agent 1] dropped P4: General multi-agent code-assistant context workflow, not code review.",
+    "[Agent 1] dropped P5: Relation extraction and graph generation, unrelated to code review.",
+    "[Agent 1] dropped P6: Review interaction for code synthesis benchmarks, not practical code-review tools.",
+    "[Agent 1] dropped P7: Wireless convolutional-code decoding, unrelated to software code review.",
+    "[Agent 1] searched arXiv for \"automated LLM code review evaluation\": 6 new papers",
+    "[Agent 1] dropped P2: Studies recursive self-training in code LLMs, not practical code-review tool performance.",
+    "[Agent 1] dropped P11: Evaluates bug detection in Python code rather than code-review tools or review workflows.",
+    "[Agent 1] read the full text of P8: abstract, introduction, discussion, conclusion",
+    "[Agent 1] read the full text of P10: abstract, introduction, methods, discussion, limitations, conclusion",
+    "[Agent 1] read the full text of P12: abstract, introduction, methods, results, conclusion",
+    "[Agent 1] read the full text of P9: introduction, methods",
+    "[Agent 1] read the full text of P13: abstract, introduction, methods, results, discussion, conclusion, limitations",
+    "[Python] Agent 1 is done: 5 papers, 5 with full text",
+    "[Agent 2] read the limitations of P8: section not found",
+    "[Agent 2] read the limitations of P9: section not found",
+    "[Agent 2] read the limitations of P10: ok",
+    "[Agent 2] read the limitations of P12: section not found",
+    "[Agent 2] read the limitations of P13: ok",
+    "[Agent 2] read the results of P13: ok",
+    "[Agent 2] read the abstract of P8: ok",
+    "[Agent 2] read the methods of P9: ok",
+    "[Agent 2] read the methods of P10: ok",
+    "[Agent 2] read the results of P12: ok",
+    "[Agent 2] read the discussion of P8: ok",
+    "[Agent 2] searched all papers for retention, precision, deployment, human-aligned: 43 sentences",
+    "[Agent 2] read the conclusion of P12: ok",
+    "[Agent 2] read the conclusion of P8: ok",
+    "[Agent 2] read the discussion of P13: ok",
+    "[Agent 2] read the introduction of P9: ok",
+    "[Python] Agent 2's report passed the checks: 5 gaps",
+    "[Agent 3] built the references for P8, P9, P10, P12, P13",
+    "[Agent 3] checked 13 quotes: 0 not found",
+    "[Agent 3] gap check for Gap 1: 37 other papers (37 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 3: 55 other papers (37 arXiv, 18 Semantic Scholar)",
+    "[Agent 3] gap check for Gap 2: 39 other papers (39 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 4: 30 other papers (30 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 5: 55 other papers (38 arXiv, 17 Semantic Scholar)",
+    "[Python] rechecked all 13 quotes: Agent 3 missed 0",
+    "[Python] 3 of 5 gaps still open",
+    "[Python] Agent 3's verdict: revise (all quotes found)",
+    "[Python] Agent 3 said revise, so Agent 2 fixes its report",
+    "[Agent 2] read the limitations of P10: ok",
+    "[Agent 2] read the limitations of P13: ok",
+    "[Agent 2] read the discussion of P8: ok",
+    "[Agent 2] read the discussion of P10: ok",
+    "[Agent 2] read the results of P12: ok",
+    "[Agent 2] read the results of P13: ok",
+    "[Agent 2] read the methods of P9: ok",
+    "[Agent 2] read the conclusion of P8: ok",
+    "[Agent 2] read the abstract of P8: ok",
+    "[Agent 2] read the introduction of P9: ok",
+    "[Agent 2] read the conclusion of P10: ok",
+    "[Agent 2] read the conclusion of P12: ok",
+    "[Agent 2] read the discussion of P13: ok",
+    "[Agent 2] read the methods of P13: ok",
+    "[Agent 2] read the limitations of P8: section not found",
+    "[Agent 2] read the limitations of P9: section not found",
+    "[Agent 2] read the limitations of P12: section not found",
+    "[Python] Agent 2's report passed the checks: 1 gap",
+    "[Agent 3] built the references for P8, P9, P10, P12, P13",
+    "[Agent 3] checked 8 quotes: 0 not found",
+    "[Agent 3] gap check for Gap 1: 37 other papers (37 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 8 quotes: Agent 3 missed 0",
+    "[Python] 1 of 1 gap still open",
+    "[Python] Agent 3's verdict: accept (all quotes found)"
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_7d8174ddeca84c389dfd2662",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM code review\",\"max_results\":7}",
+      "status": "ok",
+      "seconds": 0.43,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_26b2f490eca04a78a5de6c25",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P1\",\"reason\":\"Financial LLM inference efficiency, not code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_505a67da2775484a8b29a9d8",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P3\",\"reason\":\"Code review assistance predates LLMs and does not evaluate LLM-based tools.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_13f537fe5186449fa5c5a019",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P4\",\"reason\":\"General multi-agent code-assistant context workflow, not code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8d6268cda5934852847a60f6",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P5\",\"reason\":\"Relation extraction and graph generation, unrelated to code review.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a7f724cf00e54a40a2f4b617",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P6\",\"reason\":\"Review interaction for code synthesis benchmarks, not practical code-review tools.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_625ca230e727437fba943d97",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P7\",\"reason\":\"Wireless convolutional-code decoding, unrelated to software code review.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_509c176ecdcd4bd299b60614",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"automated LLM code review evaluation\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 0.47,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a1cd20b35be2475ba53be9a9",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P2\",\"reason\":\"Studies recursive self-training in code LLMs, not practical code-review tool performance.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d9fd9d73ea9041ed897d2839",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P11\",\"reason\":\"Evaluates bug detection in Python code rather than code-review tools or review workflows.\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0419f8886f1843888cf3cf19",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P8\"}",
+      "status": "ok",
+      "seconds": 0.91,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0e75739783dd4b44a51a655a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P9\"}",
+      "status": "ok",
+      "seconds": 11.64,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b3a10e70bbe64a4fb5e634f7",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P10\"}",
+      "status": "ok",
+      "seconds": 4.34,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0ec2fa502e51432b9133d820",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P12\"}",
+      "status": "ok",
+      "seconds": 7.78,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_06bfdfff874f4cfa8c364b71",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P13\"}",
+      "status": "ok",
+      "seconds": 15.08,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_786027d114124b65ae684fd7",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_531fde3d7b60418cbb84cb7f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9b72ffee780d400082254dfe",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P10\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_aebf6397a381480289b5032a",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P12\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5f974fd2298545b1ba03aa8c",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P13\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_46cc1b19d3fd4bf0ab551207",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_72b757327dff4d179c5176cd",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_24d9969e416f49f2abb5ae07",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_73bdc6fd51f54f0e8d16c3e2",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P10\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a5bc0d9e1b174a67b3bed451",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P12\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_02ee808f541c4f5796735c76",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P13\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ac80a585aee44c2ba7dc8f3c",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "find_in_paper_set",
+      "arguments": "{\"terms\":[\"retention\",\"precision\",\"deployment\",\"human-aligned\"]}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9e1429e8686144a88ba46479",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P12\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_425708f338a548d6bad502ab",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P13\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f2869e24c6384dd2b1b05da2",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d93405c6c380410e99064d61",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_449c9c9b1b374d4a8c52d375",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P8\", \"quote\": \"RovoDev Code Reviewer is effective in facilitating code resolution, with 38.70% of its comments leading to code changes in subsequent commits\"}, {\"paper_id\": \"",
+      "status": "ok",
+      "seconds": 0.06,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_cb2e840149974ad3bff4373e",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"cross organization deployment code review\", \"real world code review workflows\"]}",
+      "status": "ok",
+      "seconds": 60.78,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_518a572d59e74a1cb8939a6c",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"expert verified code review evaluation\", \"predict review usefulness metrics\"]}",
+      "status": "ok",
+      "seconds": 82.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_13bfce9084ae42b88eb36f58",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 3, \"queries\": [\"cross-file contextual code review\", \"repository level code review context\"]}",
+      "status": "ok",
+      "seconds": 72.12,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ab75d58c15c2475db23f4ddd",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 4, \"queries\": [\"real-world reviewer bias code review\", \"diverse users deployed code review bias\"]}",
+      "status": "ok",
+      "seconds": 92.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2d565cfb11f34aee96122a2a",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 5, \"queries\": [\"code review survey search cutoff\", \"recent empirical LLM code review deployment\"]}",
+      "status": "ok",
+      "seconds": 103.04,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_345cf930988743e1944f18a9",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P8\", \"P9\", \"P10\", \"P12\", \"P13\"]}",
+      "status": "ok",
+      "seconds": 0.05,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8107e8bbd3d04dc3a3fc91ac",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P10\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_da4a217a0c91492393f9647e",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P13\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ed756d0d06664c878c7d14bc",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_509acd55bc58463da1c2a54e",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P10\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7da6960b9035485291c8f3bb",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P12\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c46964d3e27d48af91c5f9b7",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P13\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_979e61d9f84b441596287df8",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_373ee97ae4104f2db0e1de61",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_cae6c23936914724a8846821",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_836d8eacd630436e98921fed",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4a5732edc5c04149ace06007",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P10\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_12293eb8954749288b61e143",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P12\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d0d666eea9294654b5d22a1e",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P13\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_945e392ab61c4328a6884bfd",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P13\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0e9e9919fdb643f1bfaab802",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8e0d81089dc74f61b7cdcbba",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_385870535716447495d75133",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P12\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_76ef9941097a41568e30ecce",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P8\", \"quote\": \"Through a largescale online evaluation involving over 1,900 Atlassian repositories and more than 54,000 generated code review comments over a year\"}, {\"paper_i",
+      "status": "ok",
+      "seconds": 0.04,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8cedb9f8a776448589619d80",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"context rich code review\", \"full project code review evaluation\"]}",
+      "status": "ok",
+      "seconds": 22.99,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_fbd2b12ce12f4fec8ff791ca",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P8\", \"P9\", \"P10\", \"P12\", \"P13\"]}",
+      "status": "ok",
+      "seconds": 0.04,
+      "error_type": ""
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P8",
+      "title": "RovoDev Code Reviewer: A Large-Scale Online Evaluation of LLM-based Code Review Automation at Atlassian",
+      "year": 2026,
+      "authors": [
+        "Kla Tantithamthavorn",
+        "Yaotian Zou",
+        "Andy Wong"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2601.01129v2",
+      "doi": "10.1145/3786583.3786851",
+      "published": true
+    },
+    {
+      "paper_id": "P9",
+      "title": "A Survey of Code Review Benchmarks and Evaluation Practices in Pre-LLM and LLM Era",
+      "year": 2026,
+      "authors": [
+        "Taufiqul Islam Khan",
+        "Shaowei Wang",
+        "Haoxiang Zhang"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2602.13377v2",
+      "doi": null,
+      "published": false
+    },
+    {
+      "paper_id": "P10",
+      "title": "Previously on... Automating Code Review",
+      "year": 2025,
+      "authors": [
+        "Robert Heumüller",
+        "Frank Ortmeier"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2508.18003v1",
+      "doi": null,
+      "published": false
+    },
+    {
+      "paper_id": "P12",
+      "title": "BitsAI-CR: Automated Code Review via LLM in Practice",
+      "year": 2025,
+      "authors": [
+        "Tao Sun",
+        "Jian Xu",
+        "Yuanpeng Li"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2501.15134v1",
+      "doi": null,
+      "published": false
+    },
+    {
+      "paper_id": "P13",
+      "title": "Gendered Prompting and LLM Code Review: How Gender Cues in the Prompt Shape Code Quality and Evaluation",
+      "year": 2026,
+      "authors": [
+        "Lynn Janzen",
+        "Üveys Eroglu",
+        "Dorothea Kolossa"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2603.24359v1",
+      "doi": null,
+      "published": false
+    }
+  ],
+  "search": {
+    "queries_used": [
+      "LLM code review",
+      "automated LLM code review evaluation"
+    ],
+    "kept_papers": [
+      "P8",
+      "P9",
+      "P10",
+      "P12",
+      "P13"
+    ],
+    "dropped_papers": [
+      "P1: Financial LLM inference efficiency, not code review.",
+      "P2: Studies recursive self-training in code LLMs, not practical code-review tool performance.",
+      "P3: Code review assistance predates LLMs and does not evaluate LLM-based tools.",
+      "P4: General multi-agent code-assistant context workflow, not code review.",
+      "P5: Relation extraction and graph generation, unrelated to code review.",
+      "P6: Review interaction for code synthesis benchmarks, not practical code-review tools.",
+      "P7: Wireless convolutional-code decoding, unrelated to software code review.",
+      "P11: Evaluates bug detection in Python code rather than code-review tools or review workflows."
+    ],
+    "notes": "Fetched full text for all five kept papers. The set includes an online evaluation of an LLM code reviewer, an in-practice automated review study, a survey, a review-automation paper, and a focused study of prompt gender cues. Full-text sections returned varied by paper.",
+    "papers_with_full_text": [
+      "P8",
+      "P9",
+      "P10",
+      "P12",
+      "P13"
+    ],
+    "enough_papers": true
+  },
+  "gap_report": {
+    "status": "partial",
+    "coverage": "partially_addressed",
+    "papers": [
+      {
+        "paper_id": "P8",
+        "covers": "addressed",
+        "covered_part": "Reports a large-scale online evaluation of RovoDev in Atlassian’s development ecosystem, including code-resolution and workflow outcomes.",
+        "quote": "Through a largescale online evaluation involving over 1,900 Atlassian repositories and more than 54,000 generated code review comments over a year",
+        "section": "conclusion",
+        "new_limitation": "The reported deployment is within Atlassian; this evidence does not itself establish how the tool performs elsewhere."
+      },
+      {
+        "paper_id": "P9",
+        "covers": "partially_addressed",
+        "covered_part": "Surveys code-review benchmarks and evaluation practices, rather than directly evaluating a deployed review tool.",
+        "quote": "For code review, we still have limited knowledge about how existing benchmarks are built, what review skills they test, and how closely they reflect real code review practice.",
+        "section": "introduction",
+        "new_limitation": "The available sections describe the survey and benchmark-evaluation problem, not practical outcomes for a particular tool."
+      },
+      {
+        "paper_id": "P10",
+        "covers": "partially_addressed",
+        "covered_part": "Synthesizes code-review automation research and evaluation practices; it does not report a deployment evaluation of one LLM-based tool.",
+        "quote": "we systematically identified and surveyed 24 code review automation approaches from a set of 691 candidate publications spanning 2015 to April 2024.",
+        "section": "conclusion",
+        "new_limitation": "Its findings summarize prior approaches and evaluations rather than establishing the practical effectiveness of a specific deployed system."
+      },
+      {
+        "paper_id": "P12",
+        "covers": "addressed",
+        "covered_part": "Evaluates BitsAI-CR through offline experiments and enterprise deployment, and identifies limits in its current review context and language coverage.",
+        "quote": "our review rules, which currently focus primarily on function-level understanding with limited contextual information",
+        "section": "conclusion",
+        "new_limitation": "The paper says cross-file review and broader language coverage remain future work."
+      },
+      {
+        "paper_id": "P13",
+        "covers": "partially_addressed",
+        "covered_part": "Studies how prompt style and reviewer personas affect code-review judgments; its stated task scope is short programming problems rather than full projects.",
+        "quote": "our prompts and tasks focus on short programming problems rather than full software projects.",
+        "section": "limitations",
+        "new_limitation": "Its findings are not a broad evaluation of code-review tools in production."
+      }
+    ],
+    "gaps": [
+      {
+        "type": "inferred_across_papers",
+        "confidence": "high",
+        "description": "The evidence leaves open how reliably LLM-based code review works when relevant contextual information is missing or limited, and whether findings from short programming problems hold for full software projects. This gap is limited to context and task scope; these quotes do not establish a claim about transfer across organizations or real-world workflows.",
+        "evidence": [
+          {
+            "paper_id": "P8",
+            "quote": "it may generate incorrect or non-actionable feedback when contextual information is lacking (e.g., unknown programming languages, versions, or frameworks)."
+          },
+          {
+            "paper_id": "P12",
+            "quote": "our review rules, which currently focus primarily on function-level understanding with limited contextual information"
+          },
+          {
+            "paper_id": "P13",
+            "quote": "our prompts and tasks focus on short programming problems rather than full software projects."
+          }
+        ]
+      }
+    ],
+    "missing_data": [
+      "P8: limitations section not available.",
+      "P9: limitations section not available.",
+      "P12: limitations section not available."
+    ],
+    "security_flags": [],
+    "notes": "Gap 1 is narrowed to the specific context and task-scope limitations supported by the cited text; it does not assert cross-organization or real-world-workflow transfer."
+  },
+  "verification": {
+    "verdict": "accept",
+    "quotes_checked": 8,
+    "unverified_quotes": [],
+    "unsupported_gaps": [],
+    "gap_checks": [
+      {
+        "gap_number": 1,
+        "status": "still_open",
+        "papers_checked": 37,
+        "by_source": {
+          "arXiv": 37
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "context rich code review",
+          "full project code review evaluation"
+        ],
+        "may_address": [],
+        "reason": "The search results do not clearly study how context limitations affect LLM code review or whether findings from short programming tasks hold for full software projects."
+      }
+    ],
+    "references": [
+      "Kla Tantithamthavorn, Yaotian Zou, Andy Wong, et al. (2026). RovoDev Code Reviewer: A Large-Scale Online Evaluation of LLM-based Code Review Automation at Atlassian. arXiv. https://doi.org/10.1145/3786583.3786851",
+      "Taufiqul Islam Khan, Shaowei Wang, Haoxiang Zhang, et al. (2026). A Survey of Code Review Benchmarks and Evaluation Practices in Pre-LLM and LLM Era. arXiv. http://arxiv.org/abs/2602.13377v2",
+      "Robert Heumüller, Frank Ortmeier (2025). Previously on... Automating Code Review. arXiv. http://arxiv.org/abs/2508.18003v1",
+      "Tao Sun, Jian Xu, Yuanpeng Li, et al. (2025). BitsAI-CR: Automated Code Review via LLM in Practice. arXiv. http://arxiv.org/abs/2501.15134v1",
+      "Lynn Janzen, Üveys Eroglu, Dorothea Kolossa, et al. (2026). Gendered Prompting and LLM Code Review: How Gender Cues in the Prompt Shape Code Quality and Evaluation. arXiv. http://arxiv.org/abs/2603.24359v1"
+    ],
+    "feedback_for_agent_2": ""
+  }
+}

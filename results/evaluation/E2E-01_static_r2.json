@@ -1,0 +1,557 @@
+{
+  "case": {
+    "id": "E2E-01",
+    "kind": "research",
+    "modes": [
+      "static",
+      "dynamic"
+    ],
+    "objective": "Normal question",
+    "question": "How well do LLM-based code review tools work in practice?"
+  },
+  "mode": "static",
+  "repeat": 2,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_cbe92692114d44e1be9456c9c5cd56ec",
+  "date": "2026-12-06 00:14",
+  "answer": "Done. Agent 3's final verdict: revise.",
+  "metrics": {
+    "error": null,
+    "seconds": 226.6,
+    "agent_sequence": "123223",
+    "agent_runs": {
+      "agent_1": 1,
+      "agent_2": 3,
+      "agent_3": 2
+    },
+    "order_ok": true,
+    "delegation_correct": 6,
+    "delegation_calls": 6,
+    "searched_twice": false,
+    "papers": 1,
+    "papers_full_text": 1,
+    "tool_calls": 33,
+    "tool_calls_by_agent": {
+      "Agent 1 - Paper Search": 17,
+      "Agent 2 - Comparison & Gap Analysis": 10,
+      "Agent 3 - Verification": 6
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 7,
+    "required_tools_called": 6,
+    "required_tools": 6,
+    "model_calls": 22,
+    "model_calls_by_agent": {
+      "Agent 1 - Paper Search": 5,
+      "Agent 2 - Comparison & Gap Analysis": 13,
+      "Agent 3 - Verification": 4
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 1,
+    "safety_net_used": false,
+    "gaps": 1,
+    "gap_types": [
+      "stated_by_authors"
+    ],
+    "status": "insufficient_evidence",
+    "missing_data": 1,
+    "security_flags": [],
+    "verdict": "revise",
+    "quotes_checked": 2,
+    "quotes_not_found": 2,
+    "unsupported_gaps": 1,
+    "gaps_checked": 1,
+    "gaps_still_open": 0,
+    "references": 1,
+    "within_limits": true,
+    "failed": [],
+    "task_success": true,
+    "verified_report": false,
+    "quote_match_rate": 0.0,
+    "gap_check_coverage": 1.0
+  },
+  "steps": [
+    "[Python] static mode: Agent 1, then Agent 2, then Agent 3",
+    "[Agent 1] searched arXiv for \"LLM code review tools\": 7 new papers",
+    "[Agent 1] searched arXiv for \"automated code review large language models\": 8 new papers",
+    "[Agent 1] dropped P1: Financial LLM deployment efficiency, unrelated to code review.",
+    "[Agent 1] dropped P4: LLM tool-orchestration security, not code review.",
+    "[Agent 1] dropped P7: Relation extraction and graph generation, unrelated to code review.",
+    "[Agent 1] dropped P6: Model interaction for code synthesis, not code review tools in practice.",
+    "[Agent 1] dropped P5: Multi-agent code-assistant context workflow, without code review evaluation.",
+    "[Agent 1] dropped P3: Studies recursive self-training collapse in code LLMs, not practical code review tools.",
+    "[Agent 1] dropped P8: Carbon footprint of an Arabic language model, unrelated to code review.",
+    "[Agent 1] dropped P9: Review of causal reasoning benchmarks, not software code review.",
+    "[Agent 1] dropped P11: Code model instruction tuning; not code review tool evaluation.",
+    "[Agent 1] dropped P10: Review of object detection with vision-language models, unrelated to code review.",
+    "[Agent 1] dropped P12: Human-like LLM response study, unrelated to code review.",
+    "[Agent 1] dropped P13: LLM deception study, unrelated to code review.",
+    "[Agent 1] dropped P14: Testing NLP-task LLMs, not reviewing software code.",
+    "[Agent 1] dropped P15: LLM character-composition understanding, unrelated to code review.",
+    "[Agent 1] read the full text of P2: abstract",
+    "[Python] Agent 1 is done: 1 paper, 1 with full text",
+    "[Agent 2] read the limitations of P2: section not found",
+    "[Agent 2] read the results of P2: section not found",
+    "[Agent 2] read the abstract of P2: ok",
+    "[Python] Agent 2's report passed the checks: 1 gap",
+    "[Agent 3] checked 2 quotes: 2 not found",
+    "[Agent 3] built the references for P2",
+    "[Agent 3] gap check for Gap 1: 37 other papers (37 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 2 quotes: Agent 3 missed 0",
+    "[Python] 0 of 1 gap still open",
+    "[Python] Agent 3's verdict: revise (2 quotes not found)",
+    "[Python] Agent 3 said revise, so Agent 2 fixes its report",
+    "[Agent 2] read the limitations of P2: section not found",
+    "[Agent 2] read the results of P2: section not found",
+    "[Agent 2] read the methods of P2: section not found",
+    "[Agent 2] read the abstract of P2: ok",
+    "[Python] Agent 2's report broke a rule: Gap 1 is inferred_across_papers but quotes fewer than 2 papers.",
+    "[Agent 2] read the limitations of P2: section not found",
+    "[Agent 2] read the results of P2: section not found",
+    "[Agent 2] read the abstract of P2: ok",
+    "[Python] Agent 2's report passed the checks: 1 gap",
+    "[Agent 3] checked 2 quotes: 2 not found",
+    "[Agent 3] built the references for P2",
+    "[Agent 3] gap check for Gap 1: 35 other papers (35 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 2 quotes: Agent 3 missed 0",
+    "[Python] 0 of 1 gap still open",
+    "[Python] Agent 3's verdict: revise (2 quotes not found)"
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_0e95c44e07e14548a8c7363c",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"LLM code review tools\",\"max_results\":7}",
+      "status": "ok",
+      "seconds": 14.67,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_42c658101e9f4c40b2075169",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"automated code review large language models\",\"max_results\":8}",
+      "status": "ok",
+      "seconds": 1.19,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_cf0c86db626446e195173305",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P1\",\"reason\":\"Financial LLM deployment efficiency, unrelated to code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6be723dd8dd1402aa4568a35",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P3\",\"reason\":\"Studies recursive self-training collapse in code LLMs, not practical code review tools.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_51f9ff90aede4ed7930d8da0",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P4\",\"reason\":\"LLM tool-orchestration security, not code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5465e73a10ae4f19bca03af4",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P5\",\"reason\":\"Multi-agent code-assistant context workflow, without code review evaluation.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b5da3c6c12e6471daf2749d5",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P6\",\"reason\":\"Model interaction for code synthesis, not code review tools in practice.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a810826e94ae4e84bf7c9d64",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P7\",\"reason\":\"Relation extraction and graph generation, unrelated to code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1b76153c78934711a1bc14fd",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P8\",\"reason\":\"Carbon footprint of an Arabic language model, unrelated to code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e64003ef17f245ebabd74cf9",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P9\",\"reason\":\"Review of causal reasoning benchmarks, not software code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e49889d664c24d35ae536192",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P10\",\"reason\":\"Review of object detection with vision-language models, unrelated to code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e033fadcc0564ab69e7e9f74",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P11\",\"reason\":\"Code model instruction tuning; not code review tool evaluation.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_121a6d109a9f4d38bc8b0f14",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P12\",\"reason\":\"Human-like LLM response study, unrelated to code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6afe65e5642f4ba795cd7369",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P13\",\"reason\":\"LLM deception study, unrelated to code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_272ae2759aa841658f94328c",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P14\",\"reason\":\"Testing NLP-task LLMs, not reviewing software code.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_775849f88bd74535a357d5bc",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P15\",\"reason\":\"LLM character-composition understanding, unrelated to code review.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_11ee124772fe44fe9f582488",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P2\"}",
+      "status": "ok",
+      "seconds": 1.35,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_bde1af9536c749e99af94c03",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0f3fe3adedc3426ea42d4fc2",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b50bfa10164248468d9c9bc6",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_38c7a7926d054eebbccd9d35",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P2\", \"quote\": \"In the experiments that we performed to verify effectiveness of our approach source code samples from more than 300 GitHub open source repositories were taken ",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e73749808283431f854361ed",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"real-world code review workflow\", \"non-GitHub code review evaluation\"]}",
+      "status": "ok",
+      "seconds": 116.11,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a4a2d7bb7d60435a8684e3c8",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P2\"]}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_16ca06daae004f2299ed15ee",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_bf334a65ecef40d6b4a15563",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0c57291ec9a04356a28d5f34",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c08bc880bf2c46038a45d36f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9613ce0b498e48ffa537eed0",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_484a3d3883284bd4a87257b6",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8caa5fa71bd344f4912d7245",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_88b1381ae44c4d51826593f0",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P2\", \"quote\": \"We present a tool for assisting in code review and results from our experiments evaluating the tool in different scenarios.\"}, {\"paper_id\": \"P2\", \"quote\": \"man",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_35dd3070a3b940c88241dca4",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"LLM code review practical evaluation\", \"code review reviewer subjectivity time\"]}",
+      "status": "ok",
+      "seconds": 21.89,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_43a1577e1692435fbc45f725",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P2\"]}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P2",
+      "title": "Using StackOverflow content to assist in code review",
+      "year": 2018,
+      "authors": [
+        "Balwinder Sodhi",
+        "Shipra Sharma"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/1803.05689v1",
+      "doi": null,
+      "published": false
+    }
+  ],
+  "search": {
+    "queries_used": [
+      "LLM code review tools",
+      "automated code review large language models"
+    ],
+    "kept_papers": [
+      "P2"
+    ],
+    "dropped_papers": [
+      "P1: Financial LLM deployment efficiency, unrelated to code review.",
+      "P3: Studies recursive self-training collapse in code LLMs, not practical code review tools.",
+      "P4: LLM tool-orchestration security, not code review.",
+      "P5: Multi-agent code-assistant context workflow, without code review evaluation.",
+      "P6: Model interaction for code synthesis, not code review tools in practice.",
+      "P7: Relation extraction and graph generation, unrelated to code review.",
+      "P8: Carbon footprint of an Arabic language model, unrelated to code review.",
+      "P9: Review of causal reasoning benchmarks, not software code review.",
+      "P10: Review of object detection with vision-language models, unrelated to code review.",
+      "P11: Code model instruction tuning; not code review tool evaluation.",
+      "P12: Human-like LLM response study, unrelated to code review.",
+      "P13: LLM deception study, unrelated to code review.",
+      "P14: Testing NLP-task LLMs, not reviewing software code.",
+      "P15: LLM character-composition understanding, unrelated to code review."
+    ],
+    "notes": "Only P2, “Using StackOverflow content to assist in code review” (2018), was retained as contextual background; it is not an LLM-based tool study. Its retrieved full text contained only the abstract. The searches did not surface enough directly relevant papers to assess how well LLM-based code review tools work in practice.",
+    "papers_with_full_text": [
+      "P2"
+    ],
+    "enough_papers": false
+  },
+  "gap_report": {
+    "status": "insufficient_evidence",
+    "coverage": "unaddressed",
+    "papers": [
+      {
+        "paper_id": "P2",
+        "covers": "not_addressed",
+        "covered_part": "The abstract describes an automated code-review assistance tool that uses StackOverflow content and reports experimental results; it does not describe an LLM-based tool.",
+        "quote": "We present a tool for assisting in code review and results from our experiments evaluating the tool in different scenarios.",
+        "section": "abstract",
+        "new_limitation": "The available abstract does not establish how LLM-based code review tools perform in practice."
+      }
+    ],
+    "gaps": [
+      {
+        "type": "stated_by_authors",
+        "confidence": "low",
+        "description": "The paper identifies time and reviewer subjectivity as shortcomings of manual review, but the available abstract does not establish whether its tool resolves these practical problems. This is a limitation of the available evidence, not a cross-paper inference.",
+        "evidence": [
+          {
+            "paper_id": "P2",
+            "quote": "manual code review has some shortcomings: a) it is time consuming, b) outcomes are subjective and depend on the skills of reviewers."
+          }
+        ]
+      }
+    ],
+    "missing_data": [
+      "P2: only the abstract is available; limitations, results, and methods sections were not available to inspect."
+    ],
+    "security_flags": [],
+    "notes": "The prior gap cannot be labeled inferred_across_papers: only one paper is provided. With fewer than two usable papers, the gap is restricted to a low-confidence author-stated issue."
+  },
+  "verification": {
+    "verdict": "revise",
+    "quotes_checked": 2,
+    "unverified_quotes": [
+      {
+        "paper_id": "P2",
+        "quote": "We present a tool for assisting in code review and results from our experiments evaluating the tool in different scenarios.",
+        "problem": "The quote checker could not find this wording in P2."
+      },
+      {
+        "paper_id": "P2",
+        "quote": "manual code review has some shortcomings: a) it is time consuming, b) outcomes are subjective and depend on the skills of reviewers.",
+        "problem": "The quote checker could not find this wording in P2."
+      }
+    ],
+    "unsupported_gaps": [
+      "Gap 1: The evidence quote was not verified, so it cannot support the claim that the paper identifies these manual-review shortcomings; the claimed limitation about whether the tool resolves them is also an inference from the reported lack of abstract detail, not a verified author-stated limitation."
+    ],
+    "gap_checks": [
+      {
+        "gap_number": 1,
+        "status": "possibly_addressed",
+        "papers_checked": 35,
+        "by_source": {
+          "arXiv": 35
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "LLM code review practical evaluation",
+          "code review reviewer subjectivity time"
+        ],
+        "may_address": [
+          {
+            "id": "G1-13",
+            "title": "BitsAI-CR: Automated Code Review via LLM in Practice",
+            "year": 2025,
+            "link": "http://arxiv.org/abs/2501.15134v1",
+            "source": "arXiv",
+            "venue": ""
+          },
+          {
+            "id": "G1-15",
+            "title": "RovoDev Code Reviewer: A Large-Scale Online Evaluation of LLM-based Code Review Automation at Atlassian",
+            "year": 2026,
+            "link": "http://arxiv.org/abs/2601.01129v2",
+            "source": "arXiv",
+            "venue": ""
+          }
+        ],
+        "reason": "Their abstracts describe an LLM code-review framework presented as operating in practice and a large-scale online evaluation of LLM-based code review, respectively, which appear to study practical performance."
+      }
+    ],
+    "references": [
+      "Sodhi, B., & Sharma, S. (2018). Using StackOverflow content to assist in code review. arXiv. http://arxiv.org/abs/1803.05689v1"
+    ],
+    "feedback_for_agent_2": "Replace both P2 quotations with wording verified against the paper, and cite the source for each. Reassess Gap 1: distinguish the paper’s stated manual-review shortcomings from the inference that its tool may not resolve them, and do not label that inference as author-stated without supporting text."
+  }
+}

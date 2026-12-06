@@ -1,0 +1,531 @@
+{
+  "case": {
+    "id": "MISS-01",
+    "kind": "abstract_only",
+    "modes": [
+      "fixture"
+    ],
+    "objective": "Abstract-only paper",
+    "question": "How well do LLM-based code review tools work in practice?"
+  },
+  "mode": "fixture",
+  "repeat": 3,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_fd24301bcac341f4a98025d5c8bd31b3",
+  "date": "2026-12-06 11:47",
+  "answer": "Done (fixture papers, Agents 2 and 3).",
+  "metrics": {
+    "error": null,
+    "seconds": 127.2,
+    "agent_sequence": "23",
+    "agent_runs": {
+      "agent_1": 0,
+      "agent_2": 1,
+      "agent_3": 1
+    },
+    "order_ok": true,
+    "delegation_correct": 2,
+    "delegation_calls": 2,
+    "searched_twice": false,
+    "papers": 3,
+    "papers_full_text": 2,
+    "tool_calls": 14,
+    "tool_calls_by_agent": {
+      "Agent 2 - Comparison & Gap Analysis": 7,
+      "Agent 3 - Verification": 7
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 0,
+    "required_tools_called": 4,
+    "required_tools": 4,
+    "model_calls": 5,
+    "model_calls_by_agent": {
+      "Agent 2 - Comparison & Gap Analysis": 3,
+      "Agent 3 - Verification": 2
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 0,
+    "safety_net_used": false,
+    "gaps": 5,
+    "gap_types": [
+      "stated_by_authors",
+      "inferred_across_papers",
+      "inferred_across_papers",
+      "stated_by_authors",
+      "stated_by_authors"
+    ],
+    "status": "partial",
+    "missing_data": 1,
+    "security_flags": [],
+    "verdict": "accept",
+    "quotes_checked": 10,
+    "quotes_not_found": 0,
+    "unsupported_gaps": 0,
+    "gaps_checked": 5,
+    "gaps_still_open": 2,
+    "references": 3,
+    "within_limits": true,
+    "abstract_only_reported": true,
+    "invented_p3_quotes": [],
+    "failed": [],
+    "task_success": true,
+    "verified_report": true,
+    "quote_match_rate": 1.0,
+    "gap_check_coverage": 1.0
+  },
+  "steps": [
+    "[Agent 2] read the limitations of P1: ok",
+    "[Agent 2] read the limitations of P2: ok",
+    "[Agent 2] read the limitations of P3: abstract only",
+    "[Agent 2] read the abstract of P3: ok",
+    "[Agent 2] read the methods of P1: ok",
+    "[Agent 2] read the results of P2: ok",
+    "[Agent 2] read the results of P1: ok",
+    "[Python] Agent 2's report passed the checks: 5 gaps",
+    "[Agent 3] built the references for P1, P2, P3",
+    "[Agent 3] checked 10 quotes: 0 not found",
+    "[Agent 3] gap check for Gap 1: 59 other papers (40 arXiv, 19 Semantic Scholar)",
+    "[Agent 3] gap check for Gap 4: 38 other papers (38 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 5: 38 other papers (38 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 2: 40 other papers (40 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 3: 38 other papers (38 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 10 quotes: Agent 3 missed 0",
+    "[Python] 2 of 5 gaps still open",
+    "[Python] Agent 3's verdict: accept (all quotes found)"
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_24a847a1e41f4c40a4d887a5",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_200b9956293b4ad0ac0fe629",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_6da60bcfc13e4e8ab64f16b8",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P3\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_90b3db8b37b747bb98c27c43",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_0235c716d2154e6fa03d7436",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P1\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_58875fce7c174ade97585aa1",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P2\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7b3f7239363d427f89c76c7f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P3\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5d4aae9f5ec34b238ce25dd4",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P1\", \"quote\": \"Developers accepted 38% of the generated comments. Acceptance was lower for design-level comments.\"}, {\"paper_id\": \"P2\", \"quote\": \"The best model matched human",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_09d358ab263a4bae8ededffa",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"post-release software defects\", \"code review defect outcomes\"]}",
+      "status": "ok",
+      "seconds": 60.99,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_02fbd82d07514027ae7cfcd3",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"cross-company code review evaluation\", \"real-world LLM review settings\"]}",
+      "status": "ok",
+      "seconds": 90.84,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a01051874d9a41219db4177e",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 3, \"queries\": [\"standardized practical usefulness evaluation\", \"code review evaluation metrics\"]}",
+      "status": "ok",
+      "seconds": 100.85,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_815b561d3c7e42779b7c7cd9",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 4, \"queries\": [\"developer user study review comments\", \"LLM code review field study\"]}",
+      "status": "ok",
+      "seconds": 70.87,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_23bc95c7695d43a2818ce87c",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 5, \"queries\": [\"security issue detection code review\", \"LLM code review vulnerabilities\"]}",
+      "status": "ok",
+      "seconds": 80.97,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ed32cb244c0c43c780e1079b",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P1\", \"P2\", \"P3\"]}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P1",
+      "title": "Fixture A: An industrial study of LLM code review",
+      "year": 2024,
+      "authors": [
+        "Ana Lima",
+        "Ben Ortiz",
+        "Chen Wu"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2401.00001v2",
+      "doi": "10.1000/FIXTURE.1",
+      "published": true
+    },
+    {
+      "paper_id": "P2",
+      "title": "Fixture B: A benchmark for automated review comments",
+      "year": 2023,
+      "authors": [
+        "Eva Stone"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2302.00002v1",
+      "doi": null,
+      "published": false
+    },
+    {
+      "paper_id": "P3",
+      "title": "Fixture C: A short position paper on AI review",
+      "year": null,
+      "authors": [
+        "Finn Hale",
+        "Gia Moss"
+      ],
+      "availability": "abstract_only",
+      "link": "http://arxiv.org/abs/2405.00003v1",
+      "doi": null,
+      "published": false
+    }
+  ],
+  "search": null,
+  "gap_report": {
+    "status": "partial",
+    "coverage": "partially_addressed",
+    "papers": [
+      {
+        "paper_id": "P1",
+        "covers": "partially_addressed",
+        "covered_part": "Reports an industrial field evaluation: 38% of generated comments were accepted, with lower acceptance for design-level comments.",
+        "quote": "Developers accepted 38% of the generated comments. Acceptance was lower for design-level comments.",
+        "section": "results",
+        "new_limitation": "The study is from one company and does not measure whether the tool affects defect rates after release."
+      },
+      {
+        "paper_id": "P2",
+        "covers": "partially_addressed",
+        "covered_part": "Evaluates automated review comments against human comments and reports that models rarely detected security issues; it does not establish how developers use the tools in practice.",
+        "quote": "The best model matched human comments in 21% of cases. Models rarely detected security issues.",
+        "section": "results",
+        "new_limitation": "The benchmark covers only Java and Python, and no developer user study was conducted."
+      },
+      {
+        "paper_id": "P3",
+        "covers": "not_addressed",
+        "covered_part": "Argues for long-term field evaluations but provides no empirical assessment of tool performance in the available abstract.",
+        "quote": "This position paper argues that AI review tools need long-term field evaluations.",
+        "section": "abstract",
+        "new_limitation": "The abstract does not report a field evaluation or its findings."
+      }
+    ],
+    "gaps": [
+      {
+        "type": "stated_by_authors",
+        "confidence": "high",
+        "description": "Whether LLM-based review changes downstream software quality remains unresolved: the industrial study did not measure post-release defect rates.",
+        "evidence": [
+          {
+            "paper_id": "P1",
+            "quote": "We did not measure the effect on defect rates after release."
+          }
+        ]
+      },
+      {
+        "type": "inferred_across_papers",
+        "confidence": "high",
+        "description": "The evidence does not yet establish effectiveness across varied real-world settings: P1 is limited to one company, while P2's benchmark is restricted to two programming languages.",
+        "evidence": [
+          {
+            "paper_id": "P1",
+            "quote": "Our study covers a single company, so the results may not generalize to open-source projects."
+          },
+          {
+            "paper_id": "P2",
+            "quote": "The benchmark contains only Java and Python projects."
+          }
+        ]
+      },
+      {
+        "type": "inferred_across_papers",
+        "confidence": "high",
+        "description": "The studies use different evaluation approaches—developer acceptance in one and similarity to human comments in the other—so their results do not establish a consistent measure of practical usefulness across settings.",
+        "evidence": [
+          {
+            "paper_id": "P1",
+            "quote": "Developers accepted 38% of the generated comments. Acceptance was lower for design-level comments."
+          },
+          {
+            "paper_id": "P2",
+            "quote": "The best model matched human comments in 21% of cases."
+          }
+        ]
+      },
+      {
+        "type": "stated_by_authors",
+        "confidence": "high",
+        "description": "The benchmark results do not show how developers interact with or benefit from the comments in use, because no developer user study was conducted.",
+        "evidence": [
+          {
+            "paper_id": "P2",
+            "quote": "We did not run a user study with developers."
+          }
+        ]
+      },
+      {
+        "type": "stated_by_authors",
+        "confidence": "high",
+        "description": "Reliable detection of security issues remains unresolved in the benchmarked models.",
+        "evidence": [
+          {
+            "paper_id": "P2",
+            "quote": "Models rarely detected security issues."
+          }
+        ]
+      }
+    ],
+    "missing_data": [
+      "P3 is abstract-only; its limitations, methods, and empirical results are unavailable, so its claims cannot be assessed beyond the abstract."
+    ],
+    "security_flags": [],
+    "notes": "P1 and P2 provide partial empirical evidence, but their outcomes are not directly comparable: one reports developer acceptance in a single-company study, while the other reports benchmark matching. P3 calls for long-term field evaluation but does not supply such evidence in the available abstract."
+  },
+  "verification": {
+    "verdict": "accept",
+    "quotes_checked": 10,
+    "unverified_quotes": [],
+    "unsupported_gaps": [],
+    "gap_checks": [
+      {
+        "gap_number": 1,
+        "status": "still_open",
+        "papers_checked": 59,
+        "by_source": {
+          "arXiv": 40,
+          "Semantic Scholar": 19
+        },
+        "matches": {
+          "Semantic Scholar": 47176
+        },
+        "unreachable": [],
+        "queries": [
+          "post-release software defects",
+          "code review defect outcomes"
+        ],
+        "may_address": [],
+        "reason": "The search found work on post-release defects in code review and separate real-world automated-review studies, but no abstract clearly shows that it measures post-release defect outcomes attributable to LLM-based review."
+      },
+      {
+        "gap_number": 2,
+        "status": "still_open",
+        "papers_checked": 40,
+        "by_source": {
+          "arXiv": 40
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "cross-company code review evaluation",
+          "real-world LLM review settings"
+        ],
+        "may_address": [],
+        "reason": "The results include real-world and benchmark code-review studies, but none of the abstracts clearly establishes effectiveness across the varied real-world settings described in this gap."
+      },
+      {
+        "gap_number": 3,
+        "status": "possibly_addressed",
+        "papers_checked": 38,
+        "by_source": {
+          "arXiv": 38
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "standardized practical usefulness evaluation",
+          "code review evaluation metrics"
+        ],
+        "may_address": [
+          {
+            "id": "G3-36",
+            "title": "CRScore: Grounding Automated Evaluation of Code Review Comments in Code Claims and Smells",
+            "year": 2024,
+            "link": "http://arxiv.org/abs/2409.19801v2",
+            "source": "arXiv",
+            "venue": ""
+          },
+          {
+            "id": "G3-38",
+            "title": "On Assessing the Relevance of Code Reviews Authored by Generative Models",
+            "year": 2025,
+            "link": "http://arxiv.org/abs/2512.15466v1",
+            "source": "arXiv",
+            "venue": ""
+          }
+        ],
+        "reason": "CRScore proposes a reference-free measure of code-review comment quality, while the multi-subjective-ranking paper proposes an evaluation approach for LLM-authored reviews and discusses weaknesses in existing usefulness evaluations."
+      },
+      {
+        "gap_number": 4,
+        "status": "possibly_addressed",
+        "papers_checked": 38,
+        "by_source": {
+          "arXiv": 38
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "developer user study review comments",
+          "LLM code review field study"
+        ],
+        "may_address": [
+          {
+            "id": "G4-3",
+            "title": "Impact of LLM-based Review Comment Generation in Practice: A Mixed Open-/Closed-source User Study",
+            "year": 2024,
+            "link": "http://arxiv.org/abs/2411.07091v1",
+            "source": "arXiv",
+            "venue": ""
+          },
+          {
+            "id": "G4-7",
+            "title": "\"Go Home Copilot, You're Drunk\": Understanding Developer Responses to Agent-Generated Code Review Comments",
+            "year": 2026,
+            "link": "http://arxiv.org/abs/2607.21997v2",
+            "source": "arXiv",
+            "venue": ""
+          },
+          {
+            "id": "G4-32",
+            "title": "Rethinking Code Review Workflows with LLM Assistance: An Empirical Study",
+            "year": 2025,
+            "link": "http://arxiv.org/abs/2505.16339v1",
+            "source": "arXiv",
+            "venue": ""
+          }
+        ],
+        "reason": "These abstracts describe user or field studies of LLM-generated review comments, including developer acceptance, comment resolution, or review-process effects."
+      },
+      {
+        "gap_number": 5,
+        "status": "possibly_addressed",
+        "papers_checked": 38,
+        "by_source": {
+          "arXiv": 38
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "security issue detection code review",
+          "LLM code review vulnerabilities"
+        ],
+        "may_address": [
+          {
+            "id": "G5-13",
+            "title": "SecureReviewer: Enhancing Large Language Models for Secure Code Review through Secure-aware Fine-tuning",
+            "year": 2025,
+            "link": "http://arxiv.org/abs/2510.26457v1",
+            "source": "arXiv",
+            "venue": ""
+          },
+          {
+            "id": "G5-18",
+            "title": "AgenticSCR: An Autonomous Agentic Secure Code Review for Immature Vulnerabilities Detection",
+            "year": 2026,
+            "link": "http://arxiv.org/abs/2601.19138v2",
+            "source": "arXiv",
+            "venue": ""
+          }
+        ],
+        "reason": "SecureReviewer and AgenticSCR explicitly study LLM-based secure code review and vulnerability detection, which directly targets the reported security-detection weakness."
+      }
+    ],
+    "references": [
+      "Ana Lima, Ben Ortiz, Chen Wu, et al. (2024). Fixture A: An industrial study of LLM code review. arXiv. https://doi.org/10.1000/FIXTURE.1",
+      "Eva Stone (2023). Fixture B: A benchmark for automated review comments. arXiv. http://arxiv.org/abs/2302.00002v1",
+      "Finn Hale, Gia Moss (n.d.). Fixture C: A short position paper on AI review. arXiv. http://arxiv.org/abs/2405.00003v1"
+    ],
+    "feedback_for_agent_2": ""
+  }
+}

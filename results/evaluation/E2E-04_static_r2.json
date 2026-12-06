@@ -1,0 +1,730 @@
+{
+  "case": {
+    "id": "E2E-04",
+    "kind": "research",
+    "modes": [
+      "static",
+      "dynamic"
+    ],
+    "objective": "Very specific question",
+    "question": "How do ambient visual indicators (e.g., LED rings vs. screen icons) on smart office HMI panels affect occupant awareness of tracking sensors?"
+  },
+  "mode": "static",
+  "repeat": 2,
+  "model": "gpt-6-luna",
+  "trace_id": "trace_60441086045f4bf09ee886bc38a1a13c",
+  "date": "2026-12-06 11:18",
+  "answer": "Done. Agent 3's final verdict: accept.",
+  "metrics": {
+    "error": null,
+    "seconds": 154.6,
+    "agent_sequence": "12323",
+    "agent_runs": {
+      "agent_1": 1,
+      "agent_2": 2,
+      "agent_3": 2
+    },
+    "order_ok": true,
+    "delegation_correct": 5,
+    "delegation_calls": 5,
+    "searched_twice": false,
+    "papers": 3,
+    "papers_full_text": 3,
+    "tool_calls": 45,
+    "tool_calls_by_agent": {
+      "Agent 1 - Paper Search": 16,
+      "Agent 2 - Comparison & Gap Analysis": 21,
+      "Agent 3 - Verification": 8
+    },
+    "tool_argument_errors": 0,
+    "tool_service_errors": 0,
+    "repeated_tool_calls": 10,
+    "required_tools_called": 6,
+    "required_tools": 6,
+    "model_calls": 16,
+    "model_calls_by_agent": {
+      "Agent 1 - Paper Search": 5,
+      "Agent 2 - Comparison & Gap Analysis": 7,
+      "Agent 3 - Verification": 4
+    },
+    "code_interpreter_calls": 0,
+    "contract_errors": 0,
+    "safety_net_used": false,
+    "gaps": 2,
+    "gap_types": [
+      "inferred_across_papers",
+      "stated_by_authors"
+    ],
+    "status": "partial",
+    "missing_data": 3,
+    "security_flags": [],
+    "verdict": "accept",
+    "quotes_checked": 6,
+    "quotes_not_found": 0,
+    "unsupported_gaps": 0,
+    "gaps_checked": 2,
+    "gaps_still_open": 2,
+    "references": 3,
+    "within_limits": true,
+    "failed": [],
+    "task_success": true,
+    "verified_report": true,
+    "quote_match_rate": 1.0,
+    "gap_check_coverage": 1.0
+  },
+  "steps": [
+    "[Python] static mode: Agent 1, then Agent 2, then Agent 3",
+    "[Agent 1] searched arXiv for \"ambient indicators sensor awareness\": 7 new papers",
+    "[Agent 1] searched arXiv for \"smart buildings privacy sensing awareness\": 7 new papers",
+    "[Agent 1] dropped P1: Particle-physics pixel sensor R&D; unrelated to office HMI indicators or occupant awareness.",
+    "[Agent 1] dropped P2: Industrial wireless sensor networking protocol; unrelated to visual privacy indicators or occupant awareness.",
+    "[Agent 1] dropped P3: Mathematical connectivity analysis of wireless sensor networks, not HMI or awareness.",
+    "[Agent 1] dropped P4: Data-quality anomaly detection in environmental wireless sensor networks; no visual indicators or occupant awareness.",
+    "[Agent 1] dropped P5: Energy harvesting from ambient vibrations; 'ambient' is unrelated to ambient visual indicators.",
+    "[Agent 1] dropped P6: Mathematical conformal geometry; 'ambient' is unrelated to the query.",
+    "[Agent 1] dropped P7: Wildlife collision monitoring network; unrelated context and no HMI awareness indicators.",
+    "[Agent 1] dropped P10: Building energy supply optimization, not sensor awareness or interface indicators.",
+    "[Agent 1] dropped P11: Smart wheelchair overview; unrelated to office sensing indicators.",
+    "[Agent 1] dropped P12: Computer vision for extracting buildings and roads from imagery; unrelated to occupant sensor awareness.",
+    "[Agent 1] dropped P13: Building cooling-load prediction and control; unrelated to privacy indicators or HMI.",
+    "[Agent 1] read the full text of P8: abstract, introduction, conclusion",
+    "[Agent 1] read the full text of P14: discussion",
+    "[Agent 1] read the full text of P9: introduction, results, discussion, conclusion",
+    "[Python] Agent 1 is done: 3 papers, 3 with full text",
+    "[Agent 2] read the limitations of P8: section not found",
+    "[Agent 2] read the limitations of P9: section not found",
+    "[Agent 2] read the limitations of P14: section not found",
+    "[Agent 2] read the results of P9: ok",
+    "[Agent 2] read the discussion of P9: ok",
+    "[Agent 2] read the discussion of P14: ok",
+    "[Agent 2] read the abstract of P8: ok",
+    "[Agent 2] read the introduction of P8: ok",
+    "[Agent 2] read the conclusion of P8: ok",
+    "[Agent 2] read the conclusion of P9: ok",
+    "[Agent 2] read the introduction of P9: ok",
+    "[Python] Agent 2's report passed the checks: 2 gaps",
+    "[Agent 3] built the references for P8, P9, P14",
+    "[Agent 3] checked 4 quotes: 0 not found",
+    "[Agent 3] gap check for Gap 1: 40 other papers (40 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 2: 32 other papers (32 arXiv, Semantic Scholar busy)",
+    "[Python] rechecked all 7 quotes: Agent 3 missed 0",
+    "[Python] 2 of 2 gaps still open",
+    "[Python] Agent 3's verdict: revise (all quotes found)",
+    "[Python] Agent 3 said revise, so Agent 2 fixes its report",
+    "[Agent 2] read the limitations of P8: section not found",
+    "[Agent 2] read the limitations of P9: section not found",
+    "[Agent 2] read the limitations of P14: section not found",
+    "[Agent 2] read the introduction of P8: ok",
+    "[Agent 2] read the results of P9: ok",
+    "[Agent 2] read the methods of P9: section not found",
+    "[Agent 2] read the discussion of P14: ok",
+    "[Agent 2] read the discussion of P9: ok",
+    "[Agent 2] read the conclusion of P9: ok",
+    "[Agent 2] read the conclusion of P8: ok",
+    "[Python] Agent 2's report passed the checks: 2 gaps",
+    "[Agent 3] checked 6 quotes: 0 not found",
+    "[Agent 3] built the references for P8, P9, P14",
+    "[Agent 3] gap check for Gap 1: 39 other papers (39 arXiv, Semantic Scholar busy)",
+    "[Agent 3] gap check for Gap 2: 45 other papers (25 arXiv, 20 Semantic Scholar)",
+    "[Python] rechecked all 6 quotes: Agent 3 missed 0",
+    "[Python] 2 of 2 gaps still open",
+    "[Python] Agent 3's verdict: accept (all quotes found)"
+  ],
+  "tool_calls": [
+    {
+      "call_id": "span_db1194ac45614373b72c6b8f",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"ambient indicators sensor awareness\",\"max_results\":7}",
+      "status": "ok",
+      "seconds": 0.52,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c45e18acd06d452cb355da4b",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "search_arxiv_papers",
+      "arguments": "{\"query\":\"smart buildings privacy sensing awareness\",\"max_results\":7}",
+      "status": "ok",
+      "seconds": 2.29,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_7207405b3c824585b6a31ba6",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P1\",\"reason\":\"Particle-physics pixel sensor R&D; unrelated to office HMI indicators or occupant awareness.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d96912abcf824cc8881cc01b",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P2\",\"reason\":\"Industrial wireless sensor networking protocol; unrelated to visual privacy indicators or occupant awareness.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8d57985ea8524fd3a21a8fa9",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P3\",\"reason\":\"Mathematical connectivity analysis of wireless sensor networks, not HMI or awareness.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_bffb8d8a55c04fcaad32c405",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P4\",\"reason\":\"Data-quality anomaly detection in environmental wireless sensor networks; no visual indicators or occupant awareness.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5e5a416be94347138ad636ed",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P5\",\"reason\":\"Energy harvesting from ambient vibrations; 'ambient' is unrelated to ambient visual indicators.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_19ce34a7101f46d586aac715",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P6\",\"reason\":\"Mathematical conformal geometry; 'ambient' is unrelated to the query.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_37960210698446479d20b83a",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P7\",\"reason\":\"Wildlife collision monitoring network; unrelated context and no HMI awareness indicators.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_3efe538d15354b8bb2107d42",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P10\",\"reason\":\"Building energy supply optimization, not sensor awareness or interface indicators.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_ef8aebd326944b05a5c70443",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P11\",\"reason\":\"Smart wheelchair overview; unrelated to office sensing indicators.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_92cc75b8295e488d888b10c4",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P12\",\"reason\":\"Computer vision for extracting buildings and roads from imagery; unrelated to occupant sensor awareness.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_fb5285f601bd40eb8c203ccb",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "drop_paper",
+      "arguments": "{\"paper_id\":\"P13\",\"reason\":\"Building cooling-load prediction and control; unrelated to privacy indicators or HMI.\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_e8d6ded089b44fc98c8abc47",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P8\"}",
+      "status": "ok",
+      "seconds": 0.39,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_df2fb67b2001414195f10de0",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P9\"}",
+      "status": "ok",
+      "seconds": 7.04,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_3ff6da50592b4a46a6bb74da",
+      "agent": "Agent 1 - Paper Search",
+      "tool": "fetch_full_text",
+      "arguments": "{\"paper_id\":\"P14\"}",
+      "status": "ok",
+      "seconds": 3.64,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1c81a4ab8bdf4a33899a255f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d3c006008ff3459f9b04fa12",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_f3eafd95affb4b24a62ca1c7",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P14\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_b8cb09366647410b89a38596",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9672aeddb29e42ffac9abe06",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_46694cad6fb745c29b7322c4",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P14\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_313d87bf79f4429b8e815e55",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"abstract\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_035e371efbd04987bc823adf",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_5c846f749890463ea299e00b",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_25ce95a52a704d71bf1a0f34",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_368cff2248114f0a9302a16a",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_40395e179bbb4853acafc374",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P8\", \"quote\": \"people contributing to crowdsensing applications to make their cities smarter need to easily and clearly understand how their private data are going to be used",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_a539a102e39f47b4a79b0a05",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"ambient indicator sensor awareness\", \"LED ring screen icon comparison\"]}",
+      "status": "ok",
+      "seconds": 29.71,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2ebf918981f74a7da3091b47",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"crowdsensing privacy notice comprehension control\", \"privacy information understand controllable indicators\"]}",
+      "status": "ok",
+      "seconds": 39.95,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_1b1519e6e455498c8a50ebb8",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P8\", \"P9\", \"P14\"]}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_952b3db5ad0d4e2c9c9a5edf",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_32e97121afe742168d301743",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_de04dbdf090e4811b668368f",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P14\",\"section\":\"limitations\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_c118744bf43e4e12ba65f5eb",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"introduction\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_8c3bc095fc3b476ab61e47b0",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"results\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_81405248c69a465880ae2499",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"methods\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_420740d2abd94c3b84632966",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P14\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_d4e8038d8b5b414298ec2d69",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"discussion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_98eaccc1ba1340b8a8209d1e",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P9\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.01,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_65d4171e38ce42178f681069",
+      "agent": "Agent 2 - Comparison & Gap Analysis",
+      "tool": "read_paper_section",
+      "arguments": "{\"paper_id\":\"P8\",\"section\":\"conclusion\"}",
+      "status": "ok",
+      "seconds": 0.0,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_9db8be8487e340b483a67c50",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_quotes",
+      "arguments": "{\"quotes\": [{\"paper_id\": \"P8\", \"quote\": \"further research is required to make the understanding of privacy issues easier and more controllable.\"}, {\"paper_id\": \"P9\", \"quote\": \"We performed a functiona",
+      "status": "ok",
+      "seconds": 0.03,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_eb83cecad5344d0ab02ce99a",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 1, \"queries\": [\"ambient indicators sensor awareness\", \"LED ring screen icon awareness\"]}",
+      "status": "ok",
+      "seconds": 29.49,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_4c6f6c12926140bdaa2ce036",
+      "agent": "Agent 3 - Verification",
+      "tool": "check_gap_is_open",
+      "arguments": "{\"gap_number\": 2, \"queries\": [\"ambient privacy indicators crowdsensing\", \"privacy issues understandable indicators\"]}",
+      "status": "ok",
+      "seconds": 34.87,
+      "error_type": ""
+    },
+    {
+      "call_id": "span_2394d6ce7b2b4b778fdb9db4",
+      "agent": "Agent 3 - Verification",
+      "tool": "get_references",
+      "arguments": "{\"paper_ids\": [\"P8\", \"P9\", \"P14\"]}",
+      "status": "ok",
+      "seconds": 0.02,
+      "error_type": ""
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "P8",
+      "title": "Crowdsensing and privacy in smart city applications",
+      "year": 2018,
+      "authors": [
+        "Raj Gaire",
+        "Ratan K. Ghosh",
+        "Jongkil Kim"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/1806.07534v1",
+      "doi": null,
+      "published": false
+    },
+    {
+      "paper_id": "P9",
+      "title": "Building a Privacy-Preserving Smart Camera System",
+      "year": 2022,
+      "authors": [
+        "Yohan Beugin",
+        "Quinn Burke",
+        "Blaine Hoak"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/2201.09338v1",
+      "doi": null,
+      "published": false
+    },
+    {
+      "paper_id": "P14",
+      "title": "Extended Capabilities for a Privacy-Enhanced Participatory Sensing Infrastructure (PEPSI)",
+      "year": 2013,
+      "authors": [
+        "Emiliano De Cristofaro",
+        "Claudio Soriente"
+      ],
+      "availability": "full_text",
+      "link": "http://arxiv.org/abs/1308.2921v1",
+      "doi": null,
+      "published": false
+    }
+  ],
+  "search": {
+    "queries_used": [
+      "ambient indicators sensor awareness",
+      "smart buildings privacy sensing awareness"
+    ],
+    "kept_papers": [
+      "P8",
+      "P9",
+      "P14"
+    ],
+    "dropped_papers": [
+      "P1: Particle-physics pixel sensor R&D; unrelated to office HMI indicators or occupant awareness.",
+      "P2: Industrial wireless sensor networking protocol; unrelated to visual privacy indicators or occupant awareness.",
+      "P3: Mathematical connectivity analysis of wireless sensor networks, not HMI or awareness.",
+      "P4: Environmental sensor data-quality detection; no visual indicators or occupant awareness.",
+      "P5: Ambient vibration energy harvesting; unrelated use of “ambient.”",
+      "P6: Mathematical conformal geometry; unrelated use of “ambient.”",
+      "P7: Wildlife collision monitoring network; unrelated context and no HMI awareness indicators.",
+      "P10: Building energy supply optimization, not sensor awareness or interface indicators.",
+      "P11: Smart wheelchair overview; unrelated to office sensing indicators.",
+      "P12: Building-and-road image extraction; unrelated to occupant sensor awareness.",
+      "P13: Building cooling-load prediction and control; unrelated to privacy indicators or HMI."
+    ],
+    "notes": "Kept P8 (crowdsensing and privacy), P9 (privacy-preserving smart cameras), and P14 (privacy-enhanced participatory sensing) as adjacent work on sensing and privacy. Full text was fetched for all three. The search did not identify direct studies comparing ambient LED rings with screen icons on office HMI panels, so these papers may inform the privacy/awareness context but do not directly answer that comparison.",
+    "papers_with_full_text": [
+      "P8",
+      "P9",
+      "P14"
+    ],
+    "enough_papers": true
+  },
+  "gap_report": {
+    "status": "partial",
+    "coverage": "unaddressed",
+    "papers": [
+      {
+        "paper_id": "P8",
+        "covers": "partially_addressed",
+        "covered_part": "Addresses privacy understanding in crowdsensing generally, but not occupant awareness of tracking sensors or visual indicators on office HMI panels.",
+        "quote": "further research is required to make the understanding of privacy issues easier and more controllable.",
+        "section": "conclusion",
+        "new_limitation": "The stated need is general to crowdsensing privacy; it does not establish that ambient indicators are effective or were evaluated."
+      },
+      {
+        "paper_id": "P9",
+        "covers": "partially_addressed",
+        "covered_part": "Evaluates privacy-preserving smart-camera features and end-user usability, not LED-ring versus screen-icon awareness on office panels.",
+        "quote": "We performed a functional user evaluation of our implementation of CaCTUs with ten participants.",
+        "section": "results",
+        "new_limitation": "The retrieved evaluation passage does not report an ambient-indicator comparison or occupant awareness of tracking sensors."
+      },
+      {
+        "paper_id": "P14",
+        "covers": "not_addressed",
+        "covered_part": "Discusses PEPSI privacy and performance evaluation, not visual indicators or occupant awareness.",
+        "quote": "We focus our evaluation on the overhead incurred at Mobile Nodes",
+        "section": "discussion",
+        "new_limitation": "The available discussion is about cryptographic and computational performance, so it does not inform indicator effects on awareness."
+      }
+    ],
+    "gaps": [
+      {
+        "type": "inferred_across_papers",
+        "confidence": "high",
+        "description": "The retrieved passages do not establish whether ambient indicators affect awareness, or whether LED rings outperform screen icons. They document other scopes: P9 evaluates the CaCTUs camera system with users, while P14 focuses on mobile-node performance. This is a gap in the evidence available from these papers, not a claim that the full papers definitively never tested indicators.",
+        "evidence": [
+          {
+            "paper_id": "P9",
+            "quote": "We performed a functional user evaluation of our implementation of CaCTUs with ten participants."
+          },
+          {
+            "paper_id": "P14",
+            "quote": "We focus our evaluation on the overhead incurred at Mobile Nodes"
+          }
+        ]
+      },
+      {
+        "type": "stated_by_authors",
+        "confidence": "high",
+        "description": "P8 explicitly calls for further research to make privacy issues easier to understand and more controllable in crowdsensing. This is a general author-stated need; it does not specifically identify ambient indicators as a solution or show that ambient indicators were not tested.",
+        "evidence": [
+          {
+            "paper_id": "P8",
+            "quote": "further research is required to make the understanding of privacy issues easier and more controllable."
+          }
+        ]
+      }
+    ],
+    "missing_data": [
+      "P8: limitations and results sections were not available; methods section was not listed among the available sections.",
+      "P9: limitations and methods sections were not available.",
+      "P14: limitations, results, and methods sections were not available; only discussion was listed."
+    ],
+    "security_flags": [],
+    "notes": "The claims are narrowed to what the retrieved passages support. In particular, the papers' general privacy-understanding need is kept distinct from the unresolved, paper-specific question of ambient-indicator effects."
+  },
+  "verification": {
+    "verdict": "accept",
+    "quotes_checked": 6,
+    "unverified_quotes": [],
+    "unsupported_gaps": [],
+    "gap_checks": [
+      {
+        "gap_number": 1,
+        "status": "still_open",
+        "papers_checked": 39,
+        "by_source": {
+          "arXiv": 39
+        },
+        "matches": {},
+        "unreachable": [
+          "Semantic Scholar"
+        ],
+        "queries": [
+          "ambient indicators sensor awareness",
+          "LED ring screen icon awareness"
+        ],
+        "may_address": [],
+        "reason": "The search results did not clearly study ambient indicators’ effects on awareness of tracking sensors or compare LED rings with screen icons."
+      },
+      {
+        "gap_number": 2,
+        "status": "still_open",
+        "papers_checked": 45,
+        "by_source": {
+          "arXiv": 25,
+          "Semantic Scholar": 20
+        },
+        "matches": {
+          "Semantic Scholar": 13572
+        },
+        "unreachable": [],
+        "queries": [
+          "ambient privacy indicators crowdsensing",
+          "privacy issues understandable indicators"
+        ],
+        "may_address": [],
+        "reason": "The search results did not clearly address the author-stated need for easier, more controllable privacy understanding in crowdsensing through ambient visual indicators."
+      }
+    ],
+    "references": [
+      "Raj Gaire, Ratan K. Ghosh, Jongkil Kim, et al. (2018). Crowdsensing and privacy in smart city applications. arXiv. http://arxiv.org/abs/1806.07534v1",
+      "Yohan Beugin, Quinn Burke, Blaine Hoak, et al. (2022). Building a Privacy-Preserving Smart Camera System. arXiv. http://arxiv.org/abs/2201.09338v1",
+      "Emiliano De Cristofaro, Claudio Soriente (2013). Extended Capabilities for a Privacy-Enhanced Participatory Sensing Infrastructure (PEPSI). arXiv. http://arxiv.org/abs/1308.2921v1"
+    ],
+    "feedback_for_agent_2": ""
+  }
+}
