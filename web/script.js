@@ -271,17 +271,38 @@ function leftPageHtml(status) {  // page 1, the overview: progress, verdict, lis
   return html;
 }
 
+// While a search runs: the four toys in a row (the one working hops), then their steps as a chat.
+function crewStageHtml(status) {
+  const active = activeMember(status);
+  return `<div class="crew-stage" aria-hidden="true">${CREW.map(m =>
+    `<div class="m ${m.key === active ? 'on' : ''}" style="--c:${m.color}"><span class="say"><i></i><i></i><i></i></span>${toy(m, '')}<span>${esc(m.role)}</span></div>`
+  ).join('')}</div>`;
+}
+
+let chatSeen = {question: null, steps: 0};  // so only messages that are new since the last draw pop in
+function chatHtml(status) {
+  if (chatSeen.question !== status.question || chatSeen.steps > status.steps.length) chatSeen = {question: status.question, steps: 0};
+  const said = status.steps.map(plainStep);
+  const message = (who, body, cls) => {
+    const m = CREW.find(c => c.key === who);
+    return `<li class="msg ${who} ${cls}" style="--c:${m.color}">${toy(m, '')}<div><span class="who">${esc(m.name)}</span><span class="bubble">${body}</span></div></li>`;
+  };
+  const rows = said.map((step, i) => message(step.who, esc(step.text),
+    `${i && said[i - 1].who === step.who ? 'cont' : ''} ${i >= chatSeen.steps ? 'pop' : ''}`));
+  chatSeen.steps = said.length;
+  const active = activeMember(status);
+  if (active) rows.push(message(active, '<i></i><i></i><i></i>', `typing ${said.length && said[said.length - 1].who === active ? 'cont' : ''}`));
+  return `<ol class="chat">${rows.join('')}</ol>`;
+}
+
 let currentTab = 'overview';  // which page is shown
 
 function rightPageHtml(status) {  // the crew writing; then, by tab: gaps, papers, sources, steps
   const title = esc(shorten(status.question, 60));
   if (!status.done) {
-    const steps = status.steps.map(s => {
-      const step = plainStep(s);
-      return `<li><b>${esc(CREW.find(m => m.key === step.who).name)}:</b> ${esc(step.text)}</li>`;
-    });
-    return leftPageHtml(status) + `<h3>Steps so far</h3><p class="sub"><span data-clock>${clock(status.seconds || 0)}</span> so far. ${esc(typicalTime())} You can open a saved search while you wait.</p>
-      <ol class="manuscript">${steps.length ? steps.slice(-6).join('') : '<li>Reading your question</li>'}</ol>`;
+    return `<div class="live-card">${leftPageHtml(status)}${crewStageHtml(status)}</div>
+      <div class="live-card"><h3>Steps so far</h3><p class="sub"><span data-clock>${clock(status.seconds || 0)}</span> so far. ${esc(typicalTime())} You can open a saved search while you wait.</p>
+        <div class="chat-scroll" tabindex="0" role="region" aria-label="Steps so far">${chatHtml(status)}</div></div>`;
   }
   if (!status.gap_report) return leftPageHtml(status) + stoppedHtml(status);
   if (currentTab === 'overview') return leftPageHtml(status);
@@ -536,7 +557,14 @@ function renderBook(status, animate) {
     $('next-page').textContent = last ? 'Create report' : `Next: ${$(`tab-${TAB_ORDER[at + 1]}`).dataset.name}`;
     page.setAttribute('aria-labelledby', `tab-${currentTab}`);
   }
+  // The steps box follows the newest message, unless the user has scrolled up to read older ones.
+  const before = page.querySelector('.chat-scroll');
+  const follow = animate || !before || before.scrollHeight - before.scrollTop - before.clientHeight < 40;
+  const readingAt = before ? before.scrollTop : 0;
+  $('spread').classList.toggle('searching', !status.done);
   page.innerHTML = rightPageHtml(status);
+  const chat = page.querySelector('.chat-scroll');
+  if (chat) chat.scrollTop = follow ? chat.scrollHeight : readingAt;
   if (status.done) page.scrollTop = animate ? 0 : keepScroll;
   $('ribbons').innerHTML = ribbonsHtml(status);
   const retry = $('retry');

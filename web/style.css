@@ -811,3 +811,15 @@ body, .page, .page.right { font: 15px/1.5 var(--ui); color: #222; }
 .formats label:has(input:checked) { background: #fff; color: #222; font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
 .pager .primary { padding: 7px 18px; font-size: 14px; }
 #page-no { flex: 1; text-align: center; }
+
+/* While a search runs: progress and crew in one box, the steps in another that scrolls by itself */
+.spread.searching .page.right { background: none; border: 0; box-shadow: none; }
+.spread.searching .page.right .page-scroll { padding: 0; }
+.spread.searching .folio { display: none; }
+.live-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 22px 26px; }
+.live-card + .live-card { margin-top: 16px; }
+.live-card > h3:first-child { margin-top: 0; }
+.chat-scroll { height: clamp(220px, 38vh, 420px); overflow-y: auto; scrollbar-width: thin; padding-right: 6px; }
+.spread.searching { height: auto; }
+.spread.searching .page.right .page-scroll { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.spread.searching .chat-scroll { height: clamp(220px, calc(100vh - 640px), 420px); }
