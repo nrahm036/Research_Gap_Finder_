@@ -1,4 +1,4 @@
-# INSE 691 Lab 4: Multi-Agent Research Team
+# INSE 691: Multi-Agent Research Team
 
 Three agents and a Research Manager, built with the OpenAI Agents SDK. For a research question, it finds real
 papers on arXiv, reports what each paper covers and what is still unsolved (the gaps), and
