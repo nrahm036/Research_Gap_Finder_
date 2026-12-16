@@ -895,7 +895,7 @@ $('download').addEventListener('click', async () => {
 });
 
 // ---------- 7. Help, toast, keyboard ----------
-$('help-crew').innerHTML = CREW.slice(1).map(m => `<li><b>${esc(m.name)}</b><span>${esc(m.about)}</span></li>`).join('');
+$('help-crew').innerHTML = CREW.slice(1).map(m => `<li><div class="agent-art">${toy(m, '')}</div><b>${esc(m.name)}</b><span>${esc(m.about)}</span></li>`).join('');
 // the three agents under the question, each toy on its own artwork
 $('agent-cards').innerHTML = CREW.slice(1).map(m => `<article class="agent-card"><div class="agent-art">${toy(m, '')}</div>
   <div><h3>${esc(m.name)}</h3><p>${esc(m.about)}</p></div></article>`).join('');
