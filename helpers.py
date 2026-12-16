@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import requests
+from agents import AgentHooks
 from pypdf import PdfReader
 
 HERE = Path(__file__).resolve().parent
@@ -74,12 +75,15 @@ class Workspace:
     verification: dict | None = None                # Agent 3's latest verdict
     runs: dict = field(default_factory=lambda: {"agent_1": 0, "agent_2": 0, "agent_3": 0})
     steps: list = field(default_factory=list)       # every step, printed in the terminal (the trace)
+    step_times: list = field(default_factory=list)  # the clock time of each step, same order as steps
 
     def log(self, who, what):
         """Print one numbered step in the terminal, e.g. '  7. [Agent 2] read_paper_section(P1, ...)'."""
         with _log_lock:  # tools can run at the same time
+            now = time.strftime("%H:%M:%S")
             self.steps.append(f"[{who}] {what}")
-            print(f"{len(self.steps):>4}. {who}: {what}")
+            self.step_times.append(now)
+            print(f"{len(self.steps):>4}. {now} {who}: {what}")
 
     def catalog(self):
         """The paper list the agents see: titles and available sections, no paper text."""
@@ -122,6 +126,27 @@ class Workspace:
             if paper["availability"] == "full_text":
                 ids.append(paper_id)
         return ids
+
+
+class ToolTrace(AgentHooks):
+    """Log every tool call of one agent when it happens, so the trace shows which tool ran and when.
+
+    Each agent gets its own (hooks=ToolTrace("Agent 1")). Hooks also run when the manager calls the agent.
+    """
+
+    def __init__(self, who):
+        self.who = who
+
+    async def on_tool_start(self, context, agent, tool):
+        context.context.log(self.who, f"Calling tool.. {tool.name}")
+
+    async def on_llm_end(self, context, agent, response):
+        # The built-in Code Interpreter runs on OpenAI's side, so on_tool_start never sees it.
+        for item in response.output:
+            if getattr(item, "type", None) == "code_interpreter_call":
+                code = (getattr(item, "code", "") or "").strip().replace("\n", "; ")  # on one line
+                context.context.log(self.who, "Calling tool.. code_interpreter")
+                context.context.log(self.who, f"used Code Interpreter: {code[:90]}")
 
 
 # %% 3. Full text: arXiv search only gives abstracts, so Agent 1 downloads the PDF and splits it

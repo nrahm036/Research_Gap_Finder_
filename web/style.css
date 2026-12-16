@@ -823,3 +823,6 @@ body, .page, .page.right { font: 15px/1.5 var(--ui); color: #222; }
 .spread.searching { height: auto; }
 .spread.searching .page.right .page-scroll { overflow: visible; -webkit-mask-image: none; mask-image: none; }
 .spread.searching .chat-scroll { height: clamp(220px, calc(100vh - 640px), 420px); }
+
+/* The clock time of each step */
+.steps time, .msg .who time { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }

@@ -142,6 +142,7 @@ const PLAIN = [
   [/^\[Python\] arXiv is busy, trying again in (\d+) seconds/, 'scout', m => `arXiv is busy, trying again in ${m[1]} seconds`],
   [/^\[Python\] arXiv refused the search/, 'scout', () => 'arXiv refused the search (it is busy)'],
 ];
+const stepTime = (status, i) => (status.step_times || [])[i] || '';  // searches saved before times existed have none
 const WHO = {'Agent 1': 'scout', 'Agent 2': 'sage', 'Agent 3': 'vera', Manager: 'mira', Python: 'mira'};
 function plainStep(step) {
   for (const [pattern, who, say] of PLAIN) {
@@ -283,12 +284,12 @@ let chatSeen = {question: null, steps: 0};  // so only messages that are new sin
 function chatHtml(status) {
   if (chatSeen.question !== status.question || chatSeen.steps > status.steps.length) chatSeen = {question: status.question, steps: 0};
   const said = status.steps.map(plainStep);
-  const message = (who, body, cls) => {
+  const message = (who, body, cls, time = '') => {
     const m = CREW.find(c => c.key === who);
-    return `<li class="msg ${who} ${cls}" style="--c:${m.color}">${toy(m, '')}<div><span class="who">${esc(m.name)}</span><span class="bubble">${body}</span></div></li>`;
+    return `<li class="msg ${who} ${cls}" style="--c:${m.color}">${toy(m, '')}<div><span class="who">${esc(m.name)} <time>${esc(time)}</time></span><span class="bubble">${body}</span></div></li>`;
   };
   const rows = said.map((step, i) => message(step.who, esc(step.text),
-    `${i && said[i - 1].who === step.who ? 'cont' : ''} ${i >= chatSeen.steps ? 'pop' : ''}`));
+    `${i >= chatSeen.steps ? 'pop' : ''}`, stepTime(status, i)));
   chatSeen.steps = said.length;
   const active = activeMember(status);
   if (active) rows.push(message(active, '<i></i><i></i><i></i>', `typing ${said.length && said[said.length - 1].who === active ? 'cont' : ''}`));
@@ -321,9 +322,9 @@ function rightPageHtml(status) {  // the crew writing; then, by tab: gaps, paper
   }
   if (currentTab === 'steps') {
     return `<h2>Every step</h2><p class="sub">What the agents did, in order. Use it to see how each result was reached.</p>
-      <ol class="steps">${status.steps.map(s => {
+      <ol class="steps">${status.steps.map((s, i) => {
         const step = plainStep(s);
-        return `<li title="${esc(s)}"><b>${esc(CREW.find(m => m.key === step.who).name)}:</b> ${esc(step.text)}</li>`;
+        return `<li title="${esc(s)}"><time>${esc(stepTime(status, i))}</time> <b>${esc(CREW.find(m => m.key === step.who).name)}:</b> ${esc(step.text)}</li>`;
       }).join('')}</ol>`;
   }
   const gaps = sortedGaps(status);

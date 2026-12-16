@@ -206,6 +206,7 @@ class Job:
             "seconds": round(end - self.started) if self.started else 0,
             "runs": workspace.runs,
             "steps": list(workspace.steps),
+            "step_times": list(workspace.step_times),
             "papers": workspace.paper_links(),
             "gap_report": workspace.gap_report,
             "verification": workspace.verification,

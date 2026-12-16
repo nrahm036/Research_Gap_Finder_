@@ -202,6 +202,7 @@ def run(question, mode, name):
         "error": error,
         "agent_runs": workspace.runs,
         "steps": workspace.steps,
+        "step_times": workspace.step_times,
         "papers": workspace.paper_links(),
         "search": workspace.search,
         "gap_report": workspace.gap_report,

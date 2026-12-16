@@ -14,7 +14,7 @@ from typing import Annotated
 from agents import Agent, RunContextWrapper, function_tool
 from pydantic import BaseModel, Field
 
-from helpers import MAX_PAPERS, MAX_QUERIES, MODEL, Workspace, fetch_sections, plural
+from helpers import MAX_PAPERS, MAX_QUERIES, MODEL, ToolTrace, Workspace, fetch_sections, plural
 
 # Strict input rules: the SDK turns these into the JSON schema the model must follow.
 PaperId = Annotated[str, Field(pattern=r"^P[0-9]{1,3}$", description="A paper ID, e.g. P1")]
@@ -273,6 +273,7 @@ search_agent = Agent(
         drop_paper,           # Python function tool: remove an off-topic paper
         fetch_full_text,      # Python function tool: download and split the PDF
     ],
+    hooks=ToolTrace("Agent 1"),  # logs each tool call with its time
     output_type=SearchSummary,  # structured output instead of free text
 )
 

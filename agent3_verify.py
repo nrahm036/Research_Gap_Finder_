@@ -14,7 +14,7 @@ from typing import Annotated, Literal
 from agents import Agent, RunContextWrapper, function_tool
 from pydantic import BaseModel, Field
 
-from helpers import MAX_GAPS, MODEL, Workspace, plural, sources_text
+from helpers import MAX_GAPS, MODEL, ToolTrace, Workspace, plural, sources_text
 from helpers import check_gap_checks, find_quote, recheck_all_quotes, search_other_papers
 
 # A paper ID like "P1": the letter P and 1-3 digits. The SDK rejects anything else.
@@ -217,6 +217,7 @@ verify_agent = Agent(
         check_gap_is_open,  # Python function tool: the gap check (arXiv + Semantic Scholar)
         get_references,     # Python function tool: references from the arXiv records
     ],
+    hooks=ToolTrace("Agent 3"),  # logs each tool call with its time
     output_type=Verification,
 )
 

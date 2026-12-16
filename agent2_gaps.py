@@ -14,7 +14,7 @@ from typing import Annotated, Literal
 from agents import Agent, CodeInterpreterTool, RunContextWrapper, function_tool
 from pydantic import BaseModel, Field
 
-from helpers import HIDDEN_INSTRUCTION, MAX_GAPS, MODEL, Workspace, check_gap_report, plural
+from helpers import HIDDEN_INSTRUCTION, MAX_GAPS, MODEL, ToolTrace, Workspace, check_gap_report, plural
 
 # Strict input rules: the model can only ask for these sections and well-formed paper IDs.
 Section = Literal["abstract", "introduction", "methods", "results", "discussion", "limitations", "conclusion"]
@@ -180,6 +180,7 @@ gap_agent = Agent(
         find_in_paper_set,   # custom tool from Lab 3: search all papers for terms
         code_interpreter,    # built-in tool: counting and arithmetic
     ],
+    hooks=ToolTrace("Agent 2"),  # logs each tool call with its time
     output_type=GapReport,  # structured output: the output contract
 )
 
@@ -194,13 +195,6 @@ async def accept_gap_report(result) -> str:
     """
     workspace = result.context_wrapper.context
     workspace.runs["agent_2"] += 1
-
-    # The built-in tool runs on OpenAI's side, so print when it was used (it is part of the trace).
-    for item in result.new_items:
-        if getattr(item.raw_item, "type", None) == "code_interpreter_call":
-            code = getattr(item.raw_item, "code", "") or ""
-            code = code.strip().replace("\n", "; ")  # the Python code the model ran, on one line
-            workspace.log("Agent 2", f"used Code Interpreter: {code[:90]}")
 
     report = result.final_output.model_dump()
     try:

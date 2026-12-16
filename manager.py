@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 from agent1_search import accept_search, search_agent
 from agent2_gaps import accept_gap_report, gap_agent
 from agent3_verify import accept_verification, verify_agent
-from helpers import MAX_GAP_RUNS, MAX_SEARCHES, MAX_VERIFY_RUNS, MODEL
+from helpers import MAX_GAP_RUNS, MAX_SEARCHES, MAX_VERIFY_RUNS, MODEL, ToolTrace
 
 
 # %% 2. Agents as tools
@@ -94,5 +94,6 @@ manager = Agent(
         verify_report,  # Agent as Tool: Agent 3
     ],
     model_settings=ModelSettings(parallel_tool_calls=False),  # one specialist at a time
+    hooks=ToolTrace("Manager"),  # logs each call to a specialist with its time
     output_type=FinalAnswer,
 )
